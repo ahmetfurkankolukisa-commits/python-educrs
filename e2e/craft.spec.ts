@@ -456,8 +456,7 @@ test("a new learner: the first card stays where it is when their progress arrive
     new MutationObserver((_, observer) => {
       const heading = document.querySelector('[data-testid="lesson-step"] h1');
       if (!heading) return;
-      // "loading" = the parser put it there. A card drawn by a script would come later than that.
-      Object.assign(window, { parsedHeading: heading, parsedWhileLoading: document.readyState === "loading" });
+      (window as unknown as { parsedHeading: Element }).parsedHeading = heading;
       observer.disconnect();
     }).observe(document, { subtree: true, childList: true });
   });
@@ -467,7 +466,11 @@ test("a new learner: the first card stays where it is when their progress arrive
     return !!parsed && parsed.isConnected && parsed === document.querySelector('[data-testid="lesson-step"] h1');
   });
   expect(same, "the card was drawn again instead of being kept").toBe(true);
-  expect(await page.evaluate(() => (window as unknown as { parsedWhileLoading?: boolean }).parsedWhileLoading), "the card came from a script, not from the HTML").toBe(true);
+  // …and it came with the HTML: the server's own answer already holds it. (Asked of the server:
+  // when a browser reports a node the parser made differs between engines.)
+  const html = await (await page.request.get(VARS_USE)).text();
+  expect(html, "the card is not in the HTML the server sends").toContain('data-testid="lesson-step"');
+  expect(html).toContain("Using variables</h1>");
   await expect(page.getByTestId("continue")).toBeEnabled();
   await expect(page.getByTestId("lesson")).toHaveAttribute("aria-busy", "false");
   await page.getByTestId("continue").click();
@@ -479,7 +482,8 @@ test("settings: the cards are in the page itself, and nothing moves when the lea
   let release = () => {};
   const held = new Promise<void>((resolve) => { release = resolve; });
   await page.route("**/*.js", async (route) => { await held; await route.continue(); });
-  await page.goto("/settings/");
+  // "commit", not "load": the load event waits for the scripts that are being held back.
+  await page.goto("/settings/", { waitUntil: "commit" });
   const settings = page.getByTestId("settings");
   await expect(settings).toHaveAttribute("data-ready", "false");
   await expect(settings).toHaveAttribute("aria-busy", "true");
