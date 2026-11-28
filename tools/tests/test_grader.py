@@ -139,6 +139,84 @@ class Ordering(unittest.TestCase):
         self.assertIs(builtins.print, original_print)
 
 
+class OutputLimit(unittest.TestCase):
+    """One run prints at most OUTPUT_LIMIT characters (v2).
+
+    The programs here loop for a long time but END: if the limit ever stops working, these tests
+    fail; with `while True` they would hang instead.
+    """
+
+    FLOOD = 'for i in range(100000):\n    print("again")\n'
+
+    def test_a_flood_of_output_is_stopped_and_explained(self):
+        r = g.grade(HELLO, self.FLOOD, 1)
+        self.assertFalse(r["passed"])
+        self.assertEqual(r["problem"], "runtime")
+        self.assertEqual(r["error"]["type"], "OutputLimitExceeded")
+        self.assertEqual(r["error"]["limit"], g.OUTPUT_LIMIT)
+        self.assertEqual(r["error"]["lineno"], 2)  # the print that went over
+        self.assertEqual(r["explanation"], {"id": "runtime.too-much-output", "params": {"limit": g.OUTPUT_LIMIT}, "lineno": 2})
+        # What was printed up to the limit is kept, and nothing more.
+        self.assertEqual(len(r["failed"]["actual"]), g.OUTPUT_LIMIT)
+        self.assertTrue(r["failed"]["actual"].startswith("again\nagain\n"))
+
+    def test_every_test_of_a_program_with_inputs_is_stopped(self):
+        r = g.grade(GREET, 'name = "Ada"\n' + self.FLOOD, 3)
+        self.assertEqual((r["problem"], r["tests_passed"]), ("runtime", 0))
+        self.assertGreaterEqual(r["tests_total"], 3)
+        self.assertEqual(r["explanation"]["id"], "runtime.too-much-output")
+        self.assertEqual(r["explanation"]["lineno"], 3)
+
+    def test_output_of_exactly_the_limit_is_fine_and_one_more_character_is_not(self):
+        at_limit = {"check": {"kind": "stdout"}, "solution": f'print("x" * {g.OUTPUT_LIMIT - 1})\n'}  # + the newline
+        self.assertTrue(g.grade(at_limit, at_limit["solution"], 1)["passed"])
+        one_more = f'print("x" * {g.OUTPUT_LIMIT})\n'
+        r = g.grade(at_limit, one_more, 1)
+        self.assertEqual(r["error"]["type"], "OutputLimitExceeded")
+        self.assertEqual(r["failed"]["actual"], "x" * g.OUTPUT_LIMIT)
+
+    def test_the_limit_is_for_one_run_not_for_the_whole_check(self):
+        # 3 authored tests x 9 000 characters is more than the limit in total; each run is under it.
+        spec = {
+            "check": {"kind": "program-with-inputs", "inputs": ["ch"], "tests": [{"ch": "a"}, {"ch": "b"}, {"ch": "c"}]},
+            "solution": 'ch = "a"\nfor i in range(9):\n    print(ch * 999)\n',
+        }
+        r = g.grade(spec, spec["solution"], 1)
+        self.assertTrue(r["passed"], r["problem"])
+        self.assertEqual(r["tests_total"], 3)
+
+    def test_except_exception_does_not_swallow_the_limit(self):
+        code = 'try:\n' + "".join("    " + line + "\n" for line in self.FLOOD.splitlines()) + 'except Exception:\n    print("carry on")\n'
+        r = g.grade(HELLO, code, 1)
+        self.assertEqual(r["problem"], "runtime")
+        self.assertEqual(r["error"]["type"], "OutputLimitExceeded")
+
+    def test_a_reference_that_prints_too_much_is_reported_as_raising(self):
+        # The content pipeline rejects a reference whose outcome has an error ("solution-raises"),
+        # so no exercise can expect more output than a learner is allowed to print.
+        spec = {"check": {"kind": "stdout"}, "solution": self.FLOOD}
+        [(inputs, outcome)] = g.reference_outcomes(spec, 1)
+        self.assertEqual(outcome["error"]["type"], "OutputLimitExceeded")
+        self.assertEqual(len(outcome["stdout"]), g.OUTPUT_LIMIT)
+
+    def test_the_result_is_plain_data_and_names_no_grader_internals(self):
+        import json
+        r = g.grade(HELLO, self.FLOOD, 1)
+        self.assertEqual(json.loads(json.dumps(r)), r)
+        last_line = r["error"]["traceback"].rstrip("\n").split("\n")[-1]
+        self.assertTrue(last_line.startswith("OutputLimitExceeded"), last_line)
+        self.assertNotIn("educrs_grader", r["error"]["traceback"])
+
+    def test_writing_to_stdout_directly_counts_too(self):
+        code = "import sys\nsys.stdout.write('x' * 5)\nsys.stdout.writelines(['y' * 50000])\n"
+        r = g.grade(HELLO, code, 1)
+        self.assertEqual((r["error"]["type"], r["error"]["lineno"]), ("OutputLimitExceeded", 3))
+
+    def test_results_carry_the_grader_version(self):
+        self.assertEqual(g.grade(HELLO, 'print("Hello, world!")', 1)["grader"], g.VERSION)
+        self.assertGreaterEqual(g.VERSION, 2)  # v2 = the output limit
+
+
 class ContentErrors(unittest.TestCase):
     def test_solution_without_inputs_is_a_content_error(self):
         spec = dict(GREET, solution='print("Hello, Ada")')

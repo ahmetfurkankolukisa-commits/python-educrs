@@ -1,4 +1,4 @@
-"""educrs grader v1 (docs/05-f3-mvp0.md §3).
+"""educrs grader v2 (docs/05-f3-mvp0.md §3, docs/plans/grader-explainer-v2.md).
 
 ONE file, run unchanged in the browser (Pyodide, inside a fresh sandbox worker) and in CI
 (CPython 3.14 and Pyodide-in-Node), so what CI validates is exactly what learners get.
@@ -9,6 +9,8 @@ Rules this module enforces:
     learner code, so learner code cannot contaminate it.
   * Random tests are drawn from random.Random(seed): same seed + same code = same result.
   * Results are structured data (codes, values); learner-facing wording lives in the app (i18n).
+  * One run prints at most OUTPUT_LIMIT characters. The reference is held to the same limit, so
+    a correct program can never reach it.
 
 Integrity against *deliberate* cheating is not a goal (solutions ship to the client, there are
 no stakes); integrity against *accidental* contamination is (fresh worker + ordering above).
@@ -26,7 +28,11 @@ import traceback
 
 import educrs_explain
 
-VERSION = 1
+VERSION = 2
+
+# Characters one run may print (v2). A screenful is about 2 000; a loop that never stops reaches
+# this in milliseconds, long before the sandbox's check timeout, and gets an explanation instead.
+OUTPUT_LIMIT = 20_000
 
 # Friendly, varied test values: names a beginner recognises, with non-ASCII letters on purpose.
 WORDS = (
@@ -38,6 +44,35 @@ _BUILTINS_SNAPSHOT = dict(builtins.__dict__)
 
 class ContentError(Exception):
     """The exercise itself is broken (e.g. the reference solution doesn't fit its own check)."""
+
+
+class OutputLimitExceeded(BaseException):
+    """The program printed more than the limit. Not an Exception: `except Exception:` in the
+    learner's code must not swallow it."""
+
+    def __init__(self, limit):
+        super().__init__(f"more than {limit} characters of output")
+        self.limit = limit
+
+
+OutputLimitExceeded.__module__ = "builtins"  # tracebacks say "OutputLimitExceeded", not "educrs_grader.…"
+
+
+class _CappedOutput(io.StringIO):
+    """stdout of one run: keeps the first `limit` characters, then stops the program."""
+
+    def __init__(self, limit):
+        super().__init__()
+        self._limit = limit
+        self._room = limit
+
+    def write(self, text):
+        if len(text) > self._room:
+            super().write(text[: self._room])
+            self._room = 0
+            raise OutputLimitExceeded(self._limit)
+        self._room -= len(text)
+        return super().write(text)
 
 
 # ------------------------------------------------------------------ running code
@@ -56,6 +91,8 @@ def error_info(exc, filename):
             info.update(lineno=frames[-1].lineno, text=frames[-1].line or None)
     if isinstance(exc, NameError):
         info["name"] = getattr(exc, "name", None)
+    if isinstance(exc, OutputLimitExceeded):
+        info["limit"] = exc.limit
     tb = traceback.TracebackException.from_exception(exc)
     tb.stack[:] = [f for f in tb.stack if f.filename == filename]
     info["traceback"] = "".join(tb.format())
@@ -70,11 +107,12 @@ def _restore_builtins():
 
 
 def run(code_obj, filename, values=None):
-    """Execute compiled code in a fresh namespace; capture stdout and the error (if any)."""
+    """Execute compiled code in a fresh namespace; capture stdout (at most OUTPUT_LIMIT
+    characters) and the error (if any)."""
     namespace = {"__name__": "__main__", "__builtins__": builtins, "__file__": filename}
     if values:
         namespace.update(copy.deepcopy(values))
-    buf = io.StringIO()
+    buf = _CappedOutput(OUTPUT_LIMIT)
     err = None
     try:
         with contextlib.redirect_stdout(buf):
