@@ -69,7 +69,9 @@ Ortak yardımcılar:
 | `runtime.zero-division` | `ZeroDivisionError` + satırdaki `/ // %` (ve `/= //= %=`) işlemlerinin sağ yanları **tek** bir kaynak; sıfır olmayan sayı sabiti ve `"metin" % x` aday değil | `divisor` |
 | `value.not-an-int` | `ValueError` + satırda tek argümanlı, gölgelenmemiş `int(...)`; argüman `number` değil; satırda başka `int`/`float` adayı yok | `value` |
 | `value.not-a-float` | aynısı, `float(...)` | `value` |
-| `indent.expected` | `IndentationError` + (a) önceki kod satırı (boş/yorum satırları atlanır, satır sonu yorumu `_lex` ile düşer) `:` ile bitiyor ve hata satırı ondan daha girintili değil; ya da (b) hata satırının kendisi `:` ile bitiyor ve `offset` satırın sonunu geçiyor (blok hiç yok, dosya bitti) | `line` (başlık satırı) |
+| `indent.expected` | `IndentationError` + (a) önceki kod satırı (boş/yorum satırları atlanır, satır sonu yorumu `_lex` ile düşer) `:` ile bitiyor; ya da (b) hata satırının kendisi `:` ile bitiyor ve `offset` satırın sonunu geçiyor (blok hiç yok, dosya bitti) | `line` (başlık satırı) |
+
+> Uygulamada değişen (§7): (a) şıkkındaki "hata satırı başlıktan daha girintili değil" karşılaştırması kaldırıldı (ölü kod); `_kind` sayı listesine `sum()` ile `.count()/.find()/.index()` eklendi.
 
 `indent.expected` mevcut `indent.unexpected` denetiminden **önce** çalışır: bugün `if b:  # not` altındaki girintili satıra yanlışlıkla "boşlukları sil" deniyor (satır sonu yorumu yüzünden `endswith(":")` tutmuyor).
 
@@ -115,3 +117,16 @@ Hepsi `tools/tests/test_grader.py` ve `tools/tests/test_explain.py` içinde; CPy
 Üretilen dosyalar: `corepack pnpm content` (Pyodide) ile yeniden üretilir, elle düzenlenmez. Sonra bakılacaklar: (a) `lessons[*].contentHash` farkı boş, (b) değişen `tile_feedback`/golden açıklamaları tek tek okunur (§16.7), (c) `pnpm test:content` yeşil.
 
 Yerelde koşulmayanlar (ortak portlar / sürüm): e2e (tarayıcı golden taraması CI'da), `pnpm run check`, `a11y:stories`, `lighthouse`; CPython–Pyodide çıktı karşılaştırması yerelde atlanır (yerel CPython 3.15, Pyodide 3.14) → kanıt CI'daki "Types, unit tests, content…" işidir.
+
+## 7. Uygulama bulguları (koddan sonra eklendi)
+
+1. **Kasıtlı bozma 39 değişiklikle yapıldı; ilk turda 6'sı yeşil kaldı.** Hepsi kapatıldı, son turda 39/39 kırmızı:
+   - *Tam sınır testi hiçbir şey kanıtlamıyordu*: `>` → `>=` olunca referans da aynı yerde duruyor ve `grade()` "referans kendine eşit" diye geçiriyordu. Test artık `reference_outcomes` ile referansın kendisine soruyor.
+   - *`except Exception` testi*: yakalayıcı `print` yapıyordu; o `print` de sınırda durduğu için yutulan sınır görünmüyordu. Yakalayıcı artık `pass`. Yan bulgu (ayrı testi var): sınırdan sonra her `print` yeniden durdurulur.
+   - *Parametre / `for` / `*=` ile bağlanan adlar*: eski test programlarında `_kind` zaten "bilinmiyor" diyordu; bozma etkisizdi. Programlar, bozulunca yanlış kural tetikleyecek şekilde yeniden yazıldı.
+   - *Yalnız hata satırına bakma*: hiçbir test başka satırdaki bölmeyi/toplamayı içermiyordu; iki test eklendi.
+   - *Ölü kod*: `:` ile biten satırın altında "daha az girintili mi" karşılaştırması hiçbir zaman yanlış olamıyor (daha derin her girinti geçerli bloktur). Test yazılamayan koşul silindi.
+2. **Üretilen dosyalar** (`pnpm content`, Pyodide 3.14.2): 98 golden + paket yalnız `grader: 1 → 2` değişti; **tek** içerik farkı `ex:vars.name-error/pick-the-name` → `Mars` karosu: `name.typo` (öneri `vars`) → `name.missing-quotes`; o alıştırmanın `contentHash`'i değişti (`d127c59140073c53` → `47521602256d8eba`). **Hiçbir dersin `contentHash`'i değişmedi** (§1 öngörüsü doğrulandı). Not: o karoda yazılmış yanılgı metni (`mc.missing-quotes`) öncelikli olduğu için öğrenci "vars" önerisini bu alıştırmada görmüyordu; hata editörde (Run/Check) her bilinmeyen adda görünürdü.
+3. **Gerçek sonsuz döngü, Pyodide'de** (Node, bu makine): `while True: print("x")` → 8 ms; 8 testli alıştırma → 18 ms; sonuç JSON'u 20–30 KB. 10 sn'lik zaman aşımından çok uzak.
+4. **Sayılar**: açıklayıcı 18 → 24 kural; `CASES` 23 → 52 tetikleyici program; grader testleri 19 → 29, açıklayıcı testleri 9 → 23 (CPython 3.15 ve Pyodide 3.14.2'de yeşil).
+5. **Tarayıcıda çıktı sınırı için e2e yok**: `e2e/protocol.spec.ts` bu paketin dosyası değil (timeout-feedback / check-stdin). Öneri: o pakette "sonsuz yazdıran Check zaman aşımına düşmez, `runtime.too-much-output` döner" testi.
