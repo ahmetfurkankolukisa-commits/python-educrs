@@ -48,13 +48,14 @@
   }
 </script>
 
-<div data-testid="settings" data-ready={progress !== null}>
-  {#if !progress}
-    <p class="mt-6 text-muted">{t("settings.loading")}</p>
-  {:else}
-    {#if !progress.persistent}
-      <p class="note" role="note" data-testid="not-persistent">{t("settings.notPersistent")}</p>
-    {/if}
+<!-- The cards are in the static HTML with their default values, so nothing moves when the learner's
+     own settings arrive (they used to replace a one-line "Loading…" and push the footer down:
+     docs/05-f3-mvp0.md §17.19). Until then they are inert: nothing can be changed by mistake. -->
+<div data-testid="settings" data-ready={progress !== null} aria-busy={progress === null}>
+  {#if progress && !progress.persistent}
+    <p class="note" role="note" data-testid="not-persistent">{t("settings.notPersistent")}</p>
+  {/if}
+  <div inert={progress === null}>
 
     <section class="card" aria-labelledby="goal-title">
       <h2 id="goal-title"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="4" /><circle cx="12" cy="12" r="0.5" /></svg></span>{t("settings.goal.title")}</h2>
@@ -76,7 +77,7 @@
       <p class="text-muted">{t("settings.data.help")}</p>
       <div><Button variant="secondary" onclick={downloadData} data-testid="download-data">{t("settings.data.download")}</Button></div>
     </section>
-  {/if}
+  </div>
   <p class="toast" class:shown role="status" data-testid="settings-status">{status}</p>
 </div>
 
