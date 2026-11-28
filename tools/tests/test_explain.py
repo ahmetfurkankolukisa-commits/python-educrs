@@ -78,6 +78,7 @@ CASES = [
     ("remainder by an expression, over two lines", "a = 2\nprint(7 %\n      (a - a))", "runtime.zero-division", {"divisor": "a - a"}, 2),
     ("the same divisor three times", "n = 0\nprint(6 / n, 6 // n, 6 % n)", "runtime.zero-division", {"divisor": "n"}, 2),
     ("divide and assign", "n = 5\nn //= 0", "runtime.zero-division", {"divisor": "0"}, 2),
+    ("only the line that failed is looked at", "a = 1\nb = 0\nprint(6 / a)\nprint(6 / b)", "runtime.zero-division", {"divisor": "b"}, 4),
     # A long loop that ends, not `while True`: if the limit breaks, this test fails instead of hanging.
     ("printing without end", 'for i in range(100000):\n    print("again")', "runtime.too-much-output", {"limit": g.OUTPUT_LIMIT}, 2),
     ("other runtime error", "x = [1, 2][5]", "runtime.generic", {"type": "IndexError"}, 1),
@@ -145,6 +146,10 @@ class NoFalseAlarms(unittest.TestCase):
                 r = explain(code)
                 self.assertEqual((r["id"], r["params"]), ("runtime.generic", {"type": "TypeError"}))
 
+    def test_text_plus_number_on_another_line_is_not_blamed(self):
+        r = explain('if False:\n    print("a" + 1)\nprint(len(5))')
+        self.assertEqual((r["id"], r["lineno"]), ("runtime.generic", 3))
+
     def test_a_name_given_text_and_a_number_is_not_guessed(self):
         r = explain('age = 5\nage = "five"\nprint("Age: " + age + 1)')
         self.assertEqual(r["id"], "runtime.generic")
@@ -152,9 +157,11 @@ class NoFalseAlarms(unittest.TestCase):
     def test_names_bound_in_other_ways_are_not_guessed(self):
         programs = (
             'def join(a, b):\n    return a + b\njoin("a", 1)',  # parameters
+            'name = "Ada"\ndef show(name):\n    print(name + 1)\nshow([1])',  # a parameter hides the text of the same name
             'a, b = "x", 1\nprint(a + b)',  # unpacking
-            'for ch in ["x"]:\n    print(ch + 1)',  # a loop over something other than range()
-            'n = 2\nn *= "ab"\nprint(n + 1)',  # *= can turn a number into text
+            'for ch in ["x"]:\n    print("a" + ch + [1])',  # only a range() loop counts numbers: "a" + ch is fine
+            'x = "a"\nfor x in [[1]]:\n    print(x + 1)',  # ... also when the name held text before
+            'n = 2\nn *= "ab"\nprint(n + "c" + [1])',  # *= turned the number into text: n + "c" is fine
         )
         for code in programs:
             with self.subTest(code):

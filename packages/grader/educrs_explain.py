@@ -251,15 +251,14 @@ def _syntax(etype, code, line, lineno, offset, lines):
     return _out("syntax.generic", lineno, offset=offset)
 
 
-def _indent(line):
-    return len(line) - len(line.lstrip(" \t"))
-
-
 def _block_header(lines, lineno, offset):
     """Line number of the `...:` line whose block is missing, or None.
 
     Python points at the first line that should have been indented. When the program ends right
-    after the header, it points past the end of the header line itself."""
+    after the header, it points past the end of the header line itself.
+
+    A line right under a `...:` line can only be indented too little: any deeper indentation
+    would have been accepted as its block. So the line above ending with a colon is enough."""
     if not isinstance(lineno, int) or not 0 < lineno <= len(lines):
         return None
     here = lines[lineno - 1]
@@ -267,7 +266,7 @@ def _block_header(lines, lineno, offset):
         tokens, _ = _lex(lines[i])
         if not tokens:  # blank or comment only: Python skips these too
             continue
-        if tokens[-1] == ("OP", ":") and _indent(here) <= _indent(lines[i]):
+        if tokens[-1] == ("OP", ":"):
             return i + 1
         break
     tokens, _ = _lex(here)
