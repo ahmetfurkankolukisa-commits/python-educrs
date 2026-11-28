@@ -1,6 +1,6 @@
 {
   "answer": "A B",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:print.end-sep/same-line",
   "outcome": {
     "error": null,

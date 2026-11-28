@@ -1,6 +1,6 @@
 {
   "answer": "Wake up\nHave breakfast",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.program/two-instructions",
   "outcome": {
     "error": null,

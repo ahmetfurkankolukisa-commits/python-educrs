@@ -1,12 +1,12 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:strings.quotes-mixed/quote-a-friend",
   "misconceptions": {},
   "python": "3.14",
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": true,
@@ -23,7 +23,7 @@
       "expected": "Ada said \"Hello\"\n",
       "inputs": null
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": false,

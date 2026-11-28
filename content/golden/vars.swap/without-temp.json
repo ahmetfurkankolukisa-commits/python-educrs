@@ -1,6 +1,6 @@
 {
   "answer": "right right",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.swap/without-temp",
   "outcome": {
     "error": null,

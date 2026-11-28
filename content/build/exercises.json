@@ -1833,7 +1833,7 @@
     },
     {
       "concept": "vars.name-error",
-      "contentHash": "d127c59140073c53",
+      "contentHash": "47521602256d8eba",
       "difficulty": "easy",
       "fill": {
         "answer": "planet",
@@ -1844,11 +1844,10 @@
           "Mars": {
             "error": "NameError",
             "explanation": {
-              "id": "name.typo",
+              "id": "name.missing-quotes",
               "lineno": 2,
               "params": {
-                "name": "Mars",
-                "suggestion": "vars"
+                "name": "Mars"
               }
             }
           },
@@ -2737,7 +2736,7 @@
       "type": "verbatim"
     }
   ],
-  "grader": 1,
+  "grader": 2,
   "lessons": [
     {
       "concept": "comments.basic",

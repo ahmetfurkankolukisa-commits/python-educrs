@@ -1,12 +1,12 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.assign/swap-the-sides",
   "misconceptions": {},
   "python": "3.14",
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": true,
@@ -33,7 +33,7 @@
       }
     },
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": false,

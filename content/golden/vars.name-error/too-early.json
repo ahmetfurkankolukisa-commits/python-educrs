@@ -1,12 +1,12 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.name-error/too-early",
   "misconceptions": {},
   "python": "3.14",
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": true,
@@ -47,7 +47,7 @@
       "expected": "Hi there\n",
       "inputs": null
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": false,

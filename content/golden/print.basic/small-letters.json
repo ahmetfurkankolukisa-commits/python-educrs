@@ -1,6 +1,6 @@
 {
   "answer": "print",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:print.basic/small-letters",
   "outcomes": {
     "PRINT": {

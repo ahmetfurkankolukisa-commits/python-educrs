@@ -1,6 +1,6 @@
 {
   "answer": "Error",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.errors-are-normal/missing-bracket",
   "outcome": {
     "error": {

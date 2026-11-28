@@ -1,12 +1,12 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.name-error/capital-c",
   "misconceptions": {},
   "python": "3.14",
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": true,
@@ -49,7 +49,7 @@
         "city": "Rome"
       }
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": false,

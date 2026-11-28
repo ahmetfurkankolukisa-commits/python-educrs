@@ -1,5 +1,5 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.use/greet-by-name",
   "misconceptions": {
     "mc.comma-vs-plus": {
@@ -12,7 +12,7 @@
           "name": "Ada"
         }
       },
-      "grader": 1,
+      "grader": 2,
       "kind": "program-with-inputs",
       "misconception": {
         "id": "mc.comma-vs-plus",
@@ -34,7 +34,7 @@
           "name": "Ada"
         }
       },
-      "grader": 1,
+      "grader": 2,
       "kind": "program-with-inputs",
       "misconception": {
         "id": "mc.quoted-name",
@@ -51,7 +51,7 @@
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": true,
@@ -70,7 +70,7 @@
         "name": "Ada"
       }
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": false,

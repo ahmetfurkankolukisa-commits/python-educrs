@@ -1,6 +1,6 @@
 {
   "answer": "high",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.reassign/only-the-latest",
   "outcome": {
     "error": null,

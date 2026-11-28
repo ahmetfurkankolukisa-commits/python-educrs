@@ -1,12 +1,12 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.sequence/put-in-order",
   "misconceptions": {},
   "python": "3.14",
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": true,
@@ -23,7 +23,7 @@
       "expected": "1. Boil water\n2. Add pasta\n3. Eat\n",
       "inputs": null
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": false,

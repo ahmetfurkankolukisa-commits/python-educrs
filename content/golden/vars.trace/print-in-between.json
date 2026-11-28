@@ -1,6 +1,6 @@
 {
   "answer": "apple\npear",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.trace/print-in-between",
   "outcome": {
     "error": null,

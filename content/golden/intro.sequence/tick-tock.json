@@ -1,6 +1,6 @@
 {
   "answer": "tick\ntock\ntick",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.sequence/tick-tock",
   "outcome": {
     "error": null,

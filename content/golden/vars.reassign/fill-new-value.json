@@ -1,6 +1,6 @@
 {
   "answer": "\"blue\"",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.reassign/fill-new-value",
   "outcomes": {
     "\"blue\"": {

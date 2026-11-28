@@ -1,6 +1,6 @@
 {
   "answer": "It's raining",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:strings.quotes-mixed/apostrophe",
   "outcome": {
     "error": null,

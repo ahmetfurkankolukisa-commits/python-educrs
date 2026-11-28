@@ -1,6 +1,6 @@
 {
   "answer": "rabbit",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.assign/store-then-print",
   "outcome": {
     "error": null,

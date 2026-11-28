@@ -1,6 +1,6 @@
 {
   "answer": "planet",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.name-error/pick-the-name",
   "outcomes": {
     "Mars": {

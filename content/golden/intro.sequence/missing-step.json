@@ -1,6 +1,6 @@
 {
   "answer": "print(\"Get dressed\")",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.sequence/missing-step",
   "outcomes": {
     "print(\"Get dressed\")": {

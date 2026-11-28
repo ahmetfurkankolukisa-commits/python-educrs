@@ -1,6 +1,6 @@
 {
   "answer": "\"Good morning\"",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:strings.literal/add-the-quotes",
   "outcomes": {
     "\"Good morning\"": {
