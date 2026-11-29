@@ -80,8 +80,11 @@ Tam ekranda editörle birlikte sol sütunda kalır.
 imleç editördeyken çalışır; ipucu bunu söyler. Tuşlar cümlenin **sonunda**: Mac'te `Ctrl` → `⌘`
 değişince arkasından kayacak yazı kalmaz.
 
-**Hangi tuş.** CodeMirror'ın kendi kuralıyla aynı: `navigator.platform` Mac / iPhone / iPad ise
-`⌘` + `Return` (Apple klavyesinde tuşun adı "return"), değilse `Ctrl` + `Enter`. Statik HTML'de
+**Hangi tuş.** CodeMirror'ın kendi kuralıyla birebir aynı (`@codemirror/view`:
+`mac = ios || /Mac/.test(navigator.platform)`, `ios` = Apple tarayıcı motoru + `Mobile/` ya da > 2
+dokunma noktası). Kural `packages/ui/src/run-shortcut.ts` `bindsCommand` içinde, birim testiyle
+(Mac, iPhone, kendini Mac sanan iPad, Windows, Linux, Android, Linux'ta WebKit). İlk taslaktaki
+`/Mac|iPhone|iPad/` düzenli ifadesi CodeMirror'dan ayrılıyordu: Apple ise `⌘` + `Return` (Apple klavyesinde tuşun adı "return"), değilse `Ctrl` + `Enter`. Statik HTML'de
 (ana sayfa kutusu sunucuda çizilir) `Ctrl + Enter` vardır; Mac'te bileşen bağlanınca değişir. Satır
 yüksekliği aynı kalır: sayfa oynamaz. `⌘` ekran okuyucu için `aria-hidden`, yanında görünmeyen
 "Command" yazısı var.
@@ -110,6 +113,11 @@ bilerek, yanlış pozitif yerine eksik ipucu.
 - `apps/web/src/components/CodeWorkspace.svelte`: `starter`, `undo`, düğme, durum bölgesi, stil.
 - `packages/ui/src/CodeEditor.svelte`: ipucu satırı. `CodeEditor.stories.ts`: "With the Run shortcut hint".
 - `packages/ui/src/codemirror-setup.ts`: `setValue` → `isolateHistory` (§2.1; liste dışı, 2 satır).
+- `packages/ui/src/run-shortcut.ts` + `run-shortcut.test.ts`: Mod tuşu kuralı (§2.2).
+- `CodeWorkspace.svelte` tam ekran ızgarası: `grid-template-columns: minmax(0, 1fr)`. Yeni e2e testi
+  buldu (bu pakette ortaya çıkan, önceden var olan hata): telefonda sembol çubuğunun tuş sırası örtük
+  sütunu kendi genişliğine (393 px ekranda 537 px) büyütüyordu; düğme satırının sonu, "Start over"
+  dahil, ekranın dışında kalıyordu.
 - `apps/web/src/components/Runner.svelte`, `LessonFlow.svelte` (yalnız `CodeWorkspace` çağrısı).
 - `packages/i18n/locales/en.json` (`runner.*`), `e2e/craft.spec.ts` (sona eklenen testler).
 
@@ -141,7 +149,8 @@ Hepsi `e2e/craft.spec.ts` sonunda, dört projede (chromium, firefox, webkit, mob
 | 1 | Ders, başlangıç kodu olan adım: düğme önce devre dışı; kod değişince açık; basınca editörde başlangıç kodu, düğme "Undo", duyuru metni; "Undo" öğrencinin kodunu getirir; **aynı** `.cm-editor` elemanı (işaretli) | `reset()` hiçbir şey yapmıyor; `starter` derse geçirilmiyor; `undo` saklanmıyor; editör `{#key}` ile yeniden kuruluyor |
 | 2 | Aynı test: sıfırla → editörde `Mod+Z` → öğrencinin kodu (sıfırlama **tek** geri alma adımı) ve düğme yeniden "Start over" | `isolateHistory` kaldırılır (yapıştırmadan hemen sonra basılınca adımlar birleşir) |
 | 3 | Aynı test: sıfırladıktan sonra yazınca "Undo" kaybolur (yazılanın üstüne eski kod yazılamaz) | `undo`'yu silen `$effect` kaldırılır |
-| 4 | Aynı test: tam ekranda da düğme görünür ve çalışır; mod açık kalır | düğme `{#if !expanded}` içine alınır |
+| 3b | Aynı test: Run'dan sonra Start over yalnız kodu döndürür, çıktı kalır; Undo öğrencinin kodunu getirir | `reset()` hiçbir şey yapmıyor |
+| 4 | Aynı test: tam ekranda da düğme görünür ve çalışır; mod açık kalır; tam ekranda hiçbir sütun pencereden geniş değil | düğme `{#if !expanded}` içine alınır; ızgaradaki `minmax(0, 1fr)` kaldırılır (mobile-webkit) |
 | 5 | Ana sayfa kutusu: kod değiştir → Start over → örnek program | `Runner` `starter` vermiyor |
 | 6 | İpucu, iki klavye (test `navigator.platform`'u `MacIntel` / `Win32` yapar; mobilde atlanır): doğru tuş adları görünür **ve o tuşlar kodu çalıştırır** (ipucu doğruyu söylüyor) | Mac algısı ters çevrilir; ipucu satırı silinir |
 | 7 | Telefon (mobile-webkit): ipucu yer kaplamaz; Start over ikon olarak durur, adı "Start over", dokunma hedefi ≥ 44 px, yana kayma yok | `@media` kuralı kaldırılır (ipucu telefonda görünür) |
