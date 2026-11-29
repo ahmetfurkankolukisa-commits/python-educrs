@@ -7,20 +7,13 @@
       "error": null,
       "stdout": "Work day.\n"
     },
-    "not": {
-      "error": {
-        "lineno": 2,
-        "message": "invalid syntax",
-        "offset": 26,
-        "text": "if day == \"Saturday\" not day == \"Sunday\":",
-        "traceback": "  File \"/main.py\", line 2\n    if day == \"Saturday\" not day == \"Sunday\":\n                             ^^^\nSyntaxError: invalid syntax\n",
-        "type": "SyntaxError"
-      },
-      "stdout": ""
-    },
     "or": {
       "error": null,
       "stdout": "Weekend!\n"
+    },
+    "or not": {
+      "error": null,
+      "stdout": "Work day.\n"
     }
   },
   "python": "3.14"

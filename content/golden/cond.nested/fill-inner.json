@@ -3,20 +3,13 @@
   "grader": 1,
   "id": "ex:cond.nested/fill-inner",
   "outcomes": {
-    "elif": {
-      "error": {
-        "lineno": 4,
-        "message": "invalid syntax",
-        "offset": 5,
-        "text": "    elif with_adult:",
-        "traceback": "  File \"/main.py\", line 4\n    elif with_adult:\n    ^^^^\nSyntaxError: invalid syntax\n",
-        "type": "SyntaxError"
-      },
-      "stdout": ""
-    },
     "if": {
       "error": null,
       "stdout": "You can come in.\n"
+    },
+    "if age > 18 and": {
+      "error": null,
+      "stdout": "Come back with an adult.\n"
     },
     "if not": {
       "error": null,

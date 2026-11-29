@@ -28,7 +28,7 @@
         ]
       },
       "concept": "blocks.indentation",
-      "contentHash": "269c9eceba62bdd0",
+      "contentHash": "a3ede229636fb73c",
       "difficulty": "easy",
       "hints": [
         "After a line that ends with `:`, the next lines need spaces in front.",
@@ -42,7 +42,7 @@
           "program": "battery = 15\nif battery < 20:\n    print(\"Low battery!\")\nprint(\"Please charge me.\")\n"
         }
       ],
-      "prompt": "Run this program and read the error. Both messages should show only when `battery` is below 20.\n\nFor example, when `battery = 15` the program shows:\n\n    Low battery!\n    Please charge me.\n\nWhen `battery = 80`, it shows nothing.\n",
+      "prompt": "Run this program: Python stops with an error. Both messages should show only when `battery` is below 20.\n\nFor example, when `battery = 15` the program shows:\n\n    Low battery!\n    Please charge me.\n\nWhen `battery = 80`, it shows nothing.\n",
       "solution": "battery = 15\nif battery < 20:\n    print(\"Low battery!\")\n    print(\"Please charge me.\")\n",
       "source": "original",
       "starter": "battery = 15\nif battery < 20:\nprint(\"Low battery!\")\nprint(\"Please charge me.\")\n",
@@ -204,17 +204,17 @@
     },
     {
       "concept": "blocks.indentation",
-      "contentHash": "618a0f35e13a8ada",
+      "contentHash": "e4ea42ab77fa9d4e",
       "difficulty": "easy",
       "hints": [],
       "id": "ex:blocks.indentation/unexpected-indent",
       "predict": {
         "answer": "Error",
-        "explanation": "There is no `if` above the second line, so it can't start a block. Python shows an error: unexpected indent.",
+        "explanation": "The second line has spaces in front, but there is no line ending with `:` above it. So there is no block for it to be in. Python shows an error: unexpected indent.",
         "option_misconceptions": {
           "Start\nEnd": {
             "id": "mc.indentation-cosmetic",
-            "message": "Spaces at the start of a line are not just for looks. With no `if` above it, the line can't have spaces, so Python shows an error."
+            "message": "Spaces at the start of a line are not just for looks. A line can only have them inside a block, after a line that ends with `:`. So Python shows an error."
           }
         },
         "options": [
@@ -303,7 +303,7 @@
     },
     {
       "concept": "bool.and-or-not",
-      "contentHash": "7b2dfae00ac00f2c",
+      "contentHash": "32ff1e5a40fa593a",
       "difficulty": "easy",
       "fill": {
         "answer": "or",
@@ -314,22 +314,15 @@
           "and": {
             "output": "Work day.\n"
           },
-          "not": {
-            "error": "SyntaxError",
-            "explanation": {
-              "id": "syntax.generic",
-              "lineno": 2,
-              "params": {
-                "offset": 26
-              }
-            }
+          "or not": {
+            "output": "Work day.\n"
           }
         },
         "tile_misconceptions": {},
         "tiles": [
           "or",
           "and",
-          "not"
+          "or not"
         ]
       },
       "hints": [],
@@ -364,17 +357,21 @@
     },
     {
       "concept": "bool.and-or-not",
-      "contentHash": "d65ebb95e0157b42",
+      "contentHash": "b59bd4d4de1f7624",
       "difficulty": "hard",
       "hints": [],
       "id": "ex:bool.and-or-not/or-english",
       "predict": {
         "answer": "Nice colour!",
-        "explanation": "Python reads the condition as `colour == \"red\"`, or just `\"blue\"`. Text on its own counts as `True`, so the `if` block always runs.",
+        "explanation": "Python reads the condition as `colour == \"red\"`, or just `\"blue\"`. Text that is not empty, like `\"blue\"`, counts as `True`. So the `if` block always runs.",
         "option_misconceptions": {
+          "Error": {
+            "id": "mc.or-english",
+            "message": "It is not an error, but it doesn't do what it seems. The right side is only `\"blue\"`, and text that is not empty counts as `True`. So the condition is always `True`."
+          },
           "Not my colour.": {
             "id": "mc.or-english",
-            "message": "Python doesn't read `or` like English. The right side is only `\"blue\"`, which counts as `True`. Write `colour == \"red\" or colour == \"blue\"`."
+            "message": "Python doesn't read `or` like English. The right side is only `\"blue\"`, and text that is not empty counts as `True`. Write `colour == \"red\" or colour == \"blue\"`."
           }
         },
         "options": [
@@ -625,16 +622,16 @@
         ]
       },
       "concept": "bool.chained-compare",
-      "contentHash": "74cd7be1c352887f",
+      "contentHash": "c5c02901f8e34195",
       "difficulty": "medium",
       "hints": [
-        "Use `if`, `elif` and `else`. The middle case can be one chain: `0 <= temperature < 100`.",
-        "Write `if temperature < 0:` for `ice`, then `elif 0 <= temperature < 100:` for `water`, then `else:` for `steam`."
+        "Use `if`, `elif` and `else`. Check `water` first, with one chain: `0 <= temperature < 100`.",
+        "Write `if 0 <= temperature < 100:` for `water`, then `elif temperature < 0:` for `ice`, then `else:` for `steam`."
       ],
       "id": "ex:bool.chained-compare/water-state",
       "misconceptions": [],
       "prompt": "The variable `temperature` holds a whole number. Print what water is at that temperature:\n\n`ice` below 0, `water` from 0 up to 99, and `steam` at 100 or more.\n\nFor example, when `temperature = 40` the program shows:\n\n    water\n",
-      "solution": "temperature = 40\nif temperature < 0:\n    print(\"ice\")\nelif 0 <= temperature < 100:\n    print(\"water\")\nelse:\n    print(\"steam\")\n",
+      "solution": "temperature = 40\nif 0 <= temperature < 100:\n    print(\"water\")\nelif temperature < 0:\n    print(\"ice\")\nelse:\n    print(\"steam\")\n",
       "source": "original",
       "starter": "temperature = 40\n",
       "title": "Ice, water or steam",
@@ -692,14 +689,19 @@
     },
     {
       "concept": "bool.compare-strings",
-      "contentHash": "6c7d092d030daf4a",
+      "contentHash": "d5e8cec142f0e552",
       "difficulty": "medium",
       "hints": [],
       "id": "ex:bool.compare-strings/capitals-first",
       "predict": {
         "answer": "True",
-        "explanation": "All capital letters come before all small letters. \"Zoo\" starts with a capital Z, so it comes before \"apple\". The answer is `True`.",
-        "option_misconceptions": {},
+        "explanation": "Every capital letter from A to Z comes before every small letter from a to z. \"Zoo\" starts with a capital Z, so it comes before \"apple\". The answer is `True`.",
+        "option_misconceptions": {
+          "False": {
+            "id": "mc.case-insensitive",
+            "message": "Python does not sort text like a dictionary. Capital letters come first, so `\"Zoo\"` comes before `\"apple\"`."
+          }
+        },
         "options": [
           "True",
           "False",
@@ -999,13 +1001,13 @@
     },
     {
       "concept": "bool.compare",
-      "contentHash": "6875d556c950ca0b",
+      "contentHash": "fc16bfd95107df5d",
       "difficulty": "medium",
       "hints": [],
       "id": "ex:bool.compare/number-or-text",
       "predict": {
         "answer": "False",
-        "explanation": "`5` is a number and `\"5\"` is text. Values of different types are not equal, so `==` gives `False`.",
+        "explanation": "`5` is a number and `\"5\"` is text. A number is never equal to text, even when they look the same. So `==` gives `False`.",
         "option_misconceptions": {},
         "options": [
           "True",
@@ -1329,24 +1331,26 @@
       "type": "code"
     },
     {
-      "check": {
-        "kind": "stdout"
-      },
       "concept": "bool.values",
-      "contentHash": "5e8647f5fd2b23c5",
+      "contentHash": "6139a20a3782f1d8",
       "difficulty": "easy",
-      "hints": [
-        "Quotes make text. Is `\"True\"` a bool or text?",
-        "Remove the quotes: `is_ready = True`."
-      ],
+      "hints": [],
       "id": "ex:bool.values/not-text",
-      "misconceptions": [],
-      "prompt": "This program should store a bool in `is_ready`. But it shows `<class 'str'>`.\n\nFix the first line so that the program shows:\n\n    <class 'bool'>\n",
-      "solution": "is_ready = True\nprint(type(is_ready))\n",
+      "predict": {
+        "answer": "<class 'str'>",
+        "explanation": "The quotes make `\"True\"` text, so its type is `str`. A bool has no quotes: `is_ready = True`.",
+        "option_misconceptions": {},
+        "options": [
+          "<class 'bool'>",
+          "<class 'str'>",
+          "Error"
+        ],
+        "program": "is_ready = \"True\"\nprint(type(is_ready))\n"
+      },
+      "prompt": "What does this program show? Look closely at the first line.",
       "source": "original",
-      "starter": "is_ready = \"True\"\nprint(type(is_ready))\n",
       "title": "Not text",
-      "type": "code"
+      "type": "predict-output"
     },
     {
       "concept": "bool.values",
@@ -2163,7 +2167,7 @@
     },
     {
       "concept": "cond.nested",
-      "contentHash": "b785ebc9c5fb021a",
+      "contentHash": "779d2795e7ecec8b",
       "difficulty": "medium",
       "fill": {
         "answer": "if",
@@ -2171,15 +2175,8 @@
         "explanation": "The inner `if` checks `with_adult` only for people under 18. It is `True`, so the program shows `You can come in.`",
         "template": "age = 12\nwith_adult = True\nif age < 18:\n    ____ with_adult:\n        print(\"You can come in.\")\n    else:\n        print(\"Come back with an adult.\")\nelse:\n    print(\"Welcome!\")",
         "tile_feedback": {
-          "elif": {
-            "error": "SyntaxError",
-            "explanation": {
-              "id": "syntax.generic",
-              "lineno": 4,
-              "params": {
-                "offset": 5
-              }
-            }
+          "if age > 18 and": {
+            "output": "Come back with an adult.\n"
           },
           "if not": {
             "output": "Come back with an adult.\n"
@@ -2189,7 +2186,7 @@
         "tiles": [
           "if",
           "if not",
-          "elif"
+          "if age > 18 and"
         ]
       },
       "hints": [],
@@ -4907,7 +4904,7 @@
   "lessons": [
     {
       "concept": "blocks.indentation",
-      "contentHash": "12cfbba8b358265d",
+      "contentHash": "05d8b3a779197ddf",
       "id": "lesson:blocks.indentation",
       "module": "M5",
       "steps": [
@@ -4915,7 +4912,7 @@
           "example": "score = 3\nif score > 5:\n    print(\"Great score!\")\n    print(\"Well done.\")\nprint(\"Thanks for playing.\")",
           "example_output": "Thanks for playing.\n",
           "kind": "explain",
-          "text": "The spaces at the start of a line are part of your code. They are not just for looks.\n\nThe lines with 4 spaces under an `if` make a **block**. The whole block runs, or the whole block is skipped.\n\nA line with no spaces is outside the block, so it always runs.\nEvery line in one block must start with the same number of spaces."
+          "text": "The spaces at the start of a line are part of your code. They are not just for looks.\n\nThe lines with 4 spaces under an `if` make a **block**. The whole block runs, or the whole block is skipped.\n\nA line with no spaces is outside the block, so it always runs.\nEvery line in one block must start with the same number of spaces.\n\nA block starts after a line that ends with `:`. Spaces in front of a line belong only inside a block. Anywhere else, they are an error."
         },
         {
           "id": "ex:blocks.indentation/inside-or-outside",
@@ -4946,7 +4943,7 @@
     },
     {
       "concept": "bool.and-or-not",
-      "contentHash": "79c32a337da1ff8d",
+      "contentHash": "d28e2fbd043fab39",
       "id": "lesson:bool.and-or-not",
       "module": "M5",
       "steps": [
@@ -4954,7 +4951,7 @@
           "example": "age = 20\nhas_ticket = True\nprint(age >= 18 and has_ticket)\nprint(age < 12 or age > 65)\nprint(not has_ticket)",
           "example_output": "True\nFalse\nFalse\n",
           "kind": "explain",
-          "text": "You can join two conditions into one.\n\n`and` is `True` only when **both** sides are `True`.\n\n`or` is `True` when **at least one** side is `True`.\n\n`not` turns `True` into `False`, and `False` into `True`.\n\nEach side of `and` and `or` must be a whole condition. Write `x == 1 or x == 2`, not `x == 1 or 2`."
+          "text": "You can join two conditions into one.\n\n`and` is `True` only when **both** sides are `True`.\n\n`or` is `True` when **at least one** side is `True`.\n\n`not` turns `True` into `False`, and `False` into `True`.\n\nEach side of `and` and `or` should be a whole condition. Write `x == 1 or x == 2`, not `x == 1 or 2`.\n\n`x == 1 or 2` is not an error, but it is always `True`. Python reads it as `(x == 1) or 2`.\nOn its own, a number like `2` or text like `\"blue\"` counts as `True`. The Truthiness lesson shows why."
         },
         {
           "id": "ex:bool.and-or-not/and-or",
@@ -5063,7 +5060,7 @@
     },
     {
       "concept": "bool.compare-strings",
-      "contentHash": "af9e921cfe188d46",
+      "contentHash": "c37950cfdd2adbc0",
       "id": "lesson:bool.compare-strings",
       "module": "M5",
       "steps": [
@@ -5071,7 +5068,7 @@
           "example": "print(\"cat\" == \"cat\")\nprint(\"cat\" == \"Cat\")\nprint(\"apple\" < \"banana\")\nprint(\"Zoo\" < \"apple\")",
           "example_output": "True\nFalse\nTrue\nTrue\n",
           "kind": "explain",
-          "text": "You can compare text too. With `==`, two pieces of text are equal only when they are **exactly** the same.\nCapital letters matter, and so do spaces.\n\nWith `<` and `>`, Python compares text in alphabet order, one letter at a time.\nBut there is a catch: all capital letters come **before** all small letters."
+          "text": "You can compare text too. With `==`, two pieces of text are equal only when they are **exactly** the same.\nCapital letters matter, and so do spaces.\n\nWith `<` and `>`, Python compares text in alphabet order, one letter at a time.\nBut there is a catch: the capital letters A to Z come **before** the small letters a to z.\nLetters with marks, like `Ç`, `Ö` and `ë`, come after both."
         },
         {
           "id": "ex:bool.compare-strings/capital-matters",
@@ -5102,7 +5099,7 @@
     },
     {
       "concept": "bool.truthiness",
-      "contentHash": "f295970cf0b33903",
+      "contentHash": "d134a046f868b799",
       "id": "lesson:bool.truthiness",
       "module": "M5",
       "steps": [
@@ -5110,7 +5107,7 @@
           "example": "print(bool(0))\nprint(bool(42))\nprint(bool(\"\"))\nprint(bool(\"hi\"))",
           "example_output": "False\nTrue\nFalse\nTrue\n",
           "kind": "explain",
-          "text": "An `if` works with any value, not just `True` and `False`.\n\nA few values count as `False`: the number `0`, the number `0.0`, empty text `\"\"`, and `False` itself.\n\nEvery other value counts as `True`. Even `-1`, a space `\" \"`, and the text `\"False\"`!\n\nTo see what a value counts as, put it inside `bool()`."
+          "text": "An `if` works with any value, not just `True` and `False`.\n\nOf the values you know so far, only these count as `False`: zero (`0` or `0.0`), empty text `\"\"`, and `False` itself.\n\nEvery other number and every other text counts as `True`. Even `-1`, a space `\" \"`, and the text `\"False\"`!\n\nTo see what a value counts as, put it inside `bool()`."
         },
         {
           "id": "ex:bool.truthiness/zero-is-false",
@@ -5141,7 +5138,7 @@
     },
     {
       "concept": "bool.values",
-      "contentHash": "b3df88aec657b146",
+      "contentHash": "443dec3534b4e803",
       "id": "lesson:bool.values",
       "module": "M5",
       "steps": [
@@ -5160,15 +5157,15 @@
           "kind": "exercise"
         },
         {
+          "id": "ex:bool.values/not-text",
+          "kind": "exercise"
+        },
+        {
           "id": "ex:bool.values/capital-t",
           "kind": "exercise"
         },
         {
           "id": "ex:bool.values/door-open",
-          "kind": "exercise"
-        },
-        {
-          "id": "ex:bool.values/not-text",
           "kind": "exercise"
         }
       ],
@@ -5211,7 +5208,7 @@
     },
     {
       "concept": "cond.elif",
-      "contentHash": "88db552c1b5a739a",
+      "contentHash": "fb65f6c880eb7d62",
       "id": "lesson:cond.elif",
       "module": "M5",
       "steps": [
@@ -5219,7 +5216,7 @@
           "example": "score = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"Keep trying\")",
           "example_output": "B\n",
           "kind": "explain",
-          "text": "Sometimes there are more than two cases. `elif` means \"else if\". It adds one more condition to the chain.\n\nPython checks the conditions from top to bottom. It runs the block of the **first** condition that is `True`.\nThen it skips the rest of the chain, even if other conditions are `True` too.\n\n`else` at the end catches every other case. So the order of the conditions matters."
+          "text": "Sometimes there are more than two cases. `elif` means \"else if\". It adds one more condition to the chain.\n\nPython checks the conditions from top to bottom. It runs the block of the **first** condition that is `True`.\nThen it skips the rest of the chain, even if other conditions are `True` too.\n\n`else` at the end catches every other case.\n\nOnly the first `True` condition wins, so the order of the conditions matters."
         },
         {
           "id": "ex:cond.elif/only-the-first",
