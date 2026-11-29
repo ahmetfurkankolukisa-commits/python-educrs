@@ -1,0 +1,8 @@
+id = "ex:numbers.precedence/minus-squared"
+concept = "numbers.precedence"
+type = "predict-output"
+difficulty = "hard"
+title = "Minus and a power"
+prompt = "This one is a trap. What does this program show?"
+options = ["-9", "9", "-6"]
+explanation = "`**` goes before the minus sign. So Python works out `3 ** 2` first, which is 9, and then makes it negative: `-9`. To square minus three, write `(-3) ** 2`."

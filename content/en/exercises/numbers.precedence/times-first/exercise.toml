@@ -1,0 +1,8 @@
+id = "ex:numbers.precedence/times-first"
+concept = "numbers.precedence"
+type = "predict-output"
+difficulty = "easy"
+title = "Times comes first"
+prompt = "What does this program show?"
+options = ["14", "20", "24"]
+explanation = "Python does `*` before `+`. So it works out `3 * 4` first, which is 12. Then it adds 2 and shows `14`."
