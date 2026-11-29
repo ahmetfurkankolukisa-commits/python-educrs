@@ -11,6 +11,15 @@ count as a try").
 Bu karar docs/05-f3-mvp0.md §14 (satır 508: "zaman aşımı … deneme sayılmaz") ve §17.12'deki açık işi
 değiştirir. O dosyalar entegratörün: ana plana karar satırını entegratör ekler.
 
+**Entegratör adımı (birleştirmeden önce, bu PR'ın parçası sayılır):**
+- `docs/00-MASTER-PLAN.md`: sürüm bir artar (v0.36), değişiklik satırı: Check'te bitmeyen program
+  (süre sınırı, `reason: "time-limit"`) yanlış bir denemedir ve kendi mesajını alır; hiç başlamayan ya da
+  notlandırırken çöken worker "unavailable" kalır, deneme sayılmaz.
+- `docs/05-f3-mvp0.md` §14 satır 508: "zaman aşımı" yalnız "worker hiç başlamadı / sayfanın kendi süresi
+  doldu" demek olur; süre sınırında bitmeyen program bu kuralın dışına çıkar (bu dosyaya bağlantı).
+- `docs/05-f3-mvp0.md` §17.12'deki açık iş: sonsuz döngü kısmı bu paketle kapandı; sonsuz `print`
+  döngüsü (notlandırıcı işi, §7) açık kalır.
+
 ## 1. Bugün ne oluyor
 
 ```
@@ -34,11 +43,17 @@ Host'un sonuç mesajına **yeni, isteğe bağlı bir alan** eklenir: `reason`. `
 | Program süre sınırında bitmedi | `CHECK_TIMEOUT_MS` (10 s, worker hazır olduktan sonra) | `{status: "timeout", reason: "time-limit", error, extra: yok}` |
 | Notlandırma worker'ı hiç başlamadı | `CHECK_START_TIMEOUT_MS` (45 s) | `{status: "timeout", reason: "not-started", error, extra: yok}` |
 | Worker açılırken hata | — | `{status: "error", error}` (değişmedi) |
+| Notlandırma worker'ı hazır olduktan sonra çöktü (`onerror` ya da `fatal`) | — (hemen) | `{status: "error", error: "grading worker crashed: …"}` |
 | Meşgul | — | `{status: "error", error: "busy"}` (değişmedi) |
 
 - `reason` **yalnız host'un kendi zamanlayıcılarından** gelir. Worker'dan gelen sonuçta host yalnız
   `status`, `error`, `extra` alanlarını kopyalar (bugünkü gibi); öğrenci kodu `postMessage` ile
   `reason` uyduramaz. Uydursa bile kazancı yok: süre sınırı "yanlış" sayılır.
+- **Çökme programın suçu sayılmaz.** Hazır worker ölürse (yakalanmamış hata, `fatal`) host 10 s
+  beklemez: kontrolü hemen `status: "error"` ile bitirir, `reason` yok → sayfada "unavailable", deneme
+  sayılmaz. Gerekçe: "kimseye yanlışlıkla 'wrong' denmez" kuralı; çökme bizim tarafımızın hatası
+  olabilir (bellek, Pyodide). Öğrenci kodu `postMessage` ile `fatal` uydurursa kazancı yine yok:
+  `status: "error"` sonucunu zaten uydurabiliyordu, ikisi de yalnız "deneme sayılmadı" verir.
 - CSP, origin kilidi, `e.source` denetimi ve "notlandırma her zaman taze worker'da" kuralı **değişmez**.
   Değişiklik host.js'te iki `finishCheck(...)` çağrısına birer alan eklemekten ibaret.
 
@@ -109,7 +124,8 @@ Her yeni test kodu bilerek bozularak bir kez kırmızı görülür.
 - `apps/run/test/host.test.ts` (yeni; `src/` dışında, çünkü build `src/`'deki her dosyayı yayımlıyor):
   sahte `Worker`/`window` ile gerçek host.js: hazır worker 10 s içinde bitmezse `reason: "time-limit"`,
   worker 45 s içinde başlamazsa `reason: "not-started"`, worker'ın kendi gönderdiği `reason`
-  iletilmez, notlanan worker her seferinde öldürülür. vitest `include`'a `apps/run/test/` eklenir.
+  iletilmez, hazır olduktan sonra çöken worker (`onerror`, `fatal`) kontrolü hemen `status: "error"` ile
+  bitirir ve sonradan `time-limit` gelmez, notlanan worker her seferinde öldürülür. vitest `include`'a `apps/run/test/` eklenir.
 - `apps/web/src/lib/sandbox.test.ts`: `check()` host'un `status`/`reason`/`extra`'sını doğrulayıp
   döndürür; `reason`'sız (eski sandbox) → `reason: null`; yanlış tipli `reason` atılır.
 - `packages/i18n/src/core-keys.test.ts` (mevcut): yeni anahtar katalogda var mı, kendiliğinden denetler.

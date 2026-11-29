@@ -107,4 +107,47 @@ describe("sandbox host: a check that times out says which deadline passed", () =
     await vi.advanceTimersByTimeAsync(60_000);
     expect(toApp.filter((m) => m.runId === "c-ok")).toHaveLength(1);
   });
+
+  it("a grading worker that crashes mid-run ends the check at once as an error, never 'time-limit'", async () => {
+    fromApp({ type: "check", runId: "c-crash", code: "x = 1", spec: "{}", seed: 1 });
+    await flush();
+    const w = newest();
+    w.send({ type: "ready" });
+    await flush();
+    w.onerror?.({ message: "worker crashed" });
+    await flush();
+    const r = resultFor("c-crash");
+    expect(r).toMatchObject({ status: "error", error: "grading worker crashed: worker crashed" });
+    expect(r).not.toHaveProperty("reason");
+    expect(w.terminated).toBe(true);
+    // the 10 s deadline is gone: no later "time-limit" for the same check
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(toApp.filter((m) => m.runId === "c-crash")).toHaveLength(1);
+  });
+
+  it("a 'fatal' from a grading worker after it was ready ends the check at once as an error", async () => {
+    fromApp({ type: "check", runId: "c-fatal", code: "x = 1", spec: "{}", seed: 1 });
+    await flush();
+    const w = newest();
+    w.send({ type: "ready" });
+    await flush();
+    w.send({ type: "fatal", error: "Pyodide fatal error" });
+    await flush();
+    const r = resultFor("c-fatal");
+    expect(r).toMatchObject({ status: "error", error: "grading worker crashed: Pyodide fatal error" });
+    expect(r).not.toHaveProperty("reason");
+    expect(w.terminated).toBe(true);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(toApp.filter((m) => m.runId === "c-fatal")).toHaveLength(1);
+    // and the next check still runs in a fresh worker
+    fromApp({ type: "check", runId: "c-after", code: 'print("hi")', spec: "{}", seed: 1 });
+    await flush();
+    const w2 = newest();
+    expect(w2).not.toBe(w);
+    w2.send({ type: "ready" });
+    await flush();
+    w2.send({ type: "result", runId: "c-after", status: "ok", extra: '{"passed":true}' });
+    await flush();
+    expect(resultFor("c-after")).toMatchObject({ status: "ok" });
+  });
 });
