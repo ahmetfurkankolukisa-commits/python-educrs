@@ -90,6 +90,7 @@
   "lesson.compare.nothing": "(nothing)",
   "lesson.generic.wrong": "Have another look, then try again.",
   "lesson.check.unavailable": "Python didn't answer in time. This didn't count as a try. Check again.",
+  "lesson.check.time-limit": "Your program didn't finish within the time limit. Maybe a loop never ends. Look at the loop's condition and at what changes inside the loop.",
   "lesson.code.correct": "Well done! All {total} tests passed.",
   "lesson.code.wrong-output": "Your program runs, but its output is different.",
   "lesson.code.error": "Your program stopped with a {type}.",

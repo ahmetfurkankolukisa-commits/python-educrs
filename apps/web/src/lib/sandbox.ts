@@ -12,6 +12,15 @@ export interface RunResultMessage {
   readonly extra: unknown;
 }
 
+/** The sandbox's answer to a check, validated (protocol v1; docs/plans/timeout-feedback.md). */
+export interface CheckReply {
+  readonly status: string;
+  /** Which deadline passed when `status` is "timeout": "time-limit" or "not-started". Null from an older sandbox. */
+  readonly reason: string | null;
+  /** The grade (JSON), when there is one. */
+  readonly extra: unknown;
+}
+
 export interface RunHandlers {
   stdout(text: string): void;
   stderr(text: string): void;
@@ -33,7 +42,7 @@ export class SandboxClient {
   #acked = false;
   #ready = false;
   #runs = new Map<string, RunHandlers>();
-  #checks = new Map<string, (extra: unknown) => void>();
+  #checks = new Map<string, (reply: CheckReply | null) => void>();
   #onStatus: (s: SandboxStatus, reason?: string) => void = () => {};
 
   constructor(origin: string) {
@@ -83,13 +92,14 @@ export class SandboxClient {
 
   /**
    * Grade `code` against an exercise in a FRESH worker (the host guarantees it, plan §3.1).
-   * Resolves to the raw grade payload, or null if the sandbox never answered.
+   * Resolves to the sandbox's reply (status, timeout reason, raw grade payload), or null if the
+   * sandbox never answered.
    */
-  check(code: string, spec: object, seed: number): Promise<unknown> {
+  check(code: string, spec: object, seed: number): Promise<CheckReply | null> {
     const runId = `c-${crypto.randomUUID()}`;
     return new Promise((resolve) => {
       const timer = setTimeout(() => { this.#checks.delete(runId); resolve(null); }, CHECK_TIMEOUT_MS);
-      this.#checks.set(runId, (extra) => { clearTimeout(timer); resolve(extra); });
+      this.#checks.set(runId, (reply) => { clearTimeout(timer); resolve(reply); });
       this.#post({ type: "check", runId, code, spec: JSON.stringify(spec), seed });
     });
   }
@@ -121,7 +131,7 @@ export class SandboxClient {
     if (check) {
       if (m.type === "result") {
         this.#checks.delete(m.runId);
-        check(m.extra ?? null);
+        check({ status: isStr(m.status) ? m.status : "error", reason: isStr(m.reason) ? m.reason : null, extra: m.extra ?? null });
       }
       return;
     }
