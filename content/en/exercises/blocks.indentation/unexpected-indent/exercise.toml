@@ -1,0 +1,11 @@
+id = "ex:blocks.indentation/unexpected-indent"
+concept = "blocks.indentation"
+type = "predict-output"
+difficulty = "easy"
+title = "Spaces for no reason"
+prompt = "What happens when you run this program?"
+options = ["Start\nEnd", "Start\n    End"]
+explanation = "There is no `if` above the second line, so it can't start a block. Python shows an error: unexpected indent."
+
+[option_misconceptions]
+"Start\nEnd" = { id = "mc.indentation-cosmetic", message = "Spaces at the start of a line are not just for looks. With no `if` above it, the line can't have spaces, so Python shows an error." }

@@ -1,0 +1,11 @@
+id = "ex:blocks.indentation/inside-or-outside"
+concept = "blocks.indentation"
+type = "predict-output"
+difficulty = "easy"
+title = "Inside or outside?"
+prompt = "What does this program show? Look at the spaces at the start of each line."
+options = ["Done.", "Eat one!\nDone.", "You have apples.\nEat one!\nDone."]
+explanation = "`0 > 0` is `False`, so Python skips the whole block: both lines with 4 spaces. Only `Done.` is outside the block."
+
+[option_misconceptions]
+"Eat one!\nDone." = { id = "mc.indentation-cosmetic", message = "`print(\"Eat one!\")` has 4 spaces in front, so it is inside the `if` block. It runs only when the condition is `True`." }

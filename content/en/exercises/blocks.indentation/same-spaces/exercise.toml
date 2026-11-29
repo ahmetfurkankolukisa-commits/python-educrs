@@ -1,0 +1,11 @@
+id = "ex:blocks.indentation/same-spaces"
+concept = "blocks.indentation"
+type = "predict-output"
+difficulty = "medium"
+title = "Two spaces or four?"
+prompt = "What happens when you run this program? Count the spaces."
+options = ["A\nB", "A"]
+explanation = "`print(\"A\")` has 4 spaces and `print(\"B\")` has 2. Python can't tell which block the second line belongs to, so it shows an error."
+
+[option_misconceptions]
+"A\nB" = { id = "mc.indentation-cosmetic", message = "Every line in a block must start with the same spaces. Here one line has 4 and the next has 2, so Python shows an error." }
