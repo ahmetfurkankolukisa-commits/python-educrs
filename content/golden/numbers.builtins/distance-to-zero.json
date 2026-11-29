@@ -1,0 +1,10 @@
+{
+  "answer": "7",
+  "grader": 1,
+  "id": "ex:numbers.builtins/distance-to-zero",
+  "outcome": {
+    "error": null,
+    "stdout": "7\n"
+  },
+  "python": "3.14"
+}

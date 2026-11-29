@@ -1,0 +1,25 @@
+id = "ex:numbers.float/split-the-bill"
+concept = "numbers.float"
+type = "code"
+difficulty = "easy"
+title = "Split the bill"
+prompt = """
+Friends share a bill. The bill is in `bill`, and the number of friends is in `people`. Show what each person pays.
+
+For example, when `bill = 30` and `people = 4`, the program shows:
+
+    7.5
+
+Your program must work for **any** bill and any number of friends.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["bill", "people"]
+tests = [{ bill = 30, people = 4 }, { bill = 12, people = 3 }, { bill = 50, people = 8 }, { bill = 7, people = 2 }, { bill = 100, people = 5 }]
+
+[[hints]]
+text = "Each person pays the bill divided by the number of people."
+
+[[hints]]
+text = "Use `/` with the two variables: `print(bill / people)`."

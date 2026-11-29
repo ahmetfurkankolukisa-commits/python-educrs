@@ -1,0 +1,8 @@
+id = "ex:types.type-fn/whole-number"
+concept = "types.type-fn"
+type = "predict-output"
+difficulty = "easy"
+title = "The type of 7"
+prompt = "What does this program show?"
+options = ["<class 'int'>", "<class 'str'>", "7"]
+explanation = "`7` is a whole number with no quotes, so its type is `int`. `print` shows the type, not the number."

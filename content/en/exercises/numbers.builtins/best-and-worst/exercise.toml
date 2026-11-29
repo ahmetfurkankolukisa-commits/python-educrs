@@ -1,0 +1,26 @@
+id = "ex:numbers.builtins/best-and-worst"
+concept = "numbers.builtins"
+type = "code"
+difficulty = "easy"
+title = "Best and worst score"
+prompt = """
+A player has three scores: `first`, `second` and `third`. Show the best score, then the worst, with one `print`.
+
+For example, when the scores are `8`, `3` and `5`, the program shows:
+
+    8 3
+
+Your program must work for **any** three scores.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["first", "second", "third"]
+tests = [{ first = 8, second = 3, third = 5 }, { first = 1, second = 9, third = 4 }]
+random = { count = 6, types = { first = "int", second = "int", third = "int" } }
+
+[[hints]]
+text = "The best score is the biggest one. `max` and `min` can take three values."
+
+[[hints]]
+text = "`print(max(first, second, third), min(first, second, third))`"

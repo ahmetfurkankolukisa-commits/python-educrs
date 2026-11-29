@@ -1,0 +1,26 @@
+id = "ex:strings.concat/divider"
+concept = "strings.concat"
+type = "code"
+difficulty = "easy"
+title = "A line of dashes"
+prompt = """
+Show a line made of `width` dashes. Use `*`, not a long string you type yourself.
+
+For example, when `width = 10`, the program shows:
+
+    ----------
+
+Your program must work for **any** width.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["width"]
+tests = [{ width = 10 }, { width = 3 }]
+random = { count = 6, types = { width = "int" } }
+
+[[hints]]
+text = "Repeat the string `\"-\"` with `*` and the variable."
+
+[[hints]]
+text = "`print(\"-\" * width)`"

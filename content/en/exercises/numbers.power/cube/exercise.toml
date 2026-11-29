@@ -1,0 +1,8 @@
+id = "ex:numbers.power/cube"
+concept = "numbers.power"
+type = "predict-output"
+difficulty = "easy"
+title = "Two to the power of three"
+prompt = "What does this program show?"
+options = ["8", "6", "23"]
+explanation = "`2 ** 3` is 2 times 2 times 2, which is `8`. It is not 2 times 3."

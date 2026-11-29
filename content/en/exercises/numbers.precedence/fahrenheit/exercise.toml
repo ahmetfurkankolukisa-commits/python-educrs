@@ -1,0 +1,25 @@
+id = "ex:numbers.precedence/fahrenheit"
+concept = "numbers.precedence"
+type = "code"
+difficulty = "medium"
+title = "Fix the temperature"
+prompt = """
+This program should turn a temperature in Fahrenheit into Celsius. The rule is: take away 32 first, then multiply by 5 and divide by 9.
+
+But the program gives the wrong answer. Add **one** pair of brackets to fix it. For example, when `fahrenheit = 68`, the program shows:
+
+    20.0
+
+Your program must work for **any** temperature.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["fahrenheit"]
+tests = [{ fahrenheit = 68 }, { fahrenheit = 212 }, { fahrenheit = 32 }, { fahrenheit = 50 }, { fahrenheit = 14 }, { fahrenheit = -40 }, { fahrenheit = 104 }, { fahrenheit = 95 }]
+
+[[hints]]
+text = "Python does `*` before `-`, so it works out `32 * 5` first. Which part must happen first?"
+
+[[hints]]
+text = "Put brackets around the part that takes away 32: `(fahrenheit - 32) * 5 / 9`."

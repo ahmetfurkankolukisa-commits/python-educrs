@@ -1,0 +1,20 @@
+{
+  "answer": "//",
+  "grader": 1,
+  "id": "ex:numbers.floor-mod/whole-hours",
+  "outcomes": {
+    "%": {
+      "error": null,
+      "stdout": "15 hours\n"
+    },
+    "/": {
+      "error": null,
+      "stdout": "2.25 hours\n"
+    },
+    "//": {
+      "error": null,
+      "stdout": "2 hours\n"
+    }
+  },
+  "python": "3.14"
+}

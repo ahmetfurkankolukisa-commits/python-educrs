@@ -1,0 +1,26 @@
+id = "ex:numbers.int/egg-boxes"
+concept = "numbers.int"
+type = "code"
+difficulty = "easy"
+title = "Count the eggs"
+prompt = """
+A box of eggs has `rows` rows, and each row has `per_row` eggs. Show how many eggs are in the box.
+
+For example, when `rows = 2` and `per_row = 6`, the program shows:
+
+    12
+
+Your program must work for **any** two numbers.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["rows", "per_row"]
+tests = [{ rows = 2, per_row = 6 }, { rows = 3, per_row = 4 }]
+random = { count = 6, types = { rows = "int", per_row = "int" } }
+
+[[hints]]
+text = "Use the two variables, not the numbers. Python puts in their values for you."
+
+[[hints]]
+text = "Multiply them: `print(rows * per_row)`."

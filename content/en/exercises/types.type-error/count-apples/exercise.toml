@@ -1,0 +1,26 @@
+id = "ex:types.type-error/count-apples"
+concept = "types.type-error"
+type = "code"
+difficulty = "medium"
+title = "Count the apples"
+prompt = """
+This program stops with a `TypeError`. Fix the last line so it shows the text and the number.
+
+For example, when `apples = 5`, the program shows:
+
+    Apples: 5
+
+Your program must work for **any** number of apples.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["apples"]
+tests = [{ apples = 5 }, { apples = 12 }]
+random = { count = 6, types = { apples = "int" } }
+
+[[hints]]
+text = "`+` can't join a string and a number. `print` can show both if you give them as two separate values."
+
+[[hints]]
+text = "Use a comma instead of `+`: `print(\"Apples:\", apples)`."

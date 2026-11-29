@@ -1,0 +1,8 @@
+id = "ex:numbers.power/caret"
+concept = "numbers.power"
+type = "predict-output"
+difficulty = "medium"
+title = "A different sign"
+prompt = "This program uses `^`, not `**`. What does it show?"
+options = ["8", "1", "6"]
+explanation = "`^` is not a power in Python. It works on the bits inside the numbers, and here it gives `1`. For powers, always use `**`."

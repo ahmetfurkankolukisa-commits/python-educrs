@@ -1,0 +1,45 @@
+concept = "numbers.float"
+title = "Decimal numbers and /"
+
+[[steps]]
+kind = "explain"
+text = """
+A number with a decimal point, like `2.5` or `0.75`, is a **float**. Use a point, not a comma: `2.5`.
+
+`/` divides. It always gives a float, even when the answer is a whole number. So `8 / 4` is `2.0`, not `2`.
+
+When you mix an `int` and a float, you get a float too.
+"""
+example = """print(9 / 2)
+print(8 / 4)
+print(1.5 + 1)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float/halves"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float/whole-answer"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float/float-times"
+
+[[steps]]
+kind = "explain"
+text = """
+You can't divide by zero. Python stops with a `ZeroDivisionError`. Check the number after `/` when you see it.
+"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float/divide-by"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float/average"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float/split-the-bill"

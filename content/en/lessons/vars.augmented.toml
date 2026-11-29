@@ -1,0 +1,41 @@
+concept = "vars.augmented"
+title = "Shortcuts like +="
+
+[[steps]]
+kind = "explain"
+text = """
+Programs often change a variable by a little: add a point, take away a life. You could write `score = score + 5`.
+
+Python has a shortcut for this: `score += 5`. It means the same thing. Take the old value, add 5, and keep the new value in `score`.
+
+The same works with other signs: `-=`, `*=` and `/=`. The variable needs a value first, or Python stops with a `NameError`.
+"""
+example = """score = 20
+score += 5
+print(score)
+score -= 3
+print(score)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:vars.augmented/add-five"
+
+[[steps]]
+kind = "exercise"
+id = "ex:vars.augmented/two-steps"
+
+[[steps]]
+kind = "exercise"
+id = "ex:vars.augmented/copy-then-add"
+
+[[steps]]
+kind = "exercise"
+id = "ex:vars.augmented/lose-a-life"
+
+[[steps]]
+kind = "exercise"
+id = "ex:vars.augmented/swapped-signs"
+
+[[steps]]
+kind = "exercise"
+id = "ex:vars.augmented/level-up"

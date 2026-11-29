@@ -1,0 +1,10 @@
+{
+  "answer": "2.72",
+  "grader": 1,
+  "id": "ex:numbers.float-precision/two-digits",
+  "outcome": {
+    "error": null,
+    "stdout": "2.72\n"
+  },
+  "python": "3.14"
+}

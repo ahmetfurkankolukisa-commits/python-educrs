@@ -1,0 +1,17 @@
+{
+  "answer": "Error",
+  "grader": 1,
+  "id": "ex:types.type-error/text-plus-number",
+  "outcome": {
+    "error": {
+      "lineno": 1,
+      "message": "can only concatenate str (not \"int\") to str",
+      "offset": null,
+      "text": null,
+      "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 1, in <module>\nTypeError: can only concatenate str (not \"int\") to str\n",
+      "type": "TypeError"
+    },
+    "stdout": ""
+  },
+  "python": "3.14"
+}

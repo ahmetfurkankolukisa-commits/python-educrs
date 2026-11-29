@@ -1,0 +1,10 @@
+{
+  "answer": "-9",
+  "grader": 1,
+  "id": "ex:numbers.precedence/minus-squared",
+  "outcome": {
+    "error": null,
+    "stdout": "-9\n"
+  },
+  "python": "3.14"
+}

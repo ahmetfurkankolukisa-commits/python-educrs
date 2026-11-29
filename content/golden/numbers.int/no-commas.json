@@ -1,0 +1,10 @@
+{
+  "answer": "1 0",
+  "grader": 1,
+  "id": "ex:numbers.int/no-commas",
+  "outcome": {
+    "error": null,
+    "stdout": "1 0\n"
+  },
+  "python": "3.14"
+}

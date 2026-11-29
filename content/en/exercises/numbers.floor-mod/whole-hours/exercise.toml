@@ -1,0 +1,14 @@
+id = "ex:numbers.floor-mod/whole-hours"
+concept = "numbers.floor-mod"
+type = "fill-gap"
+difficulty = "easy"
+title = "Whole hours"
+prompt = "A film is 135 minutes long. Fill the gap so the program shows `2 hours`."
+template = """minutes = 135
+print(minutes ____ 60, "hours")"""
+tiles = ["//", "/", "%"]
+answer = "//"
+explanation = "An hour has 60 minutes. `135 // 60` is the number of whole hours: `2`."
+
+[tile_misconceptions]
+"/" = { id = "mc.int-division", message = "`/` always gives the exact answer as a float, so it shows `2.25`. Use `//` to keep only the whole hours." }

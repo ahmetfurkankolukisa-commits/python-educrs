@@ -1,0 +1,31 @@
+id = "ex:strings.concat/greeting"
+concept = "strings.concat"
+type = "code"
+difficulty = "medium"
+title = "Hello, with no gap"
+prompt = """
+Show `Hello, `, then the name, then `!` right after it, with no space before the `!`. Use `+`.
+
+For example, when `name = "Ada"`, the program shows:
+
+    Hello, Ada!
+
+Your program must work for **any** name.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["name"]
+tests = [{ name = "Ada" }, { name = "Grace Hopper" }]
+random = { count = 6, types = { name = "str" } }
+
+[[hints]]
+text = "Glue three strings with `+`: the greeting, the name and the `!`. Where does the space go?"
+
+[[hints]]
+text = "Put the space inside the first string: `print(\"Hello, \" + name + \"!\")`."
+
+[[misconceptions]]
+id = "mc.comma-vs-plus"
+program = "wrong/commas.py"
+message = "Commas in `print` put a space between the values, so there is a space before the `!`. Use `+` to glue the strings with no space."

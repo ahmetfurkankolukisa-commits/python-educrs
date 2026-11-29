@@ -1,0 +1,10 @@
+id = "ex:numbers.int/pick-the-sign"
+concept = "numbers.int"
+type = "fill-gap"
+difficulty = "easy"
+title = "Pick the sign"
+prompt = "Fill the gap so the program shows `42`."
+template = "print(6 ____ 7)"
+tiles = ["*", "+", "-"]
+answer = "*"
+explanation = "`6 * 7` means 6 times 7, and that is `42`."

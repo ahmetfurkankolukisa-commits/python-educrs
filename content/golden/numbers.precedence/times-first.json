@@ -1,0 +1,10 @@
+{
+  "answer": "14",
+  "grader": 1,
+  "id": "ex:numbers.precedence/times-first",
+  "outcome": {
+    "error": null,
+    "stdout": "14\n"
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,8 @@
+id = "ex:types.type-error/text-plus-number"
+concept = "types.type-error"
+type = "predict-output"
+difficulty = "easy"
+title = "Text plus a number"
+prompt = "What does this program show?"
+options = ["Age: 30", "Age:30"]
+explanation = "`\"Age: \"` is a string and `30` is an `int`. Python will not use `+` on a string and a number, so it stops with a `TypeError`."

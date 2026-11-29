@@ -1,0 +1,10 @@
+id = "ex:numbers.builtins/coldest"
+concept = "numbers.builtins"
+type = "fill-gap"
+difficulty = "easy"
+title = "The coldest day"
+prompt = "These are the temperatures of three days. Fill the gap so the program shows the coldest one, `-3`."
+template = "print(____(12, -3, 7))"
+tiles = ["min", "max", "Min"]
+answer = "min"
+explanation = "The coldest day has the smallest number. `min` gives the smallest value, `-3`."

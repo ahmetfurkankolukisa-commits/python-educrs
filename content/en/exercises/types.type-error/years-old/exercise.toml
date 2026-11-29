@@ -1,0 +1,10 @@
+id = "ex:types.type-error/years-old"
+concept = "types.type-error"
+type = "fill-gap"
+difficulty = "easy"
+title = "Years old"
+prompt = "Fill the gap so the program shows `I am 30 years old`."
+template = """print("I am " + ____ + " years old")"""
+tiles = ['"30"', "30", "30.0"]
+answer = '"30"'
+explanation = "All three parts are strings now, so `+` can glue them together."

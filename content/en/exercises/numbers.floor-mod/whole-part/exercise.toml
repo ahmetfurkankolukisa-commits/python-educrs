@@ -1,0 +1,8 @@
+id = "ex:numbers.floor-mod/whole-part"
+concept = "numbers.floor-mod"
+type = "predict-output"
+difficulty = "easy"
+title = "How many fives?"
+prompt = "What does this program show?"
+options = ["3", "3.4", "2"]
+explanation = "`//` divides and rounds down to a whole number. Five goes into 17 three times, with 2 left over, so it shows `3`."

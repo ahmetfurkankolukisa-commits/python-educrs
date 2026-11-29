@@ -1,0 +1,10 @@
+{
+  "answer": "3.5",
+  "grader": 1,
+  "id": "ex:numbers.float/halves",
+  "outcome": {
+    "error": null,
+    "stdout": "3.5\n"
+  },
+  "python": "3.14"
+}

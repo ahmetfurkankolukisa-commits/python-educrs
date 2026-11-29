@@ -1,0 +1,26 @@
+id = "ex:numbers.int/shopping-bill"
+concept = "numbers.int"
+type = "code"
+difficulty = "medium"
+title = "The shopping bill"
+prompt = """
+You buy some books. Each book costs 7. You also pay 2 for a bag. The number of books is in `books`.
+
+Show the total: the books times 7, plus 2. For example, when `books = 3`, the program shows:
+
+    23
+
+Your program must work for **any** number of books.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["books"]
+tests = [{ books = 3 }, { books = 1 }, { books = 10 }]
+random = { count = 6, types = { books = "int" } }
+
+[[hints]]
+text = "First work out what the books cost. Then add the bag."
+
+[[hints]]
+text = "Multiply first, then add the bag: `print(books * 7 + 2)`."

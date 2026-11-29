@@ -1,0 +1,8 @@
+id = "ex:numbers.precedence/brackets-first"
+concept = "numbers.precedence"
+type = "predict-output"
+difficulty = "easy"
+title = "Brackets come first"
+prompt = "Now the sum has brackets. What does this program show?"
+options = ["20", "14", "24"]
+explanation = "Python works out the brackets first: `2 + 3` is 5. Then 5 times 4 is `20`."

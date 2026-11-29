@@ -1,0 +1,58 @@
+{
+  "grader": 1,
+  "id": "ex:types.type-error/count-apples",
+  "misconceptions": {},
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 8,
+    "tests_total": 8
+  },
+  "starter": {
+    "error": {
+      "lineno": 2,
+      "message": "can only concatenate str (not \"int\") to str",
+      "offset": null,
+      "text": "print(\"Apples:\" + apples)",
+      "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 2, in <module>\n    print(\"Apples:\" + apples)\n          ~~~~~~~~~~^~~~~~~~\nTypeError: can only concatenate str (not \"int\") to str\n",
+      "type": "TypeError"
+    },
+    "explanation": {
+      "id": "runtime.generic",
+      "lineno": 2,
+      "params": {
+        "type": "TypeError"
+      }
+    },
+    "failed": {
+      "actual": "",
+      "error": {
+        "lineno": 2,
+        "message": "can only concatenate str (not \"int\") to str",
+        "offset": null,
+        "text": "print(\"Apples:\" + apples)",
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 2, in <module>\n    print(\"Apples:\" + apples)\n          ~~~~~~~~~~^~~~~~~~\nTypeError: can only concatenate str (not \"int\") to str\n",
+        "type": "TypeError"
+      },
+      "expected": "Apples: 5\n",
+      "inputs": {
+        "apples": 5
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "runtime",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 8
+  }
+}

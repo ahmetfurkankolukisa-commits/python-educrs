@@ -1,0 +1,12 @@
+id = "ex:numbers.precedence/fair-average"
+concept = "numbers.precedence"
+type = "fill-gap"
+difficulty = "medium"
+title = "A fair average"
+prompt = "The average of 4 and 8 is 6. Fill the gap so the program shows `6.0`."
+template = """a = 4
+b = 8
+print(____ / 2)"""
+tiles = ["(a + b)", "a + b", "a * b"]
+answer = "(a + b)"
+explanation = "The brackets make Python add first. Then it divides the sum, 12, by 2."

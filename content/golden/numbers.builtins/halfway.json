@@ -1,0 +1,10 @@
+{
+  "answer": "4 6",
+  "grader": 1,
+  "id": "ex:numbers.builtins/halfway",
+  "outcome": {
+    "error": null,
+    "stdout": "4 6\n"
+  },
+  "python": "3.14"
+}

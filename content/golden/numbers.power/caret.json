@@ -1,0 +1,10 @@
+{
+  "answer": "1",
+  "grader": 1,
+  "id": "ex:numbers.power/caret",
+  "outcome": {
+    "error": null,
+    "stdout": "1\n"
+  },
+  "python": "3.14"
+}

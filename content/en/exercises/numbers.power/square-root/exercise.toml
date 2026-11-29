@@ -1,0 +1,8 @@
+id = "ex:numbers.power/square-root"
+concept = "numbers.power"
+type = "predict-output"
+difficulty = "hard"
+title = "A half power"
+prompt = "The power here is `0.5`. What does this program show?"
+options = ["3.0", "3", "4.5"]
+explanation = "A power of `0.5` gives the square root: 3 times 3 is 9. The power is a float, so the answer is a float: `3.0`."

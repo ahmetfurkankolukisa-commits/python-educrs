@@ -1,0 +1,36 @@
+{
+  "answer": "round",
+  "grader": 1,
+  "id": "ex:numbers.float-precision/pick-round",
+  "outcomes": {
+    "Round": {
+      "error": {
+        "lineno": 1,
+        "message": "name 'Round' is not defined",
+        "name": "Round",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 1, in <module>\nNameError: name 'Round' is not defined. Did you mean: 'round'?\n",
+        "type": "NameError"
+      },
+      "stdout": ""
+    },
+    "rond": {
+      "error": {
+        "lineno": 1,
+        "message": "name 'rond' is not defined",
+        "name": "rond",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 1, in <module>\nNameError: name 'rond' is not defined. Did you mean: 'round'?\n",
+        "type": "NameError"
+      },
+      "stdout": ""
+    },
+    "round": {
+      "error": null,
+      "stdout": "0.3\n"
+    }
+  },
+  "python": "3.14"
+}

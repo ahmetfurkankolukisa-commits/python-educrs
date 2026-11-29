@@ -1,0 +1,8 @@
+id = "ex:strings.concat/digits-as-text"
+concept = "strings.concat"
+type = "predict-output"
+difficulty = "medium"
+title = "Numbers in quotes"
+prompt = "Look at the quotes. What does this program show?"
+options = ["55", "10", "5 5"]
+explanation = "With quotes, `\"5\"` is text, not a number. So `+` glues the two strings together and shows `55`."

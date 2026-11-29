@@ -1,0 +1,12 @@
+id = "ex:vars.augmented/lose-a-life"
+concept = "vars.augmented"
+type = "fill-gap"
+difficulty = "easy"
+title = "Lose a life"
+prompt = "The player has 3 lives and loses one. Fill the gap so the program shows `2`."
+template = """lives = 3
+lives ____ 1
+print(lives)"""
+tiles = ["-=", "=-", "+="]
+answer = "-="
+explanation = "`lives -= 1` takes 1 away from the old value. 3 take away 1 is `2`."

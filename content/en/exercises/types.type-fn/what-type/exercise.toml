@@ -1,0 +1,25 @@
+id = "ex:types.type-fn/what-type"
+concept = "types.type-fn"
+type = "code"
+difficulty = "easy"
+title = "What type is it?"
+prompt = """
+The program shows `value`. Change it so it shows the **type** of `value` instead.
+
+For example, when `value = 42`, the program shows:
+
+    <class 'int'>
+
+Your program must work for **any** value: a number, a decimal or text.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["value"]
+tests = [{ value = 42 }, { value = "42" }, { value = 4.2 }, { value = "hello" }, { value = -3 }, { value = 0.5 }]
+
+[[hints]]
+text = "Put `value` inside `type(...)`, and that inside `print(...)`."
+
+[[hints]]
+text = "`print(type(value))`"

@@ -1,0 +1,10 @@
+id = "ex:numbers.power/hundred"
+concept = "numbers.power"
+type = "fill-gap"
+difficulty = "easy"
+title = "One hundred"
+prompt = "Fill the gap so the program shows `100`."
+template = "print(10 ____ 2)"
+tiles = ["**", "*", "^"]
+answer = "**"
+explanation = "`10 ** 2` is 10 times 10, which is `100`."

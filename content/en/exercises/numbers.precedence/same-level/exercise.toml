@@ -1,0 +1,8 @@
+id = "ex:numbers.precedence/same-level"
+concept = "numbers.precedence"
+type = "predict-output"
+difficulty = "medium"
+title = "Two minus signs"
+prompt = "What does this program show?"
+options = ["3", "9", "-3"]
+explanation = "Both signs are at the same level, so Python goes from left to right. First `10 - 4` is 6, and then 6 take away 3 is `3`."

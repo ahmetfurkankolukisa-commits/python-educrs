@@ -1,0 +1,27 @@
+{
+  "answer": "4",
+  "grader": 1,
+  "id": "ex:numbers.float/divide-by",
+  "outcomes": {
+    "0": {
+      "error": {
+        "lineno": 1,
+        "message": "division by zero",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 1, in <module>\nZeroDivisionError: division by zero\n",
+        "type": "ZeroDivisionError"
+      },
+      "stdout": ""
+    },
+    "4": {
+      "error": null,
+      "stdout": "2.5\n"
+    },
+    "5": {
+      "error": null,
+      "stdout": "2.0\n"
+    }
+  },
+  "python": "3.14"
+}

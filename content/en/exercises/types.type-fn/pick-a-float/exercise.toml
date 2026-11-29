@@ -1,0 +1,10 @@
+id = "ex:types.type-fn/pick-a-float"
+concept = "types.type-fn"
+type = "fill-gap"
+difficulty = "easy"
+title = "Pick a float"
+prompt = "Fill the gap so the program shows `<class 'float'>`."
+template = "print(type(____))"
+tiles = ["4.5", "45", '"4.5"']
+answer = "4.5"
+explanation = "`4.5` has a decimal point and no quotes, so it is a float."

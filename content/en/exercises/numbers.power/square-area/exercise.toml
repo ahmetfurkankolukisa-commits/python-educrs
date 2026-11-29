@@ -1,0 +1,26 @@
+id = "ex:numbers.power/square-area"
+concept = "numbers.power"
+type = "code"
+difficulty = "easy"
+title = "The area of a square"
+prompt = """
+A square has sides of length `side`. Its area is the side times itself, which is `side` to the power of 2. Show the area.
+
+For example, when `side = 7`, the program shows:
+
+    49
+
+Your program must work for **any** side.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["side"]
+tests = [{ side = 7 }, { side = 3 }]
+random = { count = 6, types = { side = "int" } }
+
+[[hints]]
+text = "A number times itself is that number to the power of 2."
+
+[[hints]]
+text = "`print(side ** 2)`"
