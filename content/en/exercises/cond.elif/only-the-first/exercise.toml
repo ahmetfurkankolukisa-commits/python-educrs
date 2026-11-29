@@ -1,0 +1,11 @@
+id = "ex:cond.elif/only-the-first"
+concept = "cond.elif"
+type = "predict-output"
+difficulty = "easy"
+title = "Only the first"
+prompt = "What does this program show? Both conditions are `True`."
+options = ["Very hot", "Very hot\nWarm", "Warm"]
+explanation = "`35 > 30` is `True`, so Python runs that block. Then it skips the rest of the chain. It never even checks `35 > 20`."
+
+[option_misconceptions]
+"Very hot\nWarm" = { id = "mc.elif-all-run", message = "In one chain, only the first `True` block runs. `35 > 20` is also `True`, but Python skips it after `Very hot`." }

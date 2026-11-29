@@ -1,0 +1,11 @@
+id = "ex:cond.elif/order-matters"
+concept = "cond.elif"
+type = "predict-output"
+difficulty = "medium"
+title = "The order matters"
+prompt = "What does this program show?"
+options = ["Pass", "Top score", "Pass\nTop score"]
+explanation = "Python checks `95 >= 50` first. It is `True`, so the program shows `Pass` and skips the rest. To show `Top score`, check `score >= 90` first."
+
+[option_misconceptions]
+"Pass\nTop score" = { id = "mc.elif-all-run", message = "Only one block of a chain runs: the first one that is `True`. Here that is `Pass`, so the `elif` is skipped." }

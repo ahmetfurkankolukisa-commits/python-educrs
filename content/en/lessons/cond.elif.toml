@@ -1,0 +1,46 @@
+concept = "cond.elif"
+title = "elif chains"
+
+[[steps]]
+kind = "explain"
+text = """
+Sometimes there are more than two cases. `elif` means "else if". It adds one more condition to the chain.
+
+Python checks the conditions from top to bottom. It runs the block of the **first** condition that is `True`.
+Then it skips the rest of the chain, even if other conditions are `True` too.
+
+`else` at the end catches every other case. So the order of the conditions matters.
+"""
+example = """score = 85
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+else:
+    print("Keep trying")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.elif/only-the-first"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.elif/order-matters"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.elif/two-ifs"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.elif/fill-elif"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.elif/grade-letters"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.elif/weather-words"
