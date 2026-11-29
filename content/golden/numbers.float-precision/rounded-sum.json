@@ -1,0 +1,10 @@
+{
+  "answer": "0.8",
+  "grader": 1,
+  "id": "ex:numbers.float-precision/rounded-sum",
+  "outcome": {
+    "error": null,
+    "stdout": "0.8\n"
+  },
+  "python": "3.14"
+}

@@ -5,7 +5,7 @@
   import { catalog, t, type MessageKey } from "@educrs/i18n";
   import { Button, ChoiceList, CodeBlock, FeedbackPanel, GapFill, GoalPicker, HintLadder, LessonComplete, LessonHeader, Markdown } from "@educrs/ui";
   import {
-    EVENT, canReveal, checkFeedback, fillFeedback, flow, lessonRun, parseGrade, predictFeedback, resumePoint, revealRatio,
+    EVENT, canReveal, checkFeedback, fillFeedback, flow, lessonRun, parseCheckReply, predictFeedback, resumePoint, revealRatio,
     startFlow, summary, type Exercise, type Explanation, type Feedback, type FlowAction, type FlowState, type Lesson,
     type StepKind, type Tone,
   } from "@educrs/core";
@@ -143,7 +143,8 @@
       if (sandbox !== "ready") return;
       checking = true;
       const seed = (crypto.getRandomValues(new Uint32Array(1))[0] as number) >>> 1;
-      fb = checkFeedback(ex, parseGrade(await client.check(code, ex, seed)));
+      // A program that ran past the time limit is a wrong try; a sandbox that never answered is not.
+      fb = checkFeedback(ex, parseCheckReply(await client.check(code, ex, seed)));
       checking = false;
     }
     const before = fs;
@@ -334,6 +335,7 @@
               status={sandbox}
               {failReason}
               bind:code
+              starter={ex.starter}
               id="code-{view.step}"
               label={t("lesson.program")}
               errorLine={view.phase === "feedback" ? (view.feedback?.errorLine ?? null) : null}

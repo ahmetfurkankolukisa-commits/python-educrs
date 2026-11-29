@@ -1,0 +1,10 @@
+id = "ex:numbers.float/divide-by"
+concept = "numbers.float"
+type = "fill-gap"
+difficulty = "easy"
+title = "Divide by what?"
+prompt = "Fill the gap so the program shows `2.5`."
+template = "print(10 / ____)"
+tiles = ["4", "0", "5"]
+answer = "4"
+explanation = "Ten divided by four is `2.5`."

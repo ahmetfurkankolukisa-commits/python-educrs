@@ -1,0 +1,8 @@
+id = "ex:types.type-fn/mixed-sum"
+concept = "types.type-fn"
+type = "predict-output"
+difficulty = "medium"
+title = "An int plus a float"
+prompt = "What does this program show?"
+options = ["<class 'float'>", "<class 'int'>", "5.5"]
+explanation = "`2 + 3.5` is `5.5`. When you mix an `int` and a float, the answer is a float."

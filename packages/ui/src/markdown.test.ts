@@ -1,6 +1,32 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { parseInline, parseMarkdown } from "./markdown.ts";
+import { type Inline, parseInline, parseMarkdown } from "./markdown.ts";
+
+/**
+ * Emphasis the author did not mean. In prose an operator (`*`, `**`) must be in backticks
+ * (docs/plans/README.md), because the parser reads `*…*` as emphasis. So outside code:
+ * - no `*` may be left as literal text ("3 * 4 * 5"),
+ * - an em/strong must hug its words ("2 ** 3 ** 2" makes a strong " 3 ") and
+ * - must not sit inside a word or number ("3*4*5" makes an em "4").
+ */
+function strayEmphasis(md: string): string[] {
+  const problems: string[] = [];
+  const flat = (nodes: readonly Inline[]): string => nodes.map((n) => ("children" in n ? flat(n.children) : n.text)).join("");
+  const walk = (nodes: readonly Inline[]) => {
+    nodes.forEach((n, i) => {
+      if (n.kind === "text" && n.text.includes("*")) problems.push(`literal * in prose: "${n.text}"`);
+      if (n.kind !== "em" && n.kind !== "strong") return;
+      const inner = flat(n.children);
+      if (inner !== inner.trim()) problems.push(`${n.kind} with spaces at its edge: "${inner}"`);
+      const before = nodes[i - 1], after = nodes[i + 1];
+      if (before?.kind === "text" && /[\p{L}\p{N}]$/u.test(before.text)) problems.push(`${n.kind} inside a word: "${before.text}|${inner}"`);
+      if (after?.kind === "text" && /^[\p{L}\p{N}]/u.test(after.text)) problems.push(`${n.kind} inside a word: "${inner}|${after.text}"`);
+      walk(n.children);
+    });
+  };
+  for (const b of parseMarkdown(md)) if (b.kind === "p") walk(b.children);
+  return problems;
+}
 
 describe("markdown subset", () => {
   it("inline code, strong and emphasis, nested", () => {
@@ -52,6 +78,14 @@ describe("markdown subset", () => {
       const words = (s: string) => s.replace(/[`*\s]/g, "");
       const rendered = blocks.map((b) => (b.kind === "p" ? flat(b.children as any[]) : b.text)).join("");
       expect(words(rendered), t).toBe(words(t.replace(/```\w*/g, "")));
+      expect(strayEmphasis(t), t).toEqual([]);
     }
+  });
+
+  it("the stray-emphasis check catches operators written without backticks", () => {
+    expect(strayEmphasis("Press **Run**, *then* `3 * 4`.\n\n    ****\n    * box")).toEqual([]);
+    expect(strayEmphasis("It shows 3 * 4 * 5.")).not.toEqual([]); // literal *
+    expect(strayEmphasis("It shows 3*4*5.")).not.toEqual([]); // em "4" inside a number
+    expect(strayEmphasis("Try 2 ** 3 ** 2.")).not.toEqual([]); // strong " 3 "
   });
 });

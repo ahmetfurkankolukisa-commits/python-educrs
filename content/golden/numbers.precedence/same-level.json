@@ -1,0 +1,10 @@
+{
+  "answer": "3",
+  "grader": 1,
+  "id": "ex:numbers.precedence/same-level",
+  "outcome": {
+    "error": null,
+    "stdout": "3\n"
+  },
+  "python": "3.14"
+}

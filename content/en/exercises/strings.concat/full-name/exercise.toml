@@ -1,0 +1,15 @@
+id = "ex:strings.concat/full-name"
+concept = "strings.concat"
+type = "fill-gap"
+difficulty = "medium"
+title = "A full name"
+prompt = "Fill the gap so the program shows `Ada Lovelace`, with a space in the middle."
+template = """first = "Ada"
+last = "Lovelace"
+print(first ____ last)"""
+tiles = ['+ " " +', "+", "* 2 +"]
+answer = '+ " " +'
+explanation = "`+` adds no space, so the middle string `\" \"` puts one between the two names."
+
+[tile_misconceptions]
+"+" = { id = "mc.comma-vs-plus", message = "`+` glues text together with no space, so this shows `AdaLovelace`. Glue a space in the middle too: `first + \" \" + last`." }

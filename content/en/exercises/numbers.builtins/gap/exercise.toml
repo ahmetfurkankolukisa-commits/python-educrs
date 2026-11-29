@@ -1,0 +1,26 @@
+id = "ex:numbers.builtins/gap"
+concept = "numbers.builtins"
+type = "code"
+difficulty = "medium"
+title = "How far apart?"
+prompt = """
+Show how far apart `a` and `b` are. The answer must never be negative, even when `b` is bigger than `a`.
+
+For example, when `a = 3` and `b = 10`, the program shows:
+
+    7
+
+Your program must work for **any** two numbers.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["a", "b"]
+tests = [{ a = 3, b = 10 }, { a = 10, b = 3 }, { a = -4, b = 4 }]
+random = { count = 6, types = { a = "int", b = "int" } }
+
+[[hints]]
+text = "`a - b` is negative when `b` is bigger. Which helper drops the minus sign?"
+
+[[hints]]
+text = "`print(abs(a - b))`"

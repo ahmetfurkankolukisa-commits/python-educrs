@@ -1,0 +1,10 @@
+{
+  "answer": "12",
+  "grader": 1,
+  "id": "ex:numbers.int/times-table",
+  "outcome": {
+    "error": null,
+    "stdout": "12\n"
+  },
+  "python": "3.14"
+}

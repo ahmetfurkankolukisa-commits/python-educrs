@@ -1,0 +1,11 @@
+id = "ex:strings.concat/glue"
+concept = "strings.concat"
+type = "predict-output"
+difficulty = "easy"
+title = "Glue two words"
+prompt = "What does this program show?"
+options = ["sunflower", "sun flower", "sun + flower"]
+explanation = "`+` glues the two strings into one, with nothing between them: `sunflower`."
+
+[option_misconceptions]
+"sun flower" = { id = "mc.comma-vs-plus", message = "`+` glues text together with no space. A comma in `print` adds a space, but `+` does not." }

@@ -1,0 +1,37 @@
+concept = "strings.concat"
+title = "Joining and repeating text"
+
+[[steps]]
+kind = "explain"
+text = """
+`+` and `*` work on text too. With text, `+` glues two strings into one. It adds no space, so put one in yourself if you need it.
+
+`*` with a string and an `int` repeats the string. `"ab" * 3` is `"ababab"`.
+"""
+example = """print("rain" + "bow")
+print("Hi" + " " + "there")
+print("ab" * 3)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:strings.concat/glue"
+
+[[steps]]
+kind = "exercise"
+id = "ex:strings.concat/laugh"
+
+[[steps]]
+kind = "exercise"
+id = "ex:strings.concat/digits-as-text"
+
+[[steps]]
+kind = "exercise"
+id = "ex:strings.concat/full-name"
+
+[[steps]]
+kind = "exercise"
+id = "ex:strings.concat/divider"
+
+[[steps]]
+kind = "exercise"
+id = "ex:strings.concat/greeting"

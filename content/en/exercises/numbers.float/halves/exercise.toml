@@ -1,0 +1,11 @@
+id = "ex:numbers.float/halves"
+concept = "numbers.float"
+type = "predict-output"
+difficulty = "easy"
+title = "Seven halves"
+prompt = "What does this program show?"
+options = ["3.5", "3", "4"]
+explanation = "`/` gives the exact answer, with a decimal point. Seven divided by two is `3.5`."
+
+[option_misconceptions]
+"3" = { id = "mc.int-division", message = "`/` does not cut off the part after the point. It gives the exact answer, `3.5`." }

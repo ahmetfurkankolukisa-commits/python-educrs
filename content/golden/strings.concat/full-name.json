@@ -1,0 +1,20 @@
+{
+  "answer": "+ \" \" +",
+  "grader": 1,
+  "id": "ex:strings.concat/full-name",
+  "outcomes": {
+    "* 2 +": {
+      "error": null,
+      "stdout": "AdaAdaLovelace\n"
+    },
+    "+": {
+      "error": null,
+      "stdout": "AdaLovelace\n"
+    },
+    "+ \" \" +": {
+      "error": null,
+      "stdout": "Ada Lovelace\n"
+    }
+  },
+  "python": "3.14"
+}

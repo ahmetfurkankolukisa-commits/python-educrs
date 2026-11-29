@@ -1,0 +1,8 @@
+id = "ex:vars.augmented/add-five"
+concept = "vars.augmented"
+type = "predict-output"
+difficulty = "easy"
+title = "Five more points"
+prompt = "What does this program show?"
+options = ["15", "5", "10"]
+explanation = "`score += 5` takes the old value, 10, and adds 5. Now `score` is `15`."

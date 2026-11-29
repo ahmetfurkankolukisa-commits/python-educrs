@@ -1,0 +1,8 @@
+id = "ex:numbers.float-precision/two-digits"
+concept = "numbers.float-precision"
+type = "predict-output"
+difficulty = "easy"
+title = "Keep two digits"
+prompt = "What does this program show?"
+options = ["2.72", "2.71", "2.7"]
+explanation = "`round(2.71828, 2)` keeps 2 digits after the point. The next digit is 8, so it rounds up to `2.72`."

@@ -1,0 +1,25 @@
+id = "ex:numbers.power/any-power"
+concept = "numbers.power"
+type = "code"
+difficulty = "medium"
+title = "Any power"
+prompt = """
+Show `base` to the power of `exponent`.
+
+For example, when `base = 2` and `exponent = 10`, the program shows:
+
+    1024
+
+Your program must work for **any** base and exponent.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["base", "exponent"]
+tests = [{ base = 2, exponent = 10 }, { base = 3, exponent = 4 }, { base = 10, exponent = 3 }, { base = 5, exponent = 0 }, { base = 7, exponent = 1 }]
+
+[[hints]]
+text = "Use the two variables with the power sign between them."
+
+[[hints]]
+text = "`print(base ** exponent)`"

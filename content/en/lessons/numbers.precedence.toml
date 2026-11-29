@@ -1,0 +1,40 @@
+concept = "numbers.precedence"
+title = "Which sign goes first"
+
+[[steps]]
+kind = "explain"
+text = """
+When a sum has several signs, Python does not just go from left to right. It follows the same order as maths at school.
+
+First comes `**`. Next come `*`, `/`, `//` and `%`. Last come `+` and `-`. Signs at the same level go from left to right. Only `**` goes from right to left: `2 ** 3 ** 2` is `2 ** 9`.
+
+A minus sign in front of a number, like in `-5`, is not a take-away. It waits only for `**`. It goes before `*`, `/`, `//` and `%`.
+
+Brackets change the order: Python works out what is inside them first.
+"""
+example = """print(1 + 2 * 5)
+print((1 + 2) * 5)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.precedence/times-first"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.precedence/brackets-first"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.precedence/same-level"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.precedence/fair-average"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.precedence/minus-squared"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.precedence/fahrenheit"

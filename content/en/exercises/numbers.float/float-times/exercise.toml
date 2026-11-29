@@ -1,0 +1,8 @@
+id = "ex:numbers.float/float-times"
+concept = "numbers.float"
+type = "predict-output"
+difficulty = "easy"
+title = "A float times two"
+prompt = "What does this program show?"
+options = ["5.0", "5", "2.52.5"]
+explanation = "`2.5` is a float. A float times an `int` gives a float, so Python shows `5.0`."

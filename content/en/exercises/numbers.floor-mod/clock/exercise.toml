@@ -1,0 +1,25 @@
+id = "ex:numbers.floor-mod/clock"
+concept = "numbers.floor-mod"
+type = "code"
+difficulty = "medium"
+title = "Hours and minutes"
+prompt = """
+Turn `minutes` into hours and minutes. Show the whole hours, then the minutes that are left over, with one `print`.
+
+For example, when `minutes = 135`, the program shows:
+
+    2 15
+
+Your program must work for **any** number of minutes.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["minutes"]
+tests = [{ minutes = 135 }, { minutes = 60 }, { minutes = 59 }, { minutes = 200 }, { minutes = 0 }, { minutes = 1000 }]
+
+[[hints]]
+text = "An hour has 60 minutes. Use `//` for the whole hours and `%` for the minutes left over."
+
+[[hints]]
+text = "`print(minutes // 60, minutes % 60)`"

@@ -1,0 +1,8 @@
+id = "ex:strings.concat/laugh"
+concept = "strings.concat"
+type = "predict-output"
+difficulty = "easy"
+title = "Laugh three times"
+prompt = "What does this program show?"
+options = ["hahaha", "ha ha ha", "ha3"]
+explanation = "A string times 3 is the string three times, with nothing between: `hahaha`."

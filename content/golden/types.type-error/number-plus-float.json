@@ -1,0 +1,10 @@
+{
+  "answer": "6.5",
+  "grader": 1,
+  "id": "ex:types.type-error/number-plus-float",
+  "outcome": {
+    "error": null,
+    "stdout": "6.5\n"
+  },
+  "python": "3.14"
+}

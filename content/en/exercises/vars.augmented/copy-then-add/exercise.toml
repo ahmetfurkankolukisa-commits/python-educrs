@@ -1,0 +1,11 @@
+id = "ex:vars.augmented/copy-then-add"
+concept = "vars.augmented"
+type = "predict-output"
+difficulty = "medium"
+title = "Does b change too?"
+prompt = "Trace this program. What does it show?"
+options = ["6 5", "6 6", "5 5"]
+explanation = "`b = a` copies the value 5 into `b`. Then `a += 1` gives only `a` a new value, 6. `b` still holds `5`."
+
+[option_misconceptions]
+"6 6" = { id = "mc.vars-auto-update", message = "`b = a` copies the value `a` has at that moment. Changing `a` later with `+=` does not change `b`." }

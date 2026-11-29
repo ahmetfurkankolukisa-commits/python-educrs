@@ -1,0 +1,8 @@
+id = "ex:vars.augmented/two-steps"
+concept = "vars.augmented"
+type = "predict-output"
+difficulty = "medium"
+title = "Two changes"
+prompt = "Follow `coins` line by line. What does this program show?"
+options = ["10", "12", "4"]
+explanation = "`coins` starts at 4. `coins *= 3` makes it 12. Then `coins -= 2` makes it `10`."

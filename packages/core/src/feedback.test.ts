@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Bundle, Exercise, FillExercise, PredictExercise, SandboxExercise } from "./content.ts";
-import { checkFeedback, fillFeedback, parseGrade, predictFeedback } from "./feedback.ts";
+import { TIME_LIMIT, checkFeedback, fillFeedback, parseCheckReply, parseGrade, predictFeedback } from "./feedback.ts";
+import { canReveal, flow, startFlow, type FlowState } from "./lesson-flow.ts";
 
 // The real bundle: these tests break if the pipeline's output and the core's types drift apart.
 const bundle = JSON.parse(readFileSync(new URL("../../../content/build/exercises.json", import.meta.url), "utf8")) as Bundle;
@@ -81,5 +82,59 @@ describe("parseGrade: everything from the sandbox is untrusted", () => {
   it("keeps only string/number explanation params", () => {
     const g = parseGrade({ passed: false, explanation: { id: "a", lineno: 1, params: { ok: "x", n: 2, bad: { evil: true } } } });
     expect(g?.explanation?.params).toEqual({ ok: "x", n: 2 });
+  });
+});
+
+// docs/plans/timeout-feedback.md: the two timeouts of a check are told apart by the host's `reason`.
+describe("a check that timed out (owner decision 2026-11-29)", () => {
+  const code = byId<SandboxExercise>("ex:vars.use/greet-by-name");
+  const verbatim = byId<SandboxExercise>("ex:vars.use/type-and-check");
+  const timeLimit = { status: "timeout", reason: "time-limit", error: "no result after 10000 ms", extra: null };
+  const notStarted = { status: "timeout", reason: "not-started", error: "grading worker did not start within 45000 ms", extra: null };
+
+  it("parseCheckReply: the program ran past the time limit", () => {
+    expect(parseCheckReply(timeLimit)).toBe(TIME_LIMIT);
+  });
+
+  it("parseCheckReply: a worker that never started, an older sandbox without `reason`, or nothing at all is 'never came back'", () => {
+    expect(parseCheckReply(notStarted)).toBeNull();
+    expect(parseCheckReply({ status: "timeout", reason: null, extra: null })).toBeNull(); // old sandbox
+    expect(parseCheckReply({ status: "timeout", extra: null })).toBeNull();
+    expect(parseCheckReply({ status: "error", reason: null, extra: null })).toBeNull(); // busy, failed to start
+    expect(parseCheckReply(null)).toBeNull(); // the page's own deadline passed
+    for (const bad of [7, "time-limit", [], { status: "timeout", reason: ["time-limit"] }, { status: "TIMEOUT", reason: "time-limit" }]) {
+      expect(parseCheckReply(bad)).toBeNull();
+    }
+  });
+
+  it("parseCheckReply: `reason` only counts with status 'timeout'; a grade is read from `extra`", () => {
+    const grade = JSON.stringify({ passed: true, seed: 3 });
+    expect(parseCheckReply({ status: "ok", reason: "time-limit", extra: grade })).toMatchObject({ passed: true, seed: 3 });
+    expect(parseCheckReply({ status: "ok", reason: null, extra: grade })).toEqual(parseGrade(grade));
+  });
+
+  it("the time limit is a wrong try with its own message, for code and verbatim alike", () => {
+    for (const ex of [code, verbatim]) {
+      expect(checkFeedback(ex, parseCheckReply(timeLimit))).toEqual({ tone: "wrong", message: { key: "lesson.check.time-limit" }, problem: "time-limit" });
+    }
+  });
+
+  it("a worker that never started keeps today's 'unavailable' message", () => {
+    expect(checkFeedback(code, parseCheckReply(notStarted))).toEqual({ tone: "unavailable", message: { key: "lesson.check.unavailable" } });
+  });
+
+  it("the time limit counts as a try: after two, 'Show me' opens; a worker that never started does not count", () => {
+    const tryOnce = (s: FlowState, reply: unknown) =>
+      flow(flow(s, { type: "checked", feedback: checkFeedback(code, parseCheckReply(reply)) }), { type: "retry" });
+    let s = startFlow(["exercise"]);
+    s = tryOnce(s, notStarted);
+    expect(s.attempts).toBe(0);
+    s = tryOnce(s, timeLimit);
+    expect(s.attempts).toBe(1);
+    expect(canReveal(s)).toBe(false);
+    s = tryOnce(s, timeLimit);
+    expect(s.attempts).toBe(2);
+    expect(canReveal(s)).toBe(true);
+    expect(s.firstTry).toEqual([false]);
   });
 });

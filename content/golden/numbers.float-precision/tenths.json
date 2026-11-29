@@ -1,0 +1,10 @@
+{
+  "answer": "0.30000000000000004",
+  "grader": 1,
+  "id": "ex:numbers.float-precision/tenths",
+  "outcome": {
+    "error": null,
+    "stdout": "0.30000000000000004\n"
+  },
+  "python": "3.14"
+}

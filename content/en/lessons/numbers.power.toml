@@ -1,0 +1,39 @@
+concept = "numbers.power"
+title = "Powers with **"
+
+[[steps]]
+kind = "explain"
+text = """
+`**` raises a number to a **power**. `4 ** 3` means 4 times 4 times 4, which is `64`.
+
+You will use it a lot for squares. `5 ** 2` is 5 times 5, which is `25`. A power of `0.5` gives the square root, as a float: `16 ** 0.5` is `4.0`.
+
+Be careful: `^` is not a power in Python. It does something else.
+"""
+example = """print(4 ** 3)
+print(5 ** 2)
+print(16 ** 0.5)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.power/cube"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.power/caret"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.power/hundred"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.power/square-area"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.power/square-root"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.power/any-power"

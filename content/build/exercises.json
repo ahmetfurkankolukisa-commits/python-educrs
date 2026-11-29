@@ -2844,6 +2844,1342 @@
       "type": "predict-output"
     },
     {
+      "check": {
+        "inputs": [
+          "first",
+          "second",
+          "third"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "first": "int",
+            "second": "int",
+            "third": "int"
+          }
+        },
+        "tests": [
+          {
+            "first": 8,
+            "second": 3,
+            "third": 5
+          },
+          {
+            "first": 1,
+            "second": 9,
+            "third": 4
+          }
+        ]
+      },
+      "concept": "numbers.builtins",
+      "contentHash": "581954e0ed8fd8e1",
+      "difficulty": "easy",
+      "hints": [
+        "The best score is the biggest one. `max` and `min` can take three values.",
+        "`print(max(first, second, third), min(first, second, third))`"
+      ],
+      "id": "ex:numbers.builtins/best-and-worst",
+      "misconceptions": [],
+      "prompt": "A player has three scores: `first`, `second` and `third`. Show the best score, then the worst, with one `print`.\n\nFor example, when the scores are `8`, `3` and `5`, the program shows:\n\n    8 3\n\nYour program must work for **any** three scores.\n",
+      "solution": "first = 8\nsecond = 3\nthird = 5\nprint(max(first, second, third), min(first, second, third))\n",
+      "source": "original",
+      "starter": "first = 8\nsecond = 3\nthird = 5\n# Show the best score, then the worst\n",
+      "title": "Best and worst score",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.builtins",
+      "contentHash": "a587e54965f0b217",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.builtins/biggest-smallest",
+      "predict": {
+        "answer": "9 3",
+        "explanation": "`max(3, 9, 4)` is the biggest value, `9`. `min(3, 9, 4)` is the smallest, `3`. The comma in `print` puts a space between them.",
+        "option_misconceptions": {},
+        "options": [
+          "9 3",
+          "3 9",
+          "4 4",
+          "Error"
+        ],
+        "program": "print(max(3, 9, 4), min(3, 9, 4))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "The biggest and the smallest",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.builtins",
+      "contentHash": "533b0df4c2e81e47",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "min",
+        "expected_output": "-3\n",
+        "explanation": "The coldest day has the smallest number. `min` gives the smallest value, `-3`.",
+        "template": "print(____(12, -3, 7))",
+        "tile_feedback": {
+          "Min": {
+            "error": "NameError",
+            "explanation": {
+              "id": "name.case",
+              "lineno": 1,
+              "params": {
+                "name": "Min",
+                "suggestion": "min"
+              }
+            }
+          },
+          "max": {
+            "output": "12\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "min",
+          "max",
+          "Min"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.builtins/coldest",
+      "prompt": "These are the temperatures of three days. Fill the gap so the program shows the coldest one, `-3`.",
+      "source": "original",
+      "title": "The coldest day",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "numbers.builtins",
+      "contentHash": "76103dd7e91c4034",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.builtins/distance-to-zero",
+      "predict": {
+        "answer": "7",
+        "explanation": "`-7` is 7 steps away from zero. `abs` gives that distance, so it shows `7`.",
+        "option_misconceptions": {},
+        "options": [
+          "7",
+          "-7",
+          "0",
+          "Error"
+        ],
+        "program": "print(abs(-7))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Distance to zero",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "a": "int",
+            "b": "int"
+          }
+        },
+        "tests": [
+          {
+            "a": 3,
+            "b": 10
+          },
+          {
+            "a": 10,
+            "b": 3
+          },
+          {
+            "a": -4,
+            "b": 4
+          }
+        ]
+      },
+      "concept": "numbers.builtins",
+      "contentHash": "8ed7bc3b21174fb0",
+      "difficulty": "medium",
+      "hints": [
+        "`a - b` is negative when `b` is bigger. Which helper drops the minus sign?",
+        "`print(abs(a - b))`"
+      ],
+      "id": "ex:numbers.builtins/gap",
+      "misconceptions": [],
+      "prompt": "Show how far apart `a` and `b` are. The answer must never be negative, even when `b` is bigger than `a`.\n\nFor example, when `a = 3` and `b = 10`, the program shows:\n\n    7\n\nYour program must work for **any** two numbers.\n",
+      "solution": "a = 3\nb = 10\nprint(abs(a - b))\n",
+      "source": "original",
+      "starter": "a = 3\nb = 10\nprint(a - b)\n",
+      "title": "How far apart?",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.builtins",
+      "contentHash": "b6ba6795292ca4e9",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:numbers.builtins/halfway",
+      "predict": {
+        "answer": "4 6",
+        "explanation": "Both numbers are exactly halfway, so `round` picks the even neighbour each time. For `4.5` that is `4`, and for `5.5` it is `6`.",
+        "option_misconceptions": {},
+        "options": [
+          "4 6",
+          "5 6",
+          "4 5",
+          "Error"
+        ],
+        "program": "print(round(4.5), round(5.5))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Exactly halfway",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "price",
+          "extra"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "extra": 0.2,
+            "price": 0.1
+          },
+          {
+            "extra": 2.2,
+            "price": 1.1
+          },
+          {
+            "extra": 0.1,
+            "price": 0.7
+          },
+          {
+            "extra": 5.01,
+            "price": 19.99
+          },
+          {
+            "extra": 2.5,
+            "price": 2.5
+          },
+          {
+            "extra": 0.3,
+            "price": 0.15
+          },
+          {
+            "extra": 1.15,
+            "price": 3.3
+          },
+          {
+            "extra": 1.0,
+            "price": 1.234
+          }
+        ]
+      },
+      "concept": "numbers.float-precision",
+      "contentHash": "2a774598e6d7eed3",
+      "difficulty": "medium",
+      "hints": [
+        "`round` takes two values: the number, and how many digits to keep.",
+        "`print(round(price + extra, 2))`"
+      ],
+      "id": "ex:numbers.float-precision/add-prices",
+      "misconceptions": [
+        {
+          "id": "mc.float-exact",
+          "message": "Floats are not always exact, so the sum can have a tiny error at the end. Use `round(price + extra, 2)` to hide it.",
+          "program": "price = 0.1\nextra = 0.2\nprint(price + extra)\n"
+        }
+      ],
+      "prompt": "This program adds two prices. But the answer can have a tiny error, like `0.30000000000000004`.\n\nChange the last line so it rounds the sum to 2 digits. For example, when `price = 0.1` and `extra = 0.2`, the program shows:\n\n    0.3\n\nYour program must work for **any** two prices.\n",
+      "solution": "price = 0.1\nextra = 0.2\nprint(round(price + extra, 2))\n",
+      "source": "original",
+      "starter": "price = 0.1\nextra = 0.2\nprint(price + extra)\n",
+      "title": "Add two prices",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.float-precision",
+      "contentHash": "d144464e19aa314b",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "round",
+        "expected_output": "0.3\n",
+        "explanation": "`round(0.1 + 0.2, 2)` keeps 2 digits after the point, so the tiny error is gone.",
+        "template": "print(____(0.1 + 0.2, 2))",
+        "tile_feedback": {
+          "Round": {
+            "error": "NameError",
+            "explanation": {
+              "id": "name.case",
+              "lineno": 1,
+              "params": {
+                "name": "Round",
+                "suggestion": "round"
+              }
+            }
+          },
+          "rond": {
+            "error": "NameError",
+            "explanation": {
+              "id": "name.typo",
+              "lineno": 1,
+              "params": {
+                "name": "rond",
+                "suggestion": "round"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "round",
+          "Round",
+          "rond"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.float-precision/pick-round",
+      "prompt": "Fill the gap so the program shows `0.3`.",
+      "source": "original",
+      "title": "Hide the tiny error",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "numbers.float-precision",
+      "contentHash": "c4381e105ae81e09",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.float-precision/rounded-sum",
+      "predict": {
+        "answer": "0.8",
+        "explanation": "Without `round`, the sum would be `0.7999999999999999`. Rounded to 2 digits, it is 0.80. Python leaves off the extra zero and shows `0.8`.",
+        "option_misconceptions": {},
+        "options": [
+          "0.8",
+          "0.80",
+          "0.7999999999999999",
+          "Error"
+        ],
+        "program": "print(round(0.7 + 0.1, 2))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "A rounded sum",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.float-precision",
+      "contentHash": "4783842c2d4ad258",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.float-precision/tenths",
+      "predict": {
+        "answer": "0.30000000000000004",
+        "explanation": "`0.1` and `0.2` are not stored exactly. Their sum is very close to 0.3, but not quite, so Python shows `0.30000000000000004`.",
+        "option_misconceptions": {
+          "0.3": {
+            "id": "mc.float-exact",
+            "message": "Floats are not always exact. `0.1` and `0.2` are stored as numbers very close to them, so the sum is a tiny bit more than 0.3."
+          }
+        },
+        "options": [
+          "0.3",
+          "0.30000000000000004",
+          "0.03",
+          "Error"
+        ],
+        "program": "print(0.1 + 0.2)\n"
+      },
+      "prompt": "What does this program show? You saw it a moment ago.",
+      "source": "original",
+      "title": "Two tenths",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.float-precision",
+      "contentHash": "c1104d763b52358a",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.float-precision/times-three",
+      "predict": {
+        "answer": "3.3000000000000003",
+        "explanation": "`1.1` is not stored exactly either. So three times it is a tiny bit more than 3.3: `3.3000000000000003`.",
+        "option_misconceptions": {
+          "3.3": {
+            "id": "mc.float-exact",
+            "message": "Floats are not always exact. `1.1` is stored as a number very close to it, and the tiny error shows up in the answer."
+          }
+        },
+        "options": [
+          "3.3",
+          "3.3000000000000003",
+          "3.30",
+          "Error"
+        ],
+        "program": "print(1.1 * 3)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Three times 1.1",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.float-precision",
+      "contentHash": "1fc193142acf3f87",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.float-precision/two-digits",
+      "predict": {
+        "answer": "2.72",
+        "explanation": "`round(2.71828, 2)` keeps 2 digits after the point. The next digit is 8, so it rounds up to `2.72`.",
+        "option_misconceptions": {},
+        "options": [
+          "2.72",
+          "2.71",
+          "2.7",
+          "Error"
+        ],
+        "program": "print(round(2.71828, 2))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Keep two digits",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "a": "int",
+            "b": "int"
+          }
+        },
+        "tests": [
+          {
+            "a": 4,
+            "b": 7
+          },
+          {
+            "a": 10,
+            "b": 20
+          }
+        ]
+      },
+      "concept": "numbers.float",
+      "contentHash": "46288293123d8225",
+      "difficulty": "medium",
+      "hints": [
+        "`total` already holds the sum. What do you need to do with it?",
+        "Divide it by two: `print(total / 2)`."
+      ],
+      "id": "ex:numbers.float/average",
+      "misconceptions": [],
+      "prompt": "Show the average of `a` and `b`. The average is the two numbers added together, then divided by 2.\n\nThe program already adds them and keeps the sum in `total`. For example, when `a = 4` and `b = 7`, it shows:\n\n    5.5\n\nYour program must work for **any** two numbers.\n",
+      "solution": "a = 4\nb = 7\ntotal = a + b\nprint(total / 2)\n",
+      "source": "original",
+      "starter": "a = 4\nb = 7\ntotal = a + b\n# Show the average\n",
+      "title": "The middle of two numbers",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.float",
+      "contentHash": "ea63f72ac6828c3c",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "4",
+        "expected_output": "2.5\n",
+        "explanation": "Ten divided by four is `2.5`.",
+        "template": "print(10 / ____)",
+        "tile_feedback": {
+          "0": {
+            "error": "ZeroDivisionError",
+            "explanation": {
+              "id": "runtime.generic",
+              "lineno": 1,
+              "params": {
+                "type": "ZeroDivisionError"
+              }
+            }
+          },
+          "5": {
+            "output": "2.0\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "4",
+          "0",
+          "5"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.float/divide-by",
+      "prompt": "Fill the gap so the program shows `2.5`.",
+      "source": "original",
+      "title": "Divide by what?",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "numbers.float",
+      "contentHash": "d0ef5a6f833d0736",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.float/float-times",
+      "predict": {
+        "answer": "5.0",
+        "explanation": "`2.5` is a float. A float times an `int` gives a float, so Python shows `5.0`.",
+        "option_misconceptions": {},
+        "options": [
+          "5.0",
+          "5",
+          "2.52.5",
+          "Error"
+        ],
+        "program": "print(2.5 * 2)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "A float times two",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.float",
+      "contentHash": "c9c6a6ce7ec01a59",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.float/halves",
+      "predict": {
+        "answer": "3.5",
+        "explanation": "`/` gives the exact answer, with a decimal point. Seven divided by two is `3.5`.",
+        "option_misconceptions": {
+          "3": {
+            "id": "mc.int-division",
+            "message": "`/` does not cut off the part after the point. It gives the exact answer, `3.5`."
+          }
+        },
+        "options": [
+          "3.5",
+          "3",
+          "4",
+          "Error"
+        ],
+        "program": "print(7 / 2)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Seven halves",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "bill",
+          "people"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "bill": 30,
+            "people": 4
+          },
+          {
+            "bill": 12,
+            "people": 3
+          },
+          {
+            "bill": 50,
+            "people": 8
+          },
+          {
+            "bill": 7,
+            "people": 2
+          },
+          {
+            "bill": 100,
+            "people": 5
+          }
+        ]
+      },
+      "concept": "numbers.float",
+      "contentHash": "096aa575b60ebbea",
+      "difficulty": "easy",
+      "hints": [
+        "Each person pays the bill divided by the number of people.",
+        "Use `/` with the two variables: `print(bill / people)`."
+      ],
+      "id": "ex:numbers.float/split-the-bill",
+      "misconceptions": [],
+      "prompt": "Friends share a bill. The bill is in `bill`, and the number of friends is in `people`. Show what each person pays.\n\nFor example, when `bill = 30` and `people = 4`, the program shows:\n\n    7.5\n\nYour program must work for **any** bill and any number of friends.\n",
+      "solution": "bill = 30\npeople = 4\nprint(bill / people)\n",
+      "source": "original",
+      "starter": "bill = 30\npeople = 4\n# Show what each person pays\n",
+      "title": "Split the bill",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.float",
+      "contentHash": "8b8fc22944e56074",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.float/whole-answer",
+      "predict": {
+        "answer": "3.0",
+        "explanation": "`/` always gives a float. Even when the answer is whole, Python shows it with `.0` at the end.",
+        "option_misconceptions": {
+          "3": {
+            "id": "mc.int-division",
+            "message": "`/` always gives a float, even for two whole numbers. That is why Python shows `3.0`."
+          }
+        },
+        "options": [
+          "3.0",
+          "3",
+          "3.00",
+          "Error"
+        ],
+        "program": "print(6 / 2)\n"
+      },
+      "prompt": "Six divided by two is three. But what does Python show?",
+      "source": "original",
+      "title": "A whole answer",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "minutes"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "minutes": 135
+          },
+          {
+            "minutes": 60
+          },
+          {
+            "minutes": 59
+          },
+          {
+            "minutes": 200
+          },
+          {
+            "minutes": 0
+          },
+          {
+            "minutes": 1000
+          }
+        ]
+      },
+      "concept": "numbers.floor-mod",
+      "contentHash": "947fec544d95a46f",
+      "difficulty": "medium",
+      "hints": [
+        "An hour has 60 minutes. Use `//` for the whole hours and `%` for the minutes left over.",
+        "`print(minutes // 60, minutes % 60)`"
+      ],
+      "id": "ex:numbers.floor-mod/clock",
+      "misconceptions": [],
+      "prompt": "Turn `minutes` into hours and minutes. Show the whole hours, then the minutes that are left over, with one `print`.\n\nFor example, when `minutes = 135`, the program shows:\n\n    2 15\n\nYour program must work for **any** number of minutes.\n",
+      "solution": "minutes = 135\nprint(minutes // 60, minutes % 60)\n",
+      "source": "original",
+      "starter": "minutes = 135\n# Show the whole hours and the minutes left over\n",
+      "title": "Hours and minutes",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "number"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "number": "int"
+          }
+        },
+        "tests": [
+          {
+            "number": 7
+          },
+          {
+            "number": 10
+          }
+        ]
+      },
+      "concept": "numbers.floor-mod",
+      "contentHash": "5815850e515b0c2e",
+      "difficulty": "easy",
+      "hints": [
+        "Which sign gives what is left over after a division?",
+        "`print(number % 2)`"
+      ],
+      "id": "ex:numbers.floor-mod/even-or-odd",
+      "misconceptions": [],
+      "prompt": "Show the remainder when `number` is divided by 2. It is `0` for an even number and `1` for an odd one.\n\nFor example, when `number = 7`, the program shows:\n\n    1\n\nYour program must work for **any** number.\n",
+      "solution": "number = 7\nprint(number % 2)\n",
+      "source": "original",
+      "starter": "number = 7\n# Show the remainder when number is divided by 2\n",
+      "title": "Even or odd?",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.floor-mod",
+      "contentHash": "41c78969878dadfa",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.floor-mod/left-over",
+      "predict": {
+        "answer": "3",
+        "explanation": "Five goes into 23 four times. That makes 20, and 3 are left over. `%` gives what is left over, so it shows `3`.",
+        "option_misconceptions": {},
+        "options": [
+          "2",
+          "3",
+          "4.6",
+          "Error"
+        ],
+        "program": "print(23 % 5)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "What is left over?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.floor-mod",
+      "contentHash": "efafd65da487bf3c",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:numbers.floor-mod/round-down",
+      "predict": {
+        "answer": "-3",
+        "explanation": "The exact answer is -2.25. `//` rounds down, to the smaller number, and -3 is smaller than -2. So it shows `-3`.",
+        "option_misconceptions": {},
+        "options": [
+          "-3",
+          "-2",
+          "-2.25",
+          "Error"
+        ],
+        "program": "print(-9 // 4)\n"
+      },
+      "prompt": "Careful: the first number is negative. What does this program show?",
+      "source": "original",
+      "title": "Rounding down a negative",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.floor-mod",
+      "contentHash": "3d57a9ec806bfc3a",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "//",
+        "expected_output": "2 hours\n",
+        "explanation": "An hour has 60 minutes. `135 // 60` is the number of whole hours: `2`.",
+        "template": "minutes = 135\nprint(minutes ____ 60, \"hours\")",
+        "tile_feedback": {
+          "%": {
+            "output": "15 hours\n"
+          },
+          "/": {
+            "output": "2.25 hours\n"
+          }
+        },
+        "tile_misconceptions": {
+          "/": {
+            "id": "mc.int-division",
+            "message": "`/` always gives the exact answer as a float, so it shows `2.25`. Use `//` to keep only the whole hours."
+          }
+        },
+        "tiles": [
+          "//",
+          "/",
+          "%"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.floor-mod/whole-hours",
+      "prompt": "A film is 135 minutes long. Fill the gap so the program shows `2 hours`.",
+      "source": "original",
+      "title": "Whole hours",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "numbers.floor-mod",
+      "contentHash": "24705db3d95e2603",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.floor-mod/whole-part",
+      "predict": {
+        "answer": "3",
+        "explanation": "`//` divides and rounds down to a whole number. Five goes into 17 three times, with 2 left over, so it shows `3`.",
+        "option_misconceptions": {},
+        "options": [
+          "3",
+          "3.4",
+          "2",
+          "Error"
+        ],
+        "program": "print(17 // 5)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "How many fives?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.int",
+      "contentHash": "a945324554ccdb38",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.int/below-zero",
+      "predict": {
+        "answer": "-3",
+        "explanation": "Start at 5 and take away 8. You go below zero, so the answer is `-3`. Integers can be negative.",
+        "option_misconceptions": {},
+        "options": [
+          "-3",
+          "3",
+          "0",
+          "Error"
+        ],
+        "program": "print(5 - 8)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Below zero",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "rows",
+          "per_row"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "per_row": "int",
+            "rows": "int"
+          }
+        },
+        "tests": [
+          {
+            "per_row": 6,
+            "rows": 2
+          },
+          {
+            "per_row": 4,
+            "rows": 3
+          }
+        ]
+      },
+      "concept": "numbers.int",
+      "contentHash": "80ade1157687671e",
+      "difficulty": "easy",
+      "hints": [
+        "Use the two variables, not the numbers. Python puts in their values for you.",
+        "Multiply them: `print(rows * per_row)`."
+      ],
+      "id": "ex:numbers.int/egg-boxes",
+      "misconceptions": [],
+      "prompt": "A box of eggs has `rows` rows, and each row has `per_row` eggs. Show how many eggs are in the box.\n\nFor example, when `rows = 2` and `per_row = 6`, the program shows:\n\n    12\n\nYour program must work for **any** two numbers.\n",
+      "solution": "rows = 2\nper_row = 6\nprint(rows * per_row)\n",
+      "source": "original",
+      "starter": "rows = 2\nper_row = 6\n# Show how many eggs are in the box\n",
+      "title": "Count the eggs",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.int",
+      "contentHash": "f5782c29076660b4",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.int/no-commas",
+      "predict": {
+        "answer": "1 0",
+        "explanation": "To Python, the comma splits two values: `1` and `000`, which is just zero. So `print` shows `1 0`. Write big numbers with no comma: `1000`.",
+        "option_misconceptions": {},
+        "options": [
+          "1000",
+          "1,000",
+          "1 0",
+          "Error"
+        ],
+        "program": "print(1,000)\n"
+      },
+      "prompt": "Someone wants to show one thousand. What does this program show?",
+      "source": "original",
+      "title": "A comma in a number",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.int",
+      "contentHash": "d5123305db472562",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "*",
+        "expected_output": "42\n",
+        "explanation": "`6 * 7` means 6 times 7, and that is `42`.",
+        "template": "print(6 ____ 7)",
+        "tile_feedback": {
+          "+": {
+            "output": "13\n"
+          },
+          "-": {
+            "output": "-1\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "*",
+          "+",
+          "-"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.int/pick-the-sign",
+      "prompt": "Fill the gap so the program shows `42`.",
+      "source": "original",
+      "title": "Pick the sign",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "books"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "books": "int"
+          }
+        },
+        "tests": [
+          {
+            "books": 3
+          },
+          {
+            "books": 1
+          },
+          {
+            "books": 10
+          }
+        ]
+      },
+      "concept": "numbers.int",
+      "contentHash": "ae5c6ab8185eb4b9",
+      "difficulty": "medium",
+      "hints": [
+        "First work out what the books cost. Then add the bag.",
+        "Multiply first, then add the bag: `print(books * 7 + 2)`."
+      ],
+      "id": "ex:numbers.int/shopping-bill",
+      "misconceptions": [],
+      "prompt": "You buy some books. Each book costs 7. You also pay 2 for a bag. The number of books is in `books`.\n\nShow the total: the books times 7, plus 2. For example, when `books = 3`, the program shows:\n\n    23\n\nYour program must work for **any** number of books.\n",
+      "solution": "books = 3\nprint(books * 7 + 2)\n",
+      "source": "original",
+      "starter": "books = 3\n# Show the total\n",
+      "title": "The shopping bill",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.int",
+      "contentHash": "50f3f09221883211",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.int/times-table",
+      "predict": {
+        "answer": "12",
+        "explanation": "`*` means times. Python works out `3 * 4` first, and then `print` shows `12`.",
+        "option_misconceptions": {},
+        "options": [
+          "12",
+          "34",
+          "3 * 4",
+          "Error"
+        ],
+        "program": "print(3 * 4)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Times",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "base",
+          "exponent"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "base": 2,
+            "exponent": 10
+          },
+          {
+            "base": 3,
+            "exponent": 4
+          },
+          {
+            "base": 10,
+            "exponent": 3
+          },
+          {
+            "base": 5,
+            "exponent": 0
+          },
+          {
+            "base": 7,
+            "exponent": 1
+          }
+        ]
+      },
+      "concept": "numbers.power",
+      "contentHash": "53fcd8367954e6c7",
+      "difficulty": "medium",
+      "hints": [
+        "Use the two variables with the power sign between them.",
+        "`print(base ** exponent)`"
+      ],
+      "id": "ex:numbers.power/any-power",
+      "misconceptions": [],
+      "prompt": "Show `base` to the power of `exponent`.\n\nFor example, when `base = 2` and `exponent = 10`, the program shows:\n\n    1024\n\nYour program must work for **any** base and exponent.\n",
+      "solution": "base = 2\nexponent = 10\nprint(base ** exponent)\n",
+      "source": "original",
+      "starter": "base = 2\nexponent = 10\n# Show base to the power of exponent\n",
+      "title": "Any power",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.power",
+      "contentHash": "be5cb84313e47221",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.power/caret",
+      "predict": {
+        "answer": "1",
+        "explanation": "`^` is not a power in Python. It works on the bits inside the numbers, and here it gives `1`. For powers, always use `**`.",
+        "option_misconceptions": {},
+        "options": [
+          "8",
+          "1",
+          "6",
+          "Error"
+        ],
+        "program": "print(2 ^ 3)\n"
+      },
+      "prompt": "This program uses `^`, not `**`. What does it show?",
+      "source": "original",
+      "title": "A different sign",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.power",
+      "contentHash": "3d1fc8b41c091b83",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.power/cube",
+      "predict": {
+        "answer": "8",
+        "explanation": "`2 ** 3` is 2 times 2 times 2, which is `8`. It is not 2 times 3.",
+        "option_misconceptions": {},
+        "options": [
+          "8",
+          "6",
+          "23",
+          "Error"
+        ],
+        "program": "print(2 ** 3)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Two to the power of three",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.power",
+      "contentHash": "012253acab64e179",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "**",
+        "expected_output": "100\n",
+        "explanation": "`10 ** 2` is 10 times 10, which is `100`.",
+        "template": "print(10 ____ 2)",
+        "tile_feedback": {
+          "*": {
+            "output": "20\n"
+          },
+          "^": {
+            "output": "8\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "**",
+          "*",
+          "^"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.power/hundred",
+      "prompt": "Fill the gap so the program shows `100`.",
+      "source": "original",
+      "title": "One hundred",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "side"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "side": "int"
+          }
+        },
+        "tests": [
+          {
+            "side": 7
+          },
+          {
+            "side": 3
+          }
+        ]
+      },
+      "concept": "numbers.power",
+      "contentHash": "8d50d023a60ef60d",
+      "difficulty": "easy",
+      "hints": [
+        "A number times itself is that number to the power of 2.",
+        "`print(side ** 2)`"
+      ],
+      "id": "ex:numbers.power/square-area",
+      "misconceptions": [],
+      "prompt": "A square has sides of length `side`. Its area is the side times itself, which is `side` to the power of 2. Show the area.\n\nFor example, when `side = 7`, the program shows:\n\n    49\n\nYour program must work for **any** side.\n",
+      "solution": "side = 7\nprint(side ** 2)\n",
+      "source": "original",
+      "starter": "side = 7\n# Show the area of the square\n",
+      "title": "The area of a square",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.power",
+      "contentHash": "e73700ee517ed649",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:numbers.power/square-root",
+      "predict": {
+        "answer": "3.0",
+        "explanation": "A power of `0.5` gives the square root: 3 times 3 is 9. The power is a float, so the answer is a float: `3.0`.",
+        "option_misconceptions": {},
+        "options": [
+          "3.0",
+          "3",
+          "4.5",
+          "Error"
+        ],
+        "program": "print(9 ** 0.5)\n"
+      },
+      "prompt": "The power here is `0.5`. What does this program show?",
+      "source": "original",
+      "title": "A half power",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.precedence",
+      "contentHash": "cc5df8d35a1f7012",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.precedence/brackets-first",
+      "predict": {
+        "answer": "20",
+        "explanation": "Python works out the brackets first: `2 + 3` is 5. Then 5 times 4 is `20`.",
+        "option_misconceptions": {},
+        "options": [
+          "20",
+          "14",
+          "24",
+          "Error"
+        ],
+        "program": "print((2 + 3) * 4)\n"
+      },
+      "prompt": "Now the sum has brackets. What does this program show?",
+      "source": "original",
+      "title": "Brackets come first",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "fahrenheit"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "fahrenheit": 68
+          },
+          {
+            "fahrenheit": 212
+          },
+          {
+            "fahrenheit": 32
+          },
+          {
+            "fahrenheit": 50
+          },
+          {
+            "fahrenheit": 14
+          },
+          {
+            "fahrenheit": -40
+          },
+          {
+            "fahrenheit": 104
+          },
+          {
+            "fahrenheit": 95
+          }
+        ]
+      },
+      "concept": "numbers.precedence",
+      "contentHash": "e9fc176baadedb6c",
+      "difficulty": "medium",
+      "hints": [
+        "Python does `*` before `-`, so it works out `32 * 5` first. Which part must happen first?",
+        "Put brackets around the part that takes away 32: `(fahrenheit - 32) * 5 / 9`."
+      ],
+      "id": "ex:numbers.precedence/fahrenheit",
+      "misconceptions": [],
+      "prompt": "This program should turn a temperature in Fahrenheit into Celsius. The rule is: take away 32 first, then multiply by 5 and divide by 9.\n\nBut the program gives the wrong answer. Add **one** pair of brackets to fix it. For example, when `fahrenheit = 68`, the program shows:\n\n    20.0\n\nYour program must work for **any** temperature.\n",
+      "solution": "fahrenheit = 68\nprint((fahrenheit - 32) * 5 / 9)\n",
+      "source": "original",
+      "starter": "fahrenheit = 68\nprint(fahrenheit - 32 * 5 / 9)\n",
+      "title": "Fix the temperature",
+      "type": "code"
+    },
+    {
+      "concept": "numbers.precedence",
+      "contentHash": "5c3de737f0d10769",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "(a + b)",
+        "expected_output": "6.0\n",
+        "explanation": "The brackets make Python add first. Then it divides the sum, 12, by 2.",
+        "template": "a = 4\nb = 8\nprint(____ / 2)",
+        "tile_feedback": {
+          "a * b": {
+            "output": "16.0\n"
+          },
+          "a + b": {
+            "output": "8.0\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "(a + b)",
+          "a + b",
+          "a * b"
+        ]
+      },
+      "hints": [],
+      "id": "ex:numbers.precedence/fair-average",
+      "prompt": "The average of 4 and 8 is 6. Fill the gap so the program shows `6.0`.",
+      "source": "original",
+      "title": "A fair average",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "numbers.precedence",
+      "contentHash": "6d80b80225dc1b9a",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:numbers.precedence/minus-squared",
+      "predict": {
+        "answer": "-9",
+        "explanation": "A minus sign in front of a number waits only for `**`. So Python works out `3 ** 2` first, which is 9, and then makes it negative: `-9`. To square minus three, write `(-3) ** 2`. With `*`, `/`, `//` and `%`, the minus goes first: `-7 // 2` is `(-7) // 2`, which is `-4`.",
+        "option_misconceptions": {},
+        "options": [
+          "-9",
+          "9",
+          "-6",
+          "Error"
+        ],
+        "program": "print(-3 ** 2)\n"
+      },
+      "prompt": "This one is a trap. What does this program show?",
+      "source": "original",
+      "title": "Minus and a power",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.precedence",
+      "contentHash": "e7c99ef150991ae3",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:numbers.precedence/same-level",
+      "predict": {
+        "answer": "3",
+        "explanation": "Both signs are at the same level, so Python goes from left to right. First `10 - 4` is 6, and then 6 take away 3 is `3`.",
+        "option_misconceptions": {},
+        "options": [
+          "3",
+          "9",
+          "-3",
+          "Error"
+        ],
+        "program": "print(10 - 4 - 3)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Two minus signs",
+      "type": "predict-output"
+    },
+    {
+      "concept": "numbers.precedence",
+      "contentHash": "414824ac684fa8b6",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:numbers.precedence/times-first",
+      "predict": {
+        "answer": "14",
+        "explanation": "Python does `*` before `+`. So it works out `3 * 4` first, which is 12. Then it adds 2 and shows `14`.",
+        "option_misconceptions": {},
+        "options": [
+          "14",
+          "20",
+          "24",
+          "Error"
+        ],
+        "program": "print(2 + 3 * 4)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Times comes first",
+      "type": "predict-output"
+    },
+    {
       "concept": "print.basic",
       "contentHash": "be59d7930ac00b5a",
       "difficulty": "easy",
@@ -3428,6 +4764,196 @@
       "type": "code"
     },
     {
+      "concept": "strings.concat",
+      "contentHash": "d6a7042936f82e3d",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:strings.concat/digits-as-text",
+      "predict": {
+        "answer": "55",
+        "explanation": "With quotes, `\"5\"` is text, not a number. So `+` glues the two strings together and shows `55`.",
+        "option_misconceptions": {},
+        "options": [
+          "55",
+          "10",
+          "5 5",
+          "Error"
+        ],
+        "program": "print(\"5\" + \"5\")\n"
+      },
+      "prompt": "Look at the quotes. What does this program show?",
+      "source": "original",
+      "title": "Numbers in quotes",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "width"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "width": "int"
+          }
+        },
+        "tests": [
+          {
+            "width": 10
+          },
+          {
+            "width": 3
+          }
+        ]
+      },
+      "concept": "strings.concat",
+      "contentHash": "74179220123004f0",
+      "difficulty": "easy",
+      "hints": [
+        "Repeat the string `\"-\"` with `*` and the variable.",
+        "`print(\"-\" * width)`"
+      ],
+      "id": "ex:strings.concat/divider",
+      "misconceptions": [],
+      "prompt": "Show a line made of `width` dashes. Use `*`, not a long string you type yourself.\n\nFor example, when `width = 10`, the program shows:\n\n    ----------\n\nYour program must work for **any** width.\n",
+      "solution": "width = 10\nprint(\"-\" * width)\n",
+      "source": "original",
+      "starter": "width = 10\n# Show a line of width dashes\n",
+      "title": "A line of dashes",
+      "type": "code"
+    },
+    {
+      "concept": "strings.concat",
+      "contentHash": "5252a2247718e617",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "+ \" \" +",
+        "expected_output": "Ada Lovelace\n",
+        "explanation": "`+` adds no space, so the middle string `\" \"` puts one between the two names.",
+        "template": "first = \"Ada\"\nlast = \"Lovelace\"\nprint(first ____ last)",
+        "tile_feedback": {
+          "* 2 +": {
+            "output": "AdaAdaLovelace\n"
+          },
+          "+": {
+            "output": "AdaLovelace\n"
+          }
+        },
+        "tile_misconceptions": {
+          "+": {
+            "id": "mc.comma-vs-plus",
+            "message": "`+` glues text together with no space, so this shows `AdaLovelace`. Glue a space in the middle too: `first + \" \" + last`."
+          }
+        },
+        "tiles": [
+          "+ \" \" +",
+          "+",
+          "* 2 +"
+        ]
+      },
+      "hints": [],
+      "id": "ex:strings.concat/full-name",
+      "prompt": "Fill the gap so the program shows `Ada Lovelace`, with a space in the middle.",
+      "source": "original",
+      "title": "A full name",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "strings.concat",
+      "contentHash": "4a48993c9af6e680",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:strings.concat/glue",
+      "predict": {
+        "answer": "sunflower",
+        "explanation": "`+` glues the two strings into one, with nothing between them: `sunflower`.",
+        "option_misconceptions": {
+          "sun flower": {
+            "id": "mc.comma-vs-plus",
+            "message": "`+` glues text together with no space. A comma in `print` adds a space, but `+` does not."
+          }
+        },
+        "options": [
+          "sunflower",
+          "sun flower",
+          "sun + flower",
+          "Error"
+        ],
+        "program": "print(\"sun\" + \"flower\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Glue two words",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "name"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "name": "str"
+          }
+        },
+        "tests": [
+          {
+            "name": "Ada"
+          },
+          {
+            "name": "Grace Hopper"
+          }
+        ]
+      },
+      "concept": "strings.concat",
+      "contentHash": "a58aa2340b3b470d",
+      "difficulty": "medium",
+      "hints": [
+        "Glue three strings with `+`: the greeting, the name and the `!`. Where does the space go?",
+        "Put the space inside the first string: `print(\"Hello, \" + name + \"!\")`."
+      ],
+      "id": "ex:strings.concat/greeting",
+      "misconceptions": [
+        {
+          "id": "mc.comma-vs-plus",
+          "message": "Commas in `print` put a space between the values, so there is a space before the `!`. Use `+` to glue the strings with no space.",
+          "program": "name = \"Ada\"\nprint(\"Hello,\", name, \"!\")\n"
+        }
+      ],
+      "prompt": "Show `Hello, `, then the name, then `!` right after it, with no space before the `!`. Use `+`.\n\nFor example, when `name = \"Ada\"`, the program shows:\n\n    Hello, Ada!\n\nYour program must work for **any** name.\n",
+      "solution": "name = \"Ada\"\nprint(\"Hello, \" + name + \"!\")\n",
+      "source": "original",
+      "starter": "name = \"Ada\"\n# Show the greeting\n",
+      "title": "Hello, with no gap",
+      "type": "code"
+    },
+    {
+      "concept": "strings.concat",
+      "contentHash": "261d5ed9a7ec7a2e",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:strings.concat/laugh",
+      "predict": {
+        "answer": "hahaha",
+        "explanation": "A string times 3 is the string three times, with nothing between: `hahaha`.",
+        "option_misconceptions": {},
+        "options": [
+          "hahaha",
+          "ha ha ha",
+          "ha3",
+          "Error"
+        ],
+        "program": "print(\"ha\" * 3)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Laugh three times",
+      "type": "predict-output"
+    },
+    {
       "concept": "strings.escape",
       "contentHash": "7986d069d36c98ac",
       "difficulty": "easy",
@@ -3826,6 +5352,348 @@
       "type": "predict-output"
     },
     {
+      "concept": "types.type-error",
+      "contentHash": "9117ba03c155ed00",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:types.type-error/comma-instead",
+      "predict": {
+        "answer": "Age: 30",
+        "explanation": "A comma gives `print` two separate values. `print` can show any type, and it puts a space between them.",
+        "option_misconceptions": {},
+        "options": [
+          "Age: 30",
+          "Age:30",
+          "Age: , 30",
+          "Error"
+        ],
+        "program": "print(\"Age:\", 30)\n"
+      },
+      "prompt": "Now there is a comma, not a `+`. What does this program show?",
+      "source": "original",
+      "title": "A comma instead",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "apples"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "apples": "int"
+          }
+        },
+        "tests": [
+          {
+            "apples": 5
+          },
+          {
+            "apples": 12
+          }
+        ]
+      },
+      "concept": "types.type-error",
+      "contentHash": "85763e39a5b98cdf",
+      "difficulty": "medium",
+      "hints": [
+        "`+` can't join a string and a number. `print` can show both if you give them as two separate values.",
+        "Use a comma instead of `+`: `print(\"Apples:\", apples)`."
+      ],
+      "id": "ex:types.type-error/count-apples",
+      "misconceptions": [],
+      "prompt": "This program stops with a `TypeError`. Fix the last line so it shows the text and the number.\n\nFor example, when `apples = 5`, the program shows:\n\n    Apples: 5\n\nYour program must work for **any** number of apples.\n",
+      "solution": "apples = 5\nprint(\"Apples:\", apples)\n",
+      "source": "original",
+      "starter": "apples = 5\nprint(\"Apples:\" + apples)\n",
+      "title": "Count the apples",
+      "type": "code"
+    },
+    {
+      "concept": "types.type-error",
+      "contentHash": "53ca6272f287d5d4",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:types.type-error/number-plus-float",
+      "predict": {
+        "answer": "6.5",
+        "explanation": "`4` and `2.5` are both numbers, so Python can add them. The answer is a float: `6.5`.",
+        "option_misconceptions": {},
+        "options": [
+          "6.5",
+          "6",
+          "Error"
+        ],
+        "program": "print(4 + 2.5)\n"
+      },
+      "prompt": "Is this a `TypeError` too? What does this program show?",
+      "source": "original",
+      "title": "An int plus a float",
+      "type": "predict-output"
+    },
+    {
+      "concept": "types.type-error",
+      "contentHash": "5bf95dac6e2bf584",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:types.type-error/text-plus-number",
+      "predict": {
+        "answer": "Error",
+        "explanation": "`\"Age: \"` is a string and `30` is an `int`. Python will not use `+` on a string and a number, so it stops with a `TypeError`.",
+        "option_misconceptions": {},
+        "options": [
+          "Age: 30",
+          "Age:30",
+          "Error"
+        ],
+        "program": "print(\"Age: \" + 30)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Text plus a number",
+      "type": "predict-output"
+    },
+    {
+      "concept": "types.type-error",
+      "contentHash": "8954a7f92170ce72",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:types.type-error/text-times-number",
+      "predict": {
+        "answer": "333",
+        "explanation": "`\"3\"` is text. A string times an `int` repeats the string, so it shows `333`.",
+        "option_misconceptions": {},
+        "options": [
+          "333",
+          "9",
+          "Error"
+        ],
+        "program": "print(\"3\" * 3)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Text times a number",
+      "type": "predict-output"
+    },
+    {
+      "concept": "types.type-error",
+      "contentHash": "3bec90cf4b077c16",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "\"30\"",
+        "expected_output": "I am 30 years old\n",
+        "explanation": "All three parts are strings now, so `+` can glue them together.",
+        "template": "print(\"I am \" + ____ + \" years old\")",
+        "tile_feedback": {
+          "30": {
+            "error": "TypeError",
+            "explanation": {
+              "id": "runtime.generic",
+              "lineno": 1,
+              "params": {
+                "type": "TypeError"
+              }
+            }
+          },
+          "30.0": {
+            "error": "TypeError",
+            "explanation": {
+              "id": "runtime.generic",
+              "lineno": 1,
+              "params": {
+                "type": "TypeError"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "\"30\"",
+          "30",
+          "30.0"
+        ]
+      },
+      "hints": [],
+      "id": "ex:types.type-error/years-old",
+      "prompt": "Fill the gap so the program shows `I am 30 years old`.",
+      "source": "original",
+      "title": "Years old",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "types.type-fn",
+      "contentHash": "58d80b85c3073f14",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:types.type-fn/after-division",
+      "predict": {
+        "answer": "<class 'float'>",
+        "explanation": "`/` always gives a float, so `6 / 2` is `3.0`. Its type is `float`.",
+        "option_misconceptions": {
+          "<class 'int'>": {
+            "id": "mc.int-division",
+            "message": "`/` always gives a float, even when the answer is whole. `6 / 2` is `3.0`, so its type is `float`."
+          }
+        },
+        "options": [
+          "<class 'float'>",
+          "<class 'int'>",
+          "<class 'str'>",
+          "Error"
+        ],
+        "program": "print(type(6 / 2))\n"
+      },
+      "prompt": "Six divided by two is three. What type is the answer?",
+      "source": "original",
+      "title": "After a division",
+      "type": "predict-output"
+    },
+    {
+      "concept": "types.type-fn",
+      "contentHash": "50ad917eec398361",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:types.type-fn/digit-in-quotes",
+      "predict": {
+        "answer": "<class 'str'>",
+        "explanation": "Anything in quotes is text, even a digit. So the type of `\"7\"` is `str`.",
+        "option_misconceptions": {},
+        "options": [
+          "<class 'str'>",
+          "<class 'int'>",
+          "7",
+          "Error"
+        ],
+        "program": "print(type(\"7\"))\n"
+      },
+      "prompt": "Look at the quotes. What does this program show?",
+      "source": "original",
+      "title": "A digit in quotes",
+      "type": "predict-output"
+    },
+    {
+      "concept": "types.type-fn",
+      "contentHash": "e57b08fa307b3a6e",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:types.type-fn/mixed-sum",
+      "predict": {
+        "answer": "<class 'float'>",
+        "explanation": "`2 + 3.5` is `5.5`. When you mix an `int` and a float, the answer is a float.",
+        "option_misconceptions": {},
+        "options": [
+          "<class 'float'>",
+          "<class 'int'>",
+          "5.5",
+          "Error"
+        ],
+        "program": "print(type(2 + 3.5))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "An int plus a float",
+      "type": "predict-output"
+    },
+    {
+      "concept": "types.type-fn",
+      "contentHash": "34e49937a5a06ac6",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "4.5",
+        "expected_output": "<class 'float'>\n",
+        "explanation": "`4.5` has a decimal point and no quotes, so it is a float.",
+        "template": "print(type(____))",
+        "tile_feedback": {
+          "\"4.5\"": {
+            "output": "<class 'str'>\n"
+          },
+          "45": {
+            "output": "<class 'int'>\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "4.5",
+          "45",
+          "\"4.5\""
+        ]
+      },
+      "hints": [],
+      "id": "ex:types.type-fn/pick-a-float",
+      "prompt": "Fill the gap so the program shows `<class 'float'>`.",
+      "source": "original",
+      "title": "Pick a float",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "value"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "value": 42
+          },
+          {
+            "value": "42"
+          },
+          {
+            "value": 4.2
+          },
+          {
+            "value": "hello"
+          },
+          {
+            "value": -3
+          },
+          {
+            "value": 0.5
+          }
+        ]
+      },
+      "concept": "types.type-fn",
+      "contentHash": "fcaef1c12410ae9f",
+      "difficulty": "easy",
+      "hints": [
+        "Put `value` inside `type(...)`, and that inside `print(...)`.",
+        "`print(type(value))`"
+      ],
+      "id": "ex:types.type-fn/what-type",
+      "misconceptions": [],
+      "prompt": "The program shows `value`. Change it so it shows the **type** of `value` instead.\n\nFor example, when `value = 42`, the program shows:\n\n    <class 'int'>\n\nYour program must work for **any** value: a number, a decimal or text.\n",
+      "solution": "value = 42\nprint(type(value))\n",
+      "source": "original",
+      "starter": "value = 42\nprint(value)\n",
+      "title": "What type is it?",
+      "type": "code"
+    },
+    {
+      "concept": "types.type-fn",
+      "contentHash": "eb42523588f23524",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:types.type-fn/whole-number",
+      "predict": {
+        "answer": "<class 'int'>",
+        "explanation": "`7` is a whole number with no quotes, so its type is `int`. `print` shows the type, not the number.",
+        "option_misconceptions": {},
+        "options": [
+          "<class 'int'>",
+          "<class 'str'>",
+          "7",
+          "Error"
+        ],
+        "program": "print(type(7))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "The type of 7",
+      "type": "predict-output"
+    },
+    {
       "check": {
         "kind": "stdout"
       },
@@ -3964,6 +5832,171 @@
       "prompt": "What happens when you run this program?",
       "source": "original",
       "title": "The wrong way round",
+      "type": "predict-output"
+    },
+    {
+      "concept": "vars.augmented",
+      "contentHash": "dbef21cc558a6e67",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:vars.augmented/add-five",
+      "predict": {
+        "answer": "15",
+        "explanation": "`score += 5` takes the old value, 10, and adds 5. Now `score` is `15`.",
+        "option_misconceptions": {},
+        "options": [
+          "15",
+          "5",
+          "10",
+          "Error"
+        ],
+        "program": "score = 10\nscore += 5\nprint(score)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Five more points",
+      "type": "predict-output"
+    },
+    {
+      "concept": "vars.augmented",
+      "contentHash": "d1fa891ead072414",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:vars.augmented/copy-then-add",
+      "predict": {
+        "answer": "6 5",
+        "explanation": "`b = a` copies the value 5 into `b`. Then `a += 1` gives only `a` a new value, 6. `b` still holds `5`.",
+        "option_misconceptions": {
+          "6 6": {
+            "id": "mc.vars-auto-update",
+            "message": "`b = a` copies the value `a` has at that moment. Changing `a` later with `+=` does not change `b`."
+          }
+        },
+        "options": [
+          "6 5",
+          "6 6",
+          "5 5",
+          "Error"
+        ],
+        "program": "a = 5\nb = a\na += 1\nprint(a, b)\n"
+      },
+      "prompt": "Trace this program. What does it show?",
+      "source": "original",
+      "title": "Does b change too?",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "points"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "points": "int"
+          }
+        },
+        "tests": [
+          {
+            "points": 7
+          },
+          {
+            "points": 0
+          }
+        ]
+      },
+      "concept": "vars.augmented",
+      "contentHash": "1c20e0a2b1e6c6a4",
+      "difficulty": "medium",
+      "hints": [
+        "You need four lines: change, show, change, show. To double a number, multiply it by 2.",
+        "`points += 10`, then `print(points)`, then `points *= 2`, then `print(points)`."
+      ],
+      "id": "ex:vars.augmented/level-up",
+      "misconceptions": [],
+      "prompt": "A player has `points`. Add 10 points and show `points`. Then double the points and show them again. The shortcuts `+=` and `*=` keep each change short.\n\nFor example, when `points = 7`, the program shows:\n\n    17\n    34\n\nYour program must work for **any** number of points.\n",
+      "solution": "points = 7\npoints += 10\nprint(points)\npoints *= 2\nprint(points)\n",
+      "source": "original",
+      "starter": "points = 7\n# Add 10 points, show them, then double them and show them again\n",
+      "title": "Level up",
+      "type": "code"
+    },
+    {
+      "concept": "vars.augmented",
+      "contentHash": "46b7950ec8536e5e",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "-=",
+        "expected_output": "2\n",
+        "explanation": "`lives -= 1` takes 1 away from the old value. 3 take away 1 is `2`.",
+        "template": "lives = 3\nlives ____ 1\nprint(lives)",
+        "tile_feedback": {
+          "+=": {
+            "output": "4\n"
+          },
+          "=-": {
+            "output": "-1\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "-=",
+          "=-",
+          "+="
+        ]
+      },
+      "hints": [],
+      "id": "ex:vars.augmented/lose-a-life",
+      "prompt": "The player has 3 lives and loses one. Fill the gap so the program shows `2`.",
+      "source": "original",
+      "title": "Lose a life",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "vars.augmented",
+      "contentHash": "1535d0f344d95a55",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:vars.augmented/swapped-signs",
+      "predict": {
+        "answer": "3",
+        "explanation": "`x =+ 3` is really `x = +3`. It gives `x` a new value, plus 3, and the old 10 is gone. So it shows `3`. In a shortcut, the sign always comes before `=`.",
+        "option_misconceptions": {},
+        "options": [
+          "13",
+          "3",
+          "10",
+          "Error"
+        ],
+        "program": "x = 10\nx =+ 3\nprint(x)\n"
+      },
+      "prompt": "Look closely: this program has `=+`, not `+=`. What does it show?",
+      "source": "original",
+      "title": "Swapped signs",
+      "type": "predict-output"
+    },
+    {
+      "concept": "vars.augmented",
+      "contentHash": "310ffb9b9de75661",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:vars.augmented/two-steps",
+      "predict": {
+        "answer": "10",
+        "explanation": "`coins` starts at 4. `coins *= 3` makes it 12. Then `coins -= 2` makes it `10`.",
+        "option_misconceptions": {},
+        "options": [
+          "10",
+          "12",
+          "4",
+          "Error"
+        ],
+        "program": "coins = 4\ncoins *= 3\ncoins -= 2\nprint(coins)\n"
+      },
+      "prompt": "Follow `coins` line by line. What does this program show?",
+      "source": "original",
+      "title": "Two changes",
       "type": "predict-output"
     },
     {
@@ -5516,6 +7549,301 @@
       "title": "One line after another"
     },
     {
+      "concept": "numbers.builtins",
+      "contentHash": "c348076d8c0b203b",
+      "id": "lesson:numbers.builtins",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(abs(-5))\nprint(max(4, 10, 7))\nprint(min(4, 10, 7))",
+          "example_output": "5\n10\n4\n",
+          "kind": "explain",
+          "text": "Python has some ready-made helpers for numbers. Like `print`, you write the name, then the values in brackets.\n\n`abs` gives the distance from zero, so it drops the minus sign: `abs(-5)` is `5`. `max` gives the biggest of its values, and `min` gives the smallest."
+        },
+        {
+          "id": "ex:numbers.builtins/distance-to-zero",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.builtins/biggest-smallest",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.builtins/coldest",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.builtins/gap",
+          "kind": "exercise"
+        },
+        {
+          "example": "print(round(3.7))\nprint(round(2.5))\nprint(round(3.5))",
+          "example_output": "4\n2\n4\n",
+          "kind": "explain",
+          "text": "With one value, `round` gives the nearest whole number, as an `int`. So `round(3.7)` is `4`.\n\nWhen a number is exactly halfway, like `2.5`, `round` picks the **even** neighbour. So `round(2.5)` is `2`, but `round(3.5)` is `4`."
+        },
+        {
+          "id": "ex:numbers.builtins/halfway",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.builtins/best-and-worst",
+          "kind": "exercise"
+        }
+      ],
+      "title": "abs, min, max and round"
+    },
+    {
+      "concept": "numbers.float",
+      "contentHash": "a3aebef3dcef164f",
+      "id": "lesson:numbers.float",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(9 / 2)\nprint(8 / 4)\nprint(1.5 + 1)",
+          "example_output": "4.5\n2.0\n2.5\n",
+          "kind": "explain",
+          "text": "A number with a decimal point, like `2.5` or `0.75`, is a **float**. Use a point, not a comma: `2.5`.\n\n`/` divides. It always gives a float, even when the answer is a whole number. So `8 / 4` is `2.0`, not `2`.\n\nWhen you mix an `int` and a float, you get a float too."
+        },
+        {
+          "id": "ex:numbers.float/halves",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float/whole-answer",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float/float-times",
+          "kind": "exercise"
+        },
+        {
+          "kind": "explain",
+          "text": "You can't divide by zero. Python stops with a `ZeroDivisionError`. Check the number after `/` when you see it."
+        },
+        {
+          "id": "ex:numbers.float/divide-by",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float/average",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float/split-the-bill",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Decimal numbers and /"
+    },
+    {
+      "concept": "numbers.float-precision",
+      "contentHash": "1f1cb86679e0c95d",
+      "id": "lesson:numbers.float-precision",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(0.1 + 0.2)",
+          "example_output": "0.30000000000000004\n",
+          "kind": "explain",
+          "text": "Inside the computer, a float is stored with only 0s and 1s. Most decimals, like `0.1`, can't be stored exactly that way. Python keeps a number that is very, very close.\n\nMost of the time you don't notice. But sometimes a tiny error shows up at the end of the answer."
+        },
+        {
+          "id": "ex:numbers.float-precision/tenths",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float-precision/times-three",
+          "kind": "exercise"
+        },
+        {
+          "example": "print(round(0.1 + 0.2, 2))\nprint(round(3.14159, 2))",
+          "example_output": "0.3\n3.14\n",
+          "kind": "explain",
+          "text": "To hide the tiny error, use `round`. `round(number, 2)` keeps 2 digits after the point. Python does not show extra zeros at the end."
+        },
+        {
+          "id": "ex:numbers.float-precision/two-digits",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float-precision/rounded-sum",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float-precision/pick-round",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.float-precision/add-prices",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Floats are not always exact"
+    },
+    {
+      "concept": "numbers.floor-mod",
+      "contentHash": "364be31e799a972e",
+      "id": "lesson:numbers.floor-mod",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(14 // 4)\nprint(14 % 4)",
+          "example_output": "3\n2\n",
+          "kind": "explain",
+          "text": "Think of 14 sweets shared by 4 children. Each child gets 3, and 2 are left over.\n\nPython has two signs for this. `//` divides and rounds down to a whole number: `14 // 4` is `3`. `%` gives what is left over, the **remainder**: `14 % 4` is `2`.\n\nWith two integers, both answers are integers too."
+        },
+        {
+          "id": "ex:numbers.floor-mod/whole-part",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.floor-mod/left-over",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.floor-mod/whole-hours",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.floor-mod/clock",
+          "kind": "exercise"
+        },
+        {
+          "example": "print(10 % 2)\nprint(7 % 2)\nprint(-7 // 2)",
+          "example_output": "0\n1\n-4\n",
+          "kind": "explain",
+          "text": "Two more facts. `%` with 2 tells you if a number is even or odd: the answer is `0` for even numbers and `1` for odd ones.\n\nAnd `//` always rounds **down**, to the smaller number, even for negative numbers. Below zero, that is further from zero: `-7 // 2` is `-4`."
+        },
+        {
+          "id": "ex:numbers.floor-mod/even-or-odd",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.floor-mod/round-down",
+          "kind": "exercise"
+        }
+      ],
+      "title": "// and %"
+    },
+    {
+      "concept": "numbers.int",
+      "contentHash": "f1c0bb73433b6b07",
+      "id": "lesson:numbers.int",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(7 + 5)\nprint(10 - 3)\nprint(4 * 6)",
+          "example_output": "12\n7\n24\n",
+          "kind": "explain",
+          "text": "Python can do maths for you. A whole number, like `7` or `-3`, is called an **integer**. In Python its short name is `int`.\n\nWrite numbers without quotes. Then Python can work with them. `+` adds, `-` takes away, and `*` multiplies. You can read `*` as \"times\".\n\nDon't put commas in big numbers. Write `1000`, not `1,000`."
+        },
+        {
+          "id": "ex:numbers.int/times-table",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.int/below-zero",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.int/pick-the-sign",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.int/no-commas",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.int/egg-boxes",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.int/shopping-bill",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Whole numbers"
+    },
+    {
+      "concept": "numbers.power",
+      "contentHash": "eeb0c3b673c6f220",
+      "id": "lesson:numbers.power",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(4 ** 3)\nprint(5 ** 2)\nprint(16 ** 0.5)",
+          "example_output": "64\n25\n4.0\n",
+          "kind": "explain",
+          "text": "`**` raises a number to a **power**. `4 ** 3` means 4 times 4 times 4, which is `64`.\n\nYou will use it a lot for squares. `5 ** 2` is 5 times 5, which is `25`. A power of `0.5` gives the square root, as a float: `16 ** 0.5` is `4.0`.\n\nBe careful: `^` is not a power in Python. It does something else."
+        },
+        {
+          "id": "ex:numbers.power/cube",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.power/caret",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.power/hundred",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.power/square-area",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.power/square-root",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.power/any-power",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Powers with **"
+    },
+    {
+      "concept": "numbers.precedence",
+      "contentHash": "cffd30a43f2d46ee",
+      "id": "lesson:numbers.precedence",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(1 + 2 * 5)\nprint((1 + 2) * 5)",
+          "example_output": "11\n15\n",
+          "kind": "explain",
+          "text": "When a sum has several signs, Python does not just go from left to right. It follows the same order as maths at school.\n\nFirst comes `**`. Next come `*`, `/`, `//` and `%`. Last come `+` and `-`. Signs at the same level go from left to right. Only `**` goes from right to left: `2 ** 3 ** 2` is `2 ** 9`.\n\nA minus sign in front of a number, like in `-5`, is not a take-away. It waits only for `**`. It goes before `*`, `/`, `//` and `%`.\n\nBrackets change the order: Python works out what is inside them first."
+        },
+        {
+          "id": "ex:numbers.precedence/times-first",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.precedence/brackets-first",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.precedence/same-level",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.precedence/fair-average",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.precedence/minus-squared",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:numbers.precedence/fahrenheit",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Which sign goes first"
+    },
+    {
       "concept": "print.basic",
       "contentHash": "e84fce3c43e9c7cc",
       "id": "lesson:print.basic",
@@ -5681,6 +8009,45 @@
       "title": "Expressions have values"
     },
     {
+      "concept": "strings.concat",
+      "contentHash": "f5c01f2ba27a126f",
+      "id": "lesson:strings.concat",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(\"rain\" + \"bow\")\nprint(\"Hi\" + \" \" + \"there\")\nprint(\"ab\" * 3)",
+          "example_output": "rainbow\nHi there\nababab\n",
+          "kind": "explain",
+          "text": "`+` and `*` work on text too. With text, `+` glues two strings into one. It adds no space, so put one in yourself if you need it.\n\n`*` with a string and an `int` repeats the string. `\"ab\" * 3` is `\"ababab\"`."
+        },
+        {
+          "id": "ex:strings.concat/glue",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:strings.concat/laugh",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:strings.concat/digits-as-text",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:strings.concat/full-name",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:strings.concat/divider",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:strings.concat/greeting",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Joining and repeating text"
+    },
+    {
       "concept": "strings.escape",
       "contentHash": "39d3118d9e902933",
       "id": "lesson:strings.escape",
@@ -5790,6 +8157,88 @@
       "title": "Quotes inside text"
     },
     {
+      "concept": "types.type-error",
+      "contentHash": "91f07c08c542b802",
+      "id": "lesson:types.type-error",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "lives = 3\nprint(\"Lives:\", lives)\nprint(\"Lives: \" + \"3\")",
+          "example_output": "Lives: 3\nLives: 3\n",
+          "kind": "explain",
+          "text": "Python will not add text and a number. Should `\"Lives: \" + 3` glue or add? Python can't tell, so it stops with a `TypeError`.\n\nThere are two easy fixes. In `print`, use a comma between the text and the number. Or write the number as text, in quotes."
+        },
+        {
+          "id": "ex:types.type-error/text-plus-number",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-error/comma-instead",
+          "kind": "exercise"
+        },
+        {
+          "kind": "explain",
+          "text": "Some mixes are fine. An `int` and a float are both numbers, so you can add them. And a string times an `int` repeats the string."
+        },
+        {
+          "id": "ex:types.type-error/number-plus-float",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-error/text-times-number",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-error/years-old",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-error/count-apples",
+          "kind": "exercise"
+        }
+      ],
+      "title": "TypeError"
+    },
+    {
+      "concept": "types.type-fn",
+      "contentHash": "c68922f9c7ecae29",
+      "id": "lesson:types.type-fn",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "print(type(12))\nprint(type(2.5))\nprint(type(\"hello\"))",
+          "example_output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n",
+          "kind": "explain",
+          "text": "Every value in Python has a **type**. The type says what kind of value it is. You have met three types so far: `int` for whole numbers, `float` for decimals and `str` for text.\n\n`type` tells you the type of a value. Python shows it like `<class 'int'>`. Just read the word in the quotes."
+        },
+        {
+          "id": "ex:types.type-fn/whole-number",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-fn/digit-in-quotes",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-fn/after-division",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-fn/mixed-sum",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-fn/pick-a-float",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:types.type-fn/what-type",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Types and type()"
+    },
+    {
       "concept": "vars.assign",
       "contentHash": "ca9dd9b13902164d",
       "id": "lesson:vars.assign",
@@ -5823,6 +8272,45 @@
         }
       ],
       "title": "Assignment"
+    },
+    {
+      "concept": "vars.augmented",
+      "contentHash": "b57fe79a4c0b884b",
+      "id": "lesson:vars.augmented",
+      "module": "M3",
+      "steps": [
+        {
+          "example": "score = 20\nscore += 5\nprint(score)\nscore -= 3\nprint(score)",
+          "example_output": "25\n22\n",
+          "kind": "explain",
+          "text": "Programs often change a variable by a little: add a point, take away a life. You could write `score = score + 5`.\n\nPython has a shortcut for this: `score += 5`. It means the same thing. Take the old value, add 5, and keep the new value in `score`.\n\nThe same works with other signs: `-=`, `*=` and `/=`. The variable needs a value first, or Python stops with a `NameError`."
+        },
+        {
+          "id": "ex:vars.augmented/add-five",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:vars.augmented/two-steps",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:vars.augmented/copy-then-add",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:vars.augmented/lose-a-life",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:vars.augmented/swapped-signs",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:vars.augmented/level-up",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Shortcuts like +="
     },
     {
       "concept": "vars.name-error",
@@ -6071,6 +8559,23 @@
       ],
       "module": "M2",
       "title": "Variables"
+    },
+    {
+      "lessons": [
+        "lesson:numbers.int",
+        "lesson:numbers.float",
+        "lesson:numbers.floor-mod",
+        "lesson:numbers.power",
+        "lesson:numbers.precedence",
+        "lesson:numbers.float-precision",
+        "lesson:numbers.builtins",
+        "lesson:vars.augmented",
+        "lesson:strings.concat",
+        "lesson:types.type-fn",
+        "lesson:types.type-error"
+      ],
+      "module": "M3",
+      "title": "Numbers and operators"
     },
     {
       "lessons": [

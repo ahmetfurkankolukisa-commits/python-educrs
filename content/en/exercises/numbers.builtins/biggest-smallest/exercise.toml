@@ -1,0 +1,8 @@
+id = "ex:numbers.builtins/biggest-smallest"
+concept = "numbers.builtins"
+type = "predict-output"
+difficulty = "easy"
+title = "The biggest and the smallest"
+prompt = "What does this program show?"
+options = ["9 3", "3 9", "4 4"]
+explanation = "`max(3, 9, 4)` is the biggest value, `9`. `min(3, 9, 4)` is the smallest, `3`. The comma in `print` puts a space between them."

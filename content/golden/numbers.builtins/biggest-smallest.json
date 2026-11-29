@@ -1,0 +1,10 @@
+{
+  "answer": "9 3",
+  "grader": 1,
+  "id": "ex:numbers.builtins/biggest-smallest",
+  "outcome": {
+    "error": null,
+    "stdout": "9 3\n"
+  },
+  "python": "3.14"
+}

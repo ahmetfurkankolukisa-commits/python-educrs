@@ -1,0 +1,11 @@
+id = "ex:numbers.float-precision/times-three"
+concept = "numbers.float-precision"
+type = "predict-output"
+difficulty = "medium"
+title = "Three times 1.1"
+prompt = "What does this program show?"
+options = ["3.3", "3.3000000000000003", "3.30"]
+explanation = "`1.1` is not stored exactly either. So three times it is a tiny bit more than 3.3: `3.3000000000000003`."
+
+[option_misconceptions]
+"3.3" = { id = "mc.float-exact", message = "Floats are not always exact. `1.1` is stored as a number very close to it, and the tiny error shows up in the answer." }
