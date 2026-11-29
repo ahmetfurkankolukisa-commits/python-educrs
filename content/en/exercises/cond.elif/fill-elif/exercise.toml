@@ -1,0 +1,19 @@
+id = "ex:cond.elif/fill-elif"
+concept = "cond.elif"
+type = "fill-gap"
+difficulty = "medium"
+title = "One chain"
+prompt = "Fill the gap to make one chain. When the light is green, the program should show only `Go`."
+template = """light = "green"
+if light == "green":
+    print("Go")
+____ light == "yellow":
+    print("Slow down")
+else:
+    print("Stop")"""
+tiles = ["elif", "if", "else"]
+answer = "elif"
+explanation = "With `elif`, all three blocks are one chain. The first condition is `True`, so only `Go` shows."
+
+[tile_misconceptions]
+"if" = { id = "mc.separate-ifs-chain", message = "A new `if` starts a new check. Then the `else` belongs to it, so `Stop` shows too. Use `elif` to keep one chain." }

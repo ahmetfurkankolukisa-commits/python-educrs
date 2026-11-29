@@ -1,0 +1,67 @@
+{
+  "grader": 1,
+  "id": "ex:blocks.indentation/add-the-spaces",
+  "misconceptions": {
+    "mc.indentation-cosmetic": {
+      "error": null,
+      "failed": {
+        "actual": "Please charge me.\n",
+        "error": null,
+        "expected": "",
+        "inputs": {
+          "battery": 80
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.indentation-cosmetic",
+        "message": "`print(\"Please charge me.\")` has no spaces in front, so it runs every time. Give it 4 spaces too, so it belongs to the `if` block."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 4,
+      "tests_total": 10
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 10,
+    "tests_total": 10
+  },
+  "starter": {
+    "error": {
+      "lineno": 3,
+      "message": "expected an indented block after 'if' statement on line 2",
+      "offset": 1,
+      "text": "print(\"Low battery!\")",
+      "traceback": "  File \"/main.py\", line 3\n    print(\"Low battery!\")\n    ^^^^^\nIndentationError: expected an indented block after 'if' statement on line 2\n",
+      "type": "IndentationError"
+    },
+    "explanation": {
+      "id": "syntax.generic",
+      "lineno": 3,
+      "params": {
+        "offset": 1
+      }
+    },
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "syntax",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 0
+  }
+}

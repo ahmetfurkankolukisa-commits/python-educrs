@@ -1,0 +1,10 @@
+{
+  "answer": "False",
+  "grader": 1,
+  "id": "ex:bool.compare/number-or-text",
+  "outcome": {
+    "error": null,
+    "stdout": "False\n"
+  },
+  "python": "3.14"
+}

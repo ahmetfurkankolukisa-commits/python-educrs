@@ -1,0 +1,10 @@
+{
+  "answer": "Done.",
+  "grader": 1,
+  "id": "ex:blocks.indentation/inside-or-outside",
+  "outcome": {
+    "error": null,
+    "stdout": "Done.\n"
+  },
+  "python": "3.14"
+}

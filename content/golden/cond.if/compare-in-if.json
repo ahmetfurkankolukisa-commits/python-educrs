@@ -1,0 +1,27 @@
+{
+  "answer": "==",
+  "grader": 1,
+  "id": "ex:cond.if/compare-in-if",
+  "outcomes": {
+    "<": {
+      "error": null,
+      "stdout": ""
+    },
+    "=": {
+      "error": {
+        "lineno": 2,
+        "message": "invalid syntax. Maybe you meant '==' or ':=' instead of '='?",
+        "offset": 4,
+        "text": "if age = 18:",
+        "traceback": "  File \"/main.py\", line 2\n    if age = 18:\n       ^^^^^^^^\nSyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?\n",
+        "type": "SyntaxError"
+      },
+      "stdout": ""
+    },
+    "==": {
+      "error": null,
+      "stdout": "Welcome!\n"
+    }
+  },
+  "python": "3.14"
+}

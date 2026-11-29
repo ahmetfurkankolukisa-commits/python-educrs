@@ -1,0 +1,20 @@
+{
+  "answer": "or",
+  "grader": 1,
+  "id": "ex:bool.and-or-not/fill-or",
+  "outcomes": {
+    "and": {
+      "error": null,
+      "stdout": "Work day.\n"
+    },
+    "or": {
+      "error": null,
+      "stdout": "Weekend!\n"
+    },
+    "or not": {
+      "error": null,
+      "stdout": "Work day.\n"
+    }
+  },
+  "python": "3.14"
+}

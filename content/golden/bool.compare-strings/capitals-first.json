@@ -1,0 +1,10 @@
+{
+  "answer": "True",
+  "grader": 1,
+  "id": "ex:bool.compare-strings/capitals-first",
+  "outcome": {
+    "error": null,
+    "stdout": "True\n"
+  },
+  "python": "3.14"
+}

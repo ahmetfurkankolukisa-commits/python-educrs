@@ -1,0 +1,10 @@
+{
+  "answer": "False",
+  "grader": 1,
+  "id": "ex:bool.values/print-a-bool",
+  "outcome": {
+    "error": null,
+    "stdout": "False\n"
+  },
+  "python": "3.14"
+}

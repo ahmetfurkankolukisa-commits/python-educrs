@@ -1,0 +1,8 @@
+id = "ex:bool.values/not-text"
+concept = "bool.values"
+type = "predict-output"
+difficulty = "easy"
+title = "Not text"
+prompt = "What does this program show? Look closely at the first line."
+options = ["<class 'bool'>", "<class 'str'>"]
+explanation = "The quotes make `\"True\"` text, so its type is `str`. A bool has no quotes: `is_ready = True`."

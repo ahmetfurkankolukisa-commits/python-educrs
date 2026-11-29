@@ -1,0 +1,8 @@
+id = "ex:bool.chained-compare/edge-of-range"
+concept = "bool.chained-compare"
+type = "predict-output"
+difficulty = "medium"
+title = "On the edge"
+prompt = "What does this program show? Look at `<` and `<=`."
+options = ["False\nTrue", "True\nTrue", "True\nFalse"]
+explanation = "10 is not less than 10, so `x < 10` is `False`. But 10 is less than or equal to 10, so the second line is `True`."

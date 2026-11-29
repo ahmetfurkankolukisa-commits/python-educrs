@@ -1,0 +1,8 @@
+id = "ex:bool.chained-compare/tricky-chain"
+concept = "bool.chained-compare"
+type = "predict-output"
+difficulty = "hard"
+title = "A tricky chain"
+prompt = "What does this program show?"
+options = ["True", "False"]
+explanation = "`5 > 3 > 4` means `5 > 3 and 3 > 4`. The first part is `True`, but 3 is not more than 4. So the answer is `False`."

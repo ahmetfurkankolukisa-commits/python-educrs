@@ -1,0 +1,28 @@
+id = "ex:cond.elif/weather-words"
+concept = "cond.elif"
+type = "code"
+difficulty = "medium"
+title = "Weather words"
+prompt = """
+The variable `temperature` holds a whole number. Print one word for it:
+
+`Freezing` below 0, `Cold` below 15, `Mild` below 25, and `Hot` for 25 or more.
+
+For example, when `temperature = 18` the program shows:
+
+    Mild
+
+Your program must work for **any** temperature.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["temperature"]
+tests = [{ temperature = 18 }, { temperature = -5 }, { temperature = 0 }, { temperature = 14 }, { temperature = 15 }, { temperature = 25 }]
+random = { count = 6, types = { temperature = "int" } }
+
+[[hints]]
+text = "Start with the coldest case: `if temperature < 0:`. Each `elif` can then check the next limit."
+
+[[hints]]
+text = "After `if temperature < 0:` write `elif temperature < 15:` and `elif temperature < 25:`. End with `else:` for `Hot`."

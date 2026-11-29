@@ -1,0 +1,18 @@
+id = "ex:bool.truthiness/fill-empty"
+concept = "bool.truthiness"
+type = "fill-gap"
+difficulty = "medium"
+title = "An empty inbox"
+prompt = "Fill the gap so the program shows `Inbox empty.`"
+template = """message = ____
+if message:
+    print("You have a message.")
+else:
+    print("Inbox empty.")"""
+tiles = ['""', '" "', '"0"']
+answer = '""'
+explanation = "`\"\"` is empty text, and empty text counts as `False`. So Python runs the `else` block."
+
+[tile_misconceptions]
+'" "' = { id = "mc.space-is-empty", message = "A space is still text, so `\" \"` is not empty and counts as `True`. Only `\"\"`, with nothing inside, counts as `False`." }
+'"0"' = { id = "mc.zero-text-is-false", message = "`\"0\"` is text with one character in it, so it counts as `True`. Only empty text, `\"\"`, counts as `False`." }

@@ -1,0 +1,107 @@
+{
+  "grader": 1,
+  "id": "ex:bool.compare/fix-the-compare",
+  "misconceptions": {
+    "mc.assign-vs-equals": {
+      "error": {
+        "lineno": 3,
+        "message": "print() got an unexpected keyword argument 'a'",
+        "offset": null,
+        "text": "print(a = b)",
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 3, in <module>\n    print(a = b)\n    ~~~~~^^^^^^^\nTypeError: print() got an unexpected keyword argument 'a'\n",
+        "type": "TypeError"
+      },
+      "explanation": {
+        "id": "runtime.generic",
+        "lineno": 3,
+        "params": {
+          "type": "TypeError"
+        }
+      },
+      "failed": {
+        "actual": "",
+        "error": {
+          "lineno": 3,
+          "message": "print() got an unexpected keyword argument 'a'",
+          "offset": null,
+          "text": "print(a = b)",
+          "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 3, in <module>\n    print(a = b)\n    ~~~~~^^^^^^^\nTypeError: print() got an unexpected keyword argument 'a'\n",
+          "type": "TypeError"
+        },
+        "expected": "True\n",
+        "inputs": {
+          "a": 3,
+          "b": 3
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.assign-vs-equals",
+        "message": "One `=` gives a variable a value, so `print(a = b)` is an error. To ask if two values are equal, use two: `a == b`."
+      },
+      "passed": false,
+      "problem": "runtime",
+      "seed": 1,
+      "tests_passed": 0,
+      "tests_total": 8
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 8,
+    "tests_total": 8
+  },
+  "starter": {
+    "error": {
+      "lineno": 3,
+      "message": "print() got an unexpected keyword argument 'a'",
+      "offset": null,
+      "text": "print(a = b)",
+      "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 3, in <module>\n    print(a = b)\n    ~~~~~^^^^^^^\nTypeError: print() got an unexpected keyword argument 'a'\n",
+      "type": "TypeError"
+    },
+    "explanation": {
+      "id": "runtime.generic",
+      "lineno": 3,
+      "params": {
+        "type": "TypeError"
+      }
+    },
+    "failed": {
+      "actual": "",
+      "error": {
+        "lineno": 3,
+        "message": "print() got an unexpected keyword argument 'a'",
+        "offset": null,
+        "text": "print(a = b)",
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 3, in <module>\n    print(a = b)\n    ~~~~~^^^^^^^\nTypeError: print() got an unexpected keyword argument 'a'\n",
+        "type": "TypeError"
+      },
+      "expected": "True\n",
+      "inputs": {
+        "a": 3,
+        "b": 3
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.assign-vs-equals",
+      "message": "One `=` gives a variable a value, so `print(a = b)` is an error. To ask if two values are equal, use two: `a == b`."
+    },
+    "passed": false,
+    "problem": "runtime",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 8
+  }
+}

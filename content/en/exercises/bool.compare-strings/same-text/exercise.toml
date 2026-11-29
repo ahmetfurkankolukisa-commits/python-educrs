@@ -1,0 +1,15 @@
+id = "ex:bool.compare-strings/same-text"
+concept = "bool.compare-strings"
+type = "fill-gap"
+difficulty = "easy"
+title = "The same text"
+prompt = "Fill the gap so the program shows `True`."
+template = """answer = "yes"
+print(answer == ____)"""
+tiles = ['"yes"', '"Yes"', "yes"]
+answer = '"yes"'
+explanation = "`answer` holds `\"yes\"`. The text on the other side is exactly the same, so `==` gives `True`."
+
+[tile_misconceptions]
+'"Yes"' = { id = "mc.case-insensitive", message = "Python cares about capital letters. `\"Yes\"` and `\"yes\"` are different text, so this gives `False`." }
+"yes" = { id = "mc.missing-quotes", message = "Without quotes, Python looks for a variable called `yes`, and there isn't one. Text needs quotes: `\"yes\"`." }

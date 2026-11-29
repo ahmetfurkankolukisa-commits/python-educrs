@@ -1,0 +1,10 @@
+{
+  "answer": "True\nFalse",
+  "grader": 1,
+  "id": "ex:bool.compare-strings/alphabet-order",
+  "outcome": {
+    "error": null,
+    "stdout": "True\nFalse\n"
+  },
+  "python": "3.14"
+}

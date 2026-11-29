@@ -1,0 +1,28 @@
+{
+  "answer": "\"yes\"",
+  "grader": 1,
+  "id": "ex:bool.compare-strings/same-text",
+  "outcomes": {
+    "\"Yes\"": {
+      "error": null,
+      "stdout": "False\n"
+    },
+    "\"yes\"": {
+      "error": null,
+      "stdout": "True\n"
+    },
+    "yes": {
+      "error": {
+        "lineno": 2,
+        "message": "name 'yes' is not defined",
+        "name": "yes",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 2, in <module>\nNameError: name 'yes' is not defined\n",
+        "type": "NameError"
+      },
+      "stdout": ""
+    }
+  },
+  "python": "3.14"
+}

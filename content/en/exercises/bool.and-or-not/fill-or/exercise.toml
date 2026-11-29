@@ -1,0 +1,14 @@
+id = "ex:bool.and-or-not/fill-or"
+concept = "bool.and-or-not"
+type = "fill-gap"
+difficulty = "easy"
+title = "The weekend"
+prompt = "Fill the gap so the program shows `Weekend!` on Saturday and on Sunday."
+template = """day = "Sunday"
+if day == "Saturday" ____ day == "Sunday":
+    print("Weekend!")
+else:
+    print("Work day.")"""
+tiles = ["or", "and", "or not"]
+answer = "or"
+explanation = "The day can't be Saturday and Sunday at once. With `or`, one `True` side is enough."

@@ -1,0 +1,8 @@
+id = "ex:bool.and-or-not/and-or"
+concept = "bool.and-or-not"
+type = "predict-output"
+difficulty = "easy"
+title = "and or or"
+prompt = "What does this program show?"
+options = ["False\nTrue", "True\nFalse", "True\nTrue"]
+explanation = "`and` needs both sides to be `True`, but `warm` is `False`. `or` needs only one side, and `sunny` is `True`."

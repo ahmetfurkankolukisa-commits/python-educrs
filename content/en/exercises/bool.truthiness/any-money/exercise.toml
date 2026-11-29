@@ -1,0 +1,26 @@
+id = "ex:bool.truthiness/any-money"
+concept = "bool.truthiness"
+type = "code"
+difficulty = "easy"
+title = "Any money?"
+prompt = """
+The variable `balance` holds a whole number. When it is not zero, print `Balance:` and the number. When it is zero, print `Nothing here.`
+
+For example, when `balance = 25` the program shows:
+
+    Balance: 25
+
+Try writing the condition as just `if balance:`.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["balance"]
+tests = [{ balance = 25 }, { balance = 0 }, { balance = -10 }]
+random = { count = 6, types = { balance = "int" } }
+
+[[hints]]
+text = "`0` counts as `False`, and every other number counts as `True`."
+
+[[hints]]
+text = "Write `if balance:` with `print(\"Balance:\", balance)` under it. Then `else:` with `print(\"Nothing here.\")`."

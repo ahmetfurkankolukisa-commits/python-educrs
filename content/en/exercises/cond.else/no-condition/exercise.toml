@@ -1,0 +1,11 @@
+id = "ex:cond.else/no-condition"
+concept = "cond.else"
+type = "predict-output"
+difficulty = "medium"
+title = "else with a condition"
+prompt = "What happens when you run this program?"
+options = ["A", "B"]
+explanation = "`else` never has a condition. It means: in every other case. Here `x < 5` after `else` is a mistake, so Python shows an error."
+
+[option_misconceptions]
+"B" = { id = "mc.else-needs-condition", message = "`else` never takes a condition. It runs in every other case. To add a condition, use `elif`. Here Python shows an error." }

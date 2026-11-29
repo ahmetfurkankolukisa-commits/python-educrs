@@ -1,0 +1,14 @@
+id = "ex:bool.compare/two-equals"
+concept = "bool.compare"
+type = "fill-gap"
+difficulty = "easy"
+title = "Is it equal?"
+prompt = "Fill the gap so the program asks: is `x` equal to 4? It should show `True`."
+template = """x = 4
+print(x ____ 4)"""
+tiles = ["==", "=", "!="]
+answer = "=="
+explanation = "`==` compares two values. 4 is equal to 4, so the answer is `True`."
+
+[tile_misconceptions]
+"=" = { id = "mc.assign-vs-equals", message = "One `=` gives a variable a value. It does not compare. To ask if two values are equal, use two: `==`." }

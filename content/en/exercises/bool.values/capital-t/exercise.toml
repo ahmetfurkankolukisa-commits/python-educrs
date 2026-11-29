@@ -1,0 +1,14 @@
+id = "ex:bool.values/capital-t"
+concept = "bool.values"
+type = "fill-gap"
+difficulty = "easy"
+title = "A real bool"
+prompt = "Fill the gap so that `game_over` holds a bool. The program should show `<class 'bool'>`."
+template = """game_over = ____
+print(type(game_over))"""
+tiles = ["True", "true", '"True"']
+answer = "True"
+explanation = "`True` has a capital T and no quotes. That makes it a bool."
+
+[tile_misconceptions]
+"true" = { id = "mc.case-insensitive", message = "Python cares about capital letters. It knows `True`, but not `true`." }

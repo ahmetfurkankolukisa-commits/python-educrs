@@ -1,0 +1,8 @@
+id = "ex:bool.truthiness/bool-of-values"
+concept = "bool.truthiness"
+type = "predict-output"
+difficulty = "hard"
+title = "What counts as True?"
+prompt = "What does this program show?"
+options = ["True\nTrue", "False\nFalse", "False\nTrue"]
+explanation = "Among whole numbers, only `0` counts as `False`. So `-1` counts as `True`. `\"False\"` is text that is not empty, so it counts as `True` too."

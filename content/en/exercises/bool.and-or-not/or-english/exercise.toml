@@ -1,0 +1,12 @@
+id = "ex:bool.and-or-not/or-english"
+concept = "bool.and-or-not"
+type = "predict-output"
+difficulty = "hard"
+title = "Red or blue?"
+prompt = "The colour is green. What does this program show?"
+options = ["Nice colour!", "Not my colour."]
+explanation = "Python reads the condition as `colour == \"red\"`, or just `\"blue\"`. Text that is not empty, like `\"blue\"`, counts as `True`. So the `if` block always runs."
+
+[option_misconceptions]
+"Not my colour." = { id = "mc.or-english", message = "Python doesn't read `or` like English. The right side is only `\"blue\"`, and text that is not empty counts as `True`. Write `colour == \"red\" or colour == \"blue\"`." }
+"Error" = { id = "mc.or-english", message = "It is not an error, but it doesn't do what it seems. The right side is only `\"blue\"`, and text that is not empty counts as `True`. So the condition is always `True`." }

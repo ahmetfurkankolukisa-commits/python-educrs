@@ -1,0 +1,10 @@
+{
+  "answer": "big\nmedium",
+  "grader": 1,
+  "id": "ex:cond.elif/two-ifs",
+  "outcome": {
+    "error": null,
+    "stdout": "big\nmedium\n"
+  },
+  "python": "3.14"
+}

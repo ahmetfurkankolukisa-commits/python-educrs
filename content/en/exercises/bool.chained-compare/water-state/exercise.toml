@@ -1,0 +1,26 @@
+id = "ex:bool.chained-compare/water-state"
+concept = "bool.chained-compare"
+type = "code"
+difficulty = "medium"
+title = "Ice, water or steam"
+prompt = """
+The variable `temperature` holds a whole number. Print what water is at that temperature:
+
+`ice` below 0, `water` from 0 up to 99, and `steam` at 100 or more.
+
+For example, when `temperature = 40` the program shows:
+
+    water
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["temperature"]
+tests = [{ temperature = 40 }, { temperature = -3 }, { temperature = 0 }, { temperature = 99 }, { temperature = 100 }]
+random = { count = 6, types = { temperature = "int" } }
+
+[[hints]]
+text = "Use `if`, `elif` and `else`. Check `water` first, with one chain: `0 <= temperature < 100`."
+
+[[hints]]
+text = "Write `if 0 <= temperature < 100:` for `water`, then `elif temperature < 0:` for `ice`, then `else:` for `steam`."

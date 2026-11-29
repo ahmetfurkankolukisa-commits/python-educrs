@@ -1,0 +1,26 @@
+id = "ex:cond.else/pass-or-fail"
+concept = "cond.else"
+type = "code"
+difficulty = "easy"
+title = "Pass or fail"
+prompt = """
+The variable `score` holds a whole number. When it is 50 or more, print `Pass`. Otherwise, print `Fail`.
+
+For example, when `score = 72` the program shows:
+
+    Pass
+
+Use `if` and `else`. Your program must work for **any** score.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["score"]
+tests = [{ score = 72 }, { score = 50 }, { score = 49 }, { score = 0 }]
+random = { count = 6, types = { score = "int" } }
+
+[[hints]]
+text = "50 or more means `score >= 50`."
+
+[[hints]]
+text = "Under `if score >= 50:` print `Pass`. Then write `else:` and, under it, print `Fail`. Both `print` lines need 4 spaces."

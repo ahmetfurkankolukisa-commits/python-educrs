@@ -1,0 +1,17 @@
+id = "ex:bool.chained-compare/fill-between"
+concept = "bool.chained-compare"
+type = "fill-gap"
+difficulty = "easy"
+title = "A valid level"
+prompt = "Levels go from 1 to 10. Fill the gap so the program shows `Valid level` for level 5."
+template = """level = 5
+if 1 <= level ____ 10:
+    print("Valid level")
+else:
+    print("Not a level")"""
+tiles = ["<=", ">=", "="]
+answer = "<="
+explanation = "`1 <= level <= 10` is `True` for every level from 1 up to 10, and 5 is one of them."
+
+[tile_misconceptions]
+"=" = { id = "mc.assign-vs-equals", message = "One `=` gives a variable a value. It can't compare, so this is an error. Here you need `<=`." }

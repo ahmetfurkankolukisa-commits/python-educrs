@@ -1,0 +1,8 @@
+id = "ex:bool.values/type-of-bool"
+concept = "bool.values"
+type = "predict-output"
+difficulty = "easy"
+title = "The type of True"
+prompt = "What does this program show?"
+options = ["<class 'bool'>", "<class 'str'>", "True"]
+explanation = "`True` is not text. It is a value of its own type: `bool`."

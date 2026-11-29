@@ -1,0 +1,40 @@
+concept = "bool.chained-compare"
+title = "Chained comparisons"
+
+[[steps]]
+kind = "explain"
+text = """
+Is a number between two others? You could write `1 <= x and x <= 10`.
+
+Python lets you write this in a shorter way: `1 <= x <= 10`. It means the same thing.
+Both parts must be `True`.
+
+Watch the signs at the edges. `<` leaves the edge number out, and `<=` keeps it in.
+"""
+example = """age = 15
+print(13 <= age <= 19)
+print(0 < age < 10)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.chained-compare/in-range"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.chained-compare/edge-of-range"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.chained-compare/tricky-chain"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.chained-compare/fill-between"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.chained-compare/teen-check"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.chained-compare/water-state"

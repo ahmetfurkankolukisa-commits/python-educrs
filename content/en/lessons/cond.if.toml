@@ -1,0 +1,38 @@
+concept = "cond.if"
+title = "if"
+
+[[steps]]
+kind = "explain"
+text = """
+With `if`, your program can make a choice. The lines under the `if` run only when the condition is `True`.
+When it is `False`, Python skips them.
+
+The `if` line ends with a colon `:`. The lines that belong to it start with 4 spaces.
+After them, the program goes on as usual.
+
+In the condition, compare with `==`. One `=` is an error there.
+"""
+example = """temperature = 30
+if temperature > 25:
+    print("It is hot.")
+print("Have a nice day.")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.if/skip-the-block"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.if/one-equals"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.if/compare-in-if"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.if/slow-down"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.if/even-number"

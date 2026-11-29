@@ -1,0 +1,44 @@
+concept = "blocks.indentation"
+title = "Indentation and blocks"
+
+[[steps]]
+kind = "explain"
+text = """
+The spaces at the start of a line are part of your code. They are not just for looks.
+
+The lines with 4 spaces under an `if` make a **block**. The whole block runs, or the whole block is skipped.
+
+A line with no spaces is outside the block, so it always runs.
+Every line in one block must start with the same number of spaces.
+
+A block starts after a line that ends with `:`. Spaces in front of a line belong only inside a block. Anywhere else, they are an error.
+"""
+example = """score = 3
+if score > 5:
+    print("Great score!")
+    print("Well done.")
+print("Thanks for playing.")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:blocks.indentation/inside-or-outside"
+
+[[steps]]
+kind = "exercise"
+id = "ex:blocks.indentation/unexpected-indent"
+
+[[steps]]
+kind = "exercise"
+id = "ex:blocks.indentation/same-spaces"
+
+[[steps]]
+kind = "exercise"
+id = "ex:blocks.indentation/pay-only-if"
+
+[[steps]]
+kind = "exercise"
+id = "ex:blocks.indentation/always-show"
+
+[[steps]]
+kind = "exercise"
+id = "ex:blocks.indentation/add-the-spaces"

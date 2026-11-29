@@ -1,0 +1,31 @@
+id = "ex:blocks.indentation/always-show"
+concept = "blocks.indentation"
+type = "code"
+difficulty = "medium"
+title = "Always show the score"
+prompt = """
+This program should **always** show the score. It should show `You passed!` only when the score is more than 5.
+
+Right now, the score shows only when you pass. Fix it by changing the spaces only.
+
+For example, when `score = 3` the program shows:
+
+    Your score: 3
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["score"]
+tests = [{ score = 3 }, { score = 7 }, { score = 5 }, { score = 6 }]
+random = { count = 6, types = { score = "int" } }
+
+[[hints]]
+text = "A line inside the block runs only when the condition is `True`. Which line should run every time?"
+
+[[hints]]
+text = "Remove the spaces in front of `print(\"Your score:\", score)`, so it is outside the block."
+
+[[misconceptions]]
+id = "mc.indentation-cosmetic"
+program = "wrong/inside.py"
+message = "`print(\"Your score:\", score)` has 4 spaces in front, so it is inside the `if` block. Remove the spaces, so it runs every time."

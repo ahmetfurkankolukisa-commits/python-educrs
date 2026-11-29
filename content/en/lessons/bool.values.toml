@@ -1,0 +1,35 @@
+concept = "bool.values"
+title = "True and False"
+
+[[steps]]
+kind = "explain"
+text = """
+Some questions have only two answers: yes or no. Is it sunny? Is the door open?
+
+Python has two special values for this: `True` and `False`. Their type is `bool`.
+
+Write them **without** quotes, and with a capital first letter.
+"""
+example = """sunny = True
+print(sunny)
+print(type(sunny))"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.values/print-a-bool"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.values/type-of-bool"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.values/not-text"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.values/capital-t"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.values/door-open"

@@ -1,0 +1,34 @@
+id = "ex:blocks.indentation/pay-only-if"
+concept = "blocks.indentation"
+type = "code"
+difficulty = "medium"
+title = "Pay only when you buy"
+prompt = """
+You buy a sword when you have at least 100 coins. The sword costs 100 coins.
+
+This program takes the coins **every** time, even when you can't buy the sword. Fix it by changing the spaces only.
+
+For example, when `coins = 120` the program shows:
+
+    You bought a sword!
+    Coins left: 20
+
+When `coins = 30`, it shows `Coins left: 30`.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["coins"]
+tests = [{ coins = 120 }, { coins = 100 }, { coins = 99 }, { coins = 30 }]
+random = { count = 6, types = { coins = "int" } }
+
+[[hints]]
+text = "Which line takes the coins? It should run only when you buy the sword."
+
+[[hints]]
+text = "Put 4 spaces in front of `coins = coins - 100`, so it is inside the `if` block."
+
+[[misconceptions]]
+id = "mc.indentation-cosmetic"
+program = "wrong/outside.py"
+message = "`coins = coins - 100` has no spaces in front, so it runs every time. Give it 4 spaces, so it belongs to the `if` block."

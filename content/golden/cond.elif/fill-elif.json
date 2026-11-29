@@ -1,0 +1,27 @@
+{
+  "answer": "elif",
+  "grader": 1,
+  "id": "ex:cond.elif/fill-elif",
+  "outcomes": {
+    "elif": {
+      "error": null,
+      "stdout": "Go\n"
+    },
+    "else": {
+      "error": {
+        "lineno": 4,
+        "message": "expected ':'",
+        "offset": 6,
+        "text": "else light == \"yellow\":",
+        "traceback": "  File \"/main.py\", line 4\n    else light == \"yellow\":\n         ^^^^^\nSyntaxError: expected ':'\n",
+        "type": "SyntaxError"
+      },
+      "stdout": ""
+    },
+    "if": {
+      "error": null,
+      "stdout": "Go\nStop\n"
+    }
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,8 @@
+id = "ex:cond.else/which-block"
+concept = "cond.else"
+type = "predict-output"
+difficulty = "easy"
+title = "Which block runs?"
+prompt = "What does this program show?"
+options = ["small", "big", "big\nsmall"]
+explanation = "`4 > 5` is `False`, so Python skips the `if` block and runs the `else` block."

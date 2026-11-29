@@ -1,0 +1,25 @@
+id = "ex:bool.and-or-not/bonus-round"
+concept = "bool.and-or-not"
+type = "code"
+difficulty = "medium"
+title = "Bonus round"
+prompt = """
+In a game, you get a bonus round when your `score` is 50 or more **and** you have more than 0 `lives`.
+Print `Bonus round!` when you get it. Otherwise, print `No bonus.`
+
+For example, when `score = 70` and `lives = 2` the program shows:
+
+    Bonus round!
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["score", "lives"]
+tests = [{ score = 70, lives = 2 }, { score = 70, lives = 0 }, { score = 40, lives = 3 }, { score = 50, lives = 1 }]
+random = { count = 6, types = { score = "int", lives = "int" } }
+
+[[hints]]
+text = "You need two conditions: `score >= 50` and `lives > 0`. Which word needs both to be `True`?"
+
+[[hints]]
+text = "Write `if score >= 50 and lives > 0:`, then `else:`."

@@ -1,0 +1,26 @@
+id = "ex:cond.else/odd-or-even"
+concept = "cond.else"
+type = "code"
+difficulty = "medium"
+title = "Odd or even"
+prompt = """
+The variable `n` holds a whole number. Print the number, then `is even` or `is odd`.
+
+For example, when `n = 7` the program shows:
+
+    7 is odd
+
+Your program must work for **any** whole number.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 7 }, { n = 10 }, { n = 0 }, { n = -3 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "A number is even when `n % 2` is `0`. Every other number is odd."
+
+[[hints]]
+text = "Write `if n % 2 == 0:` with `print(n, \"is even\")` under it. Then `else:` with `print(n, \"is odd\")`."

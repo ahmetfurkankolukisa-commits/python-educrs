@@ -1,6 +1,1423 @@
 {
   "exercises": [
     {
+      "check": {
+        "inputs": [
+          "battery"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "battery": "int"
+          }
+        },
+        "tests": [
+          {
+            "battery": 15
+          },
+          {
+            "battery": 80
+          },
+          {
+            "battery": 20
+          },
+          {
+            "battery": 19
+          }
+        ]
+      },
+      "concept": "blocks.indentation",
+      "contentHash": "a3ede229636fb73c",
+      "difficulty": "easy",
+      "hints": [
+        "After a line that ends with `:`, the next lines need spaces in front.",
+        "Put 4 spaces in front of **both** `print` lines."
+      ],
+      "id": "ex:blocks.indentation/add-the-spaces",
+      "misconceptions": [
+        {
+          "id": "mc.indentation-cosmetic",
+          "message": "`print(\"Please charge me.\")` has no spaces in front, so it runs every time. Give it 4 spaces too, so it belongs to the `if` block.",
+          "program": "battery = 15\nif battery < 20:\n    print(\"Low battery!\")\nprint(\"Please charge me.\")\n"
+        }
+      ],
+      "prompt": "Run this program: Python stops with an error. Both messages should show only when `battery` is below 20.\n\nFor example, when `battery = 15` the program shows:\n\n    Low battery!\n    Please charge me.\n\nWhen `battery = 80`, it shows nothing.\n",
+      "solution": "battery = 15\nif battery < 20:\n    print(\"Low battery!\")\n    print(\"Please charge me.\")\n",
+      "source": "original",
+      "starter": "battery = 15\nif battery < 20:\nprint(\"Low battery!\")\nprint(\"Please charge me.\")\n",
+      "title": "Add the spaces",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "score"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "score": "int"
+          }
+        },
+        "tests": [
+          {
+            "score": 3
+          },
+          {
+            "score": 7
+          },
+          {
+            "score": 5
+          },
+          {
+            "score": 6
+          }
+        ]
+      },
+      "concept": "blocks.indentation",
+      "contentHash": "3ec114e394b32890",
+      "difficulty": "medium",
+      "hints": [
+        "A line inside the block runs only when the condition is `True`. Which line should run every time?",
+        "Remove the spaces in front of `print(\"Your score:\", score)`, so it is outside the block."
+      ],
+      "id": "ex:blocks.indentation/always-show",
+      "misconceptions": [
+        {
+          "id": "mc.indentation-cosmetic",
+          "message": "`print(\"Your score:\", score)` has 4 spaces in front, so it is inside the `if` block. Remove the spaces, so it runs every time.",
+          "program": "score = 7\nif score > 5:\n    print(\"You passed!\")\n    print(\"Your score:\", score)\n"
+        }
+      ],
+      "prompt": "This program should **always** show the score. It should show `You passed!` only when the score is more than 5.\n\nRight now, the score shows only when you pass. Fix it by changing the spaces only.\n\nFor example, when `score = 3` the program shows:\n\n    Your score: 3\n",
+      "solution": "score = 7\nif score > 5:\n    print(\"You passed!\")\nprint(\"Your score:\", score)\n",
+      "source": "original",
+      "starter": "score = 7\nif score > 5:\n    print(\"You passed!\")\n    print(\"Your score:\", score)\n",
+      "title": "Always show the score",
+      "type": "code"
+    },
+    {
+      "concept": "blocks.indentation",
+      "contentHash": "bd7cb24ccd7cdcf1",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:blocks.indentation/inside-or-outside",
+      "predict": {
+        "answer": "Done.",
+        "explanation": "`0 > 0` is `False`, so Python skips the whole block: both lines with 4 spaces. Only `Done.` is outside the block.",
+        "option_misconceptions": {
+          "Eat one!\nDone.": {
+            "id": "mc.indentation-cosmetic",
+            "message": "`print(\"Eat one!\")` has 4 spaces in front, so it is inside the `if` block. It runs only when the condition is `True`."
+          }
+        },
+        "options": [
+          "Done.",
+          "Eat one!\nDone.",
+          "You have apples.\nEat one!\nDone.",
+          "Error"
+        ],
+        "program": "apples = 0\nif apples > 0:\n    print(\"You have apples.\")\n    print(\"Eat one!\")\nprint(\"Done.\")\n"
+      },
+      "prompt": "What does this program show? Look at the spaces at the start of each line.",
+      "source": "original",
+      "title": "Inside or outside?",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "coins"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "coins": "int"
+          }
+        },
+        "tests": [
+          {
+            "coins": 120
+          },
+          {
+            "coins": 100
+          },
+          {
+            "coins": 99
+          },
+          {
+            "coins": 30
+          }
+        ]
+      },
+      "concept": "blocks.indentation",
+      "contentHash": "6e82983fcf9a0275",
+      "difficulty": "medium",
+      "hints": [
+        "Which line takes the coins? It should run only when you buy the sword.",
+        "Put 4 spaces in front of `coins = coins - 100`, so it is inside the `if` block."
+      ],
+      "id": "ex:blocks.indentation/pay-only-if",
+      "misconceptions": [
+        {
+          "id": "mc.indentation-cosmetic",
+          "message": "`coins = coins - 100` has no spaces in front, so it runs every time. Give it 4 spaces, so it belongs to the `if` block.",
+          "program": "coins = 120\nif coins >= 100:\n    print(\"You bought a sword!\")\ncoins = coins - 100\nprint(\"Coins left:\", coins)\n"
+        }
+      ],
+      "prompt": "You buy a sword when you have at least 100 coins. The sword costs 100 coins.\n\nThis program takes the coins **every** time, even when you can't buy the sword. Fix it by changing the spaces only.\n\nFor example, when `coins = 120` the program shows:\n\n    You bought a sword!\n    Coins left: 20\n\nWhen `coins = 30`, it shows `Coins left: 30`.\n",
+      "solution": "coins = 120\nif coins >= 100:\n    print(\"You bought a sword!\")\n    coins = coins - 100\nprint(\"Coins left:\", coins)\n",
+      "source": "original",
+      "starter": "coins = 120\nif coins >= 100:\n    print(\"You bought a sword!\")\ncoins = coins - 100\nprint(\"Coins left:\", coins)\n",
+      "title": "Pay only when you buy",
+      "type": "code"
+    },
+    {
+      "concept": "blocks.indentation",
+      "contentHash": "24e1094e863d6492",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:blocks.indentation/same-spaces",
+      "predict": {
+        "answer": "Error",
+        "explanation": "`print(\"A\")` has 4 spaces and `print(\"B\")` has 2. Python can't tell which block the second line belongs to, so it shows an error.",
+        "option_misconceptions": {
+          "A\nB": {
+            "id": "mc.indentation-cosmetic",
+            "message": "Every line in a block must start with the same spaces. Here one line has 4 and the next has 2, so Python shows an error."
+          }
+        },
+        "options": [
+          "A\nB",
+          "A",
+          "Error"
+        ],
+        "program": "if 3 > 1:\n    print(\"A\")\n  print(\"B\")\n"
+      },
+      "prompt": "What happens when you run this program? Count the spaces.",
+      "source": "original",
+      "title": "Two spaces or four?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "blocks.indentation",
+      "contentHash": "e4ea42ab77fa9d4e",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:blocks.indentation/unexpected-indent",
+      "predict": {
+        "answer": "Error",
+        "explanation": "The second line has spaces in front, but there is no line ending with `:` above it. So there is no block for it to be in. Python shows an error: unexpected indent.",
+        "option_misconceptions": {
+          "Start\nEnd": {
+            "id": "mc.indentation-cosmetic",
+            "message": "Spaces at the start of a line are not just for looks. A line can only have them inside a block, after a line that ends with `:`. So Python shows an error."
+          }
+        },
+        "options": [
+          "Start\nEnd",
+          "Start\n    End",
+          "Error"
+        ],
+        "program": "print(\"Start\")\n    print(\"End\")\n"
+      },
+      "prompt": "What happens when you run this program?",
+      "source": "original",
+      "title": "Spaces for no reason",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.and-or-not",
+      "contentHash": "1e6a2d272481c7b4",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.and-or-not/and-or",
+      "predict": {
+        "answer": "False\nTrue",
+        "explanation": "`and` needs both sides to be `True`, but `warm` is `False`. `or` needs only one side, and `sunny` is `True`.",
+        "option_misconceptions": {},
+        "options": [
+          "False\nTrue",
+          "True\nFalse",
+          "True\nTrue",
+          "Error"
+        ],
+        "program": "sunny = True\nwarm = False\nprint(sunny and warm)\nprint(sunny or warm)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "and or or",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "score",
+          "lives"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "lives": "int",
+            "score": "int"
+          }
+        },
+        "tests": [
+          {
+            "lives": 2,
+            "score": 70
+          },
+          {
+            "lives": 0,
+            "score": 70
+          },
+          {
+            "lives": 3,
+            "score": 40
+          },
+          {
+            "lives": 1,
+            "score": 50
+          }
+        ]
+      },
+      "concept": "bool.and-or-not",
+      "contentHash": "bb4d0ee63b03c40b",
+      "difficulty": "medium",
+      "hints": [
+        "You need two conditions: `score >= 50` and `lives > 0`. Which word needs both to be `True`?",
+        "Write `if score >= 50 and lives > 0:`, then `else:`."
+      ],
+      "id": "ex:bool.and-or-not/bonus-round",
+      "misconceptions": [],
+      "prompt": "In a game, you get a bonus round when your `score` is 50 or more **and** you have more than 0 `lives`.\nPrint `Bonus round!` when you get it. Otherwise, print `No bonus.`\n\nFor example, when `score = 70` and `lives = 2` the program shows:\n\n    Bonus round!\n",
+      "solution": "score = 70\nlives = 2\nif score >= 50 and lives > 0:\n    print(\"Bonus round!\")\nelse:\n    print(\"No bonus.\")\n",
+      "source": "original",
+      "starter": "score = 70\nlives = 2\n",
+      "title": "Bonus round",
+      "type": "code"
+    },
+    {
+      "concept": "bool.and-or-not",
+      "contentHash": "32ff1e5a40fa593a",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "or",
+        "expected_output": "Weekend!\n",
+        "explanation": "The day can't be Saturday and Sunday at once. With `or`, one `True` side is enough.",
+        "template": "day = \"Sunday\"\nif day == \"Saturday\" ____ day == \"Sunday\":\n    print(\"Weekend!\")\nelse:\n    print(\"Work day.\")",
+        "tile_feedback": {
+          "and": {
+            "output": "Work day.\n"
+          },
+          "or not": {
+            "output": "Work day.\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "or",
+          "and",
+          "or not"
+        ]
+      },
+      "hints": [],
+      "id": "ex:bool.and-or-not/fill-or",
+      "prompt": "Fill the gap so the program shows `Weekend!` on Saturday and on Sunday.",
+      "source": "original",
+      "title": "The weekend",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "bool.and-or-not",
+      "contentHash": "e14d776d00333239",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.and-or-not/not-flips",
+      "predict": {
+        "answer": "True\nTrue",
+        "explanation": "`door_locked` is `False`, so `not door_locked` is `True`. `3 > 5` is `False`, so `not (3 > 5)` is `True`.",
+        "option_misconceptions": {},
+        "options": [
+          "True\nTrue",
+          "False\nFalse",
+          "False\nTrue",
+          "Error"
+        ],
+        "program": "door_locked = False\nprint(not door_locked)\nprint(not (3 > 5))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "not",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.and-or-not",
+      "contentHash": "b59bd4d4de1f7624",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:bool.and-or-not/or-english",
+      "predict": {
+        "answer": "Nice colour!",
+        "explanation": "Python reads the condition as `colour == \"red\"`, or just `\"blue\"`. Text that is not empty, like `\"blue\"`, counts as `True`. So the `if` block always runs.",
+        "option_misconceptions": {
+          "Error": {
+            "id": "mc.or-english",
+            "message": "It is not an error, but it doesn't do what it seems. The right side is only `\"blue\"`, and text that is not empty counts as `True`. So the condition is always `True`."
+          },
+          "Not my colour.": {
+            "id": "mc.or-english",
+            "message": "Python doesn't read `or` like English. The right side is only `\"blue\"`, and text that is not empty counts as `True`. Write `colour == \"red\" or colour == \"blue\"`."
+          }
+        },
+        "options": [
+          "Nice colour!",
+          "Not my colour.",
+          "Error"
+        ],
+        "program": "colour = \"green\"\nif colour == \"red\" or \"blue\":\n    print(\"Nice colour!\")\nelse:\n    print(\"Not my colour.\")\n"
+      },
+      "prompt": "The colour is green. What does this program show?",
+      "source": "original",
+      "title": "Red or blue?",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "dice"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "dice": 3
+          },
+          {
+            "dice": 1
+          },
+          {
+            "dice": 6
+          },
+          {
+            "dice": 2
+          },
+          {
+            "dice": 4
+          },
+          {
+            "dice": 5
+          }
+        ]
+      },
+      "concept": "bool.and-or-not",
+      "contentHash": "a9bfa35b21f688a3",
+      "difficulty": "medium",
+      "hints": [
+        "Look at the right side of `or`. Is `6` on its own a comparison?",
+        "Compare `dice` on both sides: `if dice == 1 or dice == 6:`."
+      ],
+      "id": "ex:bool.and-or-not/special-roll",
+      "misconceptions": [
+        {
+          "id": "mc.or-english",
+          "message": "Python doesn't read `or` like English. `6` on its own counts as `True`, so every roll is special. Write `dice == 1 or dice == 6`.",
+          "program": "dice = 3\nif dice == 1 or 6:\n    print(\"Special roll!\")\nelse:\n    print(\"Normal roll.\")\n"
+        }
+      ],
+      "prompt": "A roll of the dice is special when it is 1 or 6. This program says **every** roll is special. Run it a few times with other numbers, then fix it.\n\nFor example, when `dice = 3` the program shows:\n\n    Normal roll.\n",
+      "solution": "dice = 3\nif dice == 1 or dice == 6:\n    print(\"Special roll!\")\nelse:\n    print(\"Normal roll.\")\n",
+      "source": "original",
+      "starter": "dice = 3\nif dice == 1 or 6:\n    print(\"Special roll!\")\nelse:\n    print(\"Normal roll.\")\n",
+      "title": "A special roll",
+      "type": "code"
+    },
+    {
+      "concept": "bool.chained-compare",
+      "contentHash": "953758f719828a6c",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:bool.chained-compare/edge-of-range",
+      "predict": {
+        "answer": "False\nTrue",
+        "explanation": "10 is not less than 10, so `x < 10` is `False`. But 10 is less than or equal to 10, so the second line is `True`.",
+        "option_misconceptions": {},
+        "options": [
+          "False\nTrue",
+          "True\nTrue",
+          "True\nFalse",
+          "Error"
+        ],
+        "program": "x = 10\nprint(1 < x < 10)\nprint(1 <= x <= 10)\n"
+      },
+      "prompt": "What does this program show? Look at `<` and `<=`.",
+      "source": "original",
+      "title": "On the edge",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.chained-compare",
+      "contentHash": "e744d675d02b4490",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "<=",
+        "expected_output": "Valid level\n",
+        "explanation": "`1 <= level <= 10` is `True` for every level from 1 up to 10, and 5 is one of them.",
+        "template": "level = 5\nif 1 <= level ____ 10:\n    print(\"Valid level\")\nelse:\n    print(\"Not a level\")",
+        "tile_feedback": {
+          "=": {
+            "error": "SyntaxError",
+            "explanation": {
+              "id": "syntax.generic",
+              "lineno": 2,
+              "params": {
+                "offset": 15
+              }
+            }
+          },
+          ">=": {
+            "output": "Not a level\n"
+          }
+        },
+        "tile_misconceptions": {
+          "=": {
+            "id": "mc.assign-vs-equals",
+            "message": "One `=` gives a variable a value. It can't compare, so this is an error. Here you need `<=`."
+          }
+        },
+        "tiles": [
+          "<=",
+          ">=",
+          "="
+        ]
+      },
+      "hints": [],
+      "id": "ex:bool.chained-compare/fill-between",
+      "prompt": "Levels go from 1 to 10. Fill the gap so the program shows `Valid level` for level 5.",
+      "source": "original",
+      "title": "A valid level",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "bool.chained-compare",
+      "contentHash": "7072a01c0d6e032c",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.chained-compare/in-range",
+      "predict": {
+        "answer": "True",
+        "explanation": "`1 < x < 10` means `1 < x and x < 10`. 7 is more than 1 and less than 10, so both parts are `True`.",
+        "option_misconceptions": {},
+        "options": [
+          "True",
+          "False",
+          "Error"
+        ],
+        "program": "x = 7\nprint(1 < x < 10)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Between 1 and 10",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "age"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "age": "int"
+          }
+        },
+        "tests": [
+          {
+            "age": 15
+          },
+          {
+            "age": 13
+          },
+          {
+            "age": 19
+          },
+          {
+            "age": 12
+          },
+          {
+            "age": 20
+          }
+        ]
+      },
+      "concept": "bool.chained-compare",
+      "contentHash": "d9aada521bcb28f3",
+      "difficulty": "easy",
+      "hints": [
+        "13 and 19 count too, so use `<=` on both sides.",
+        "Print the chain: `print(13 <= age <= 19)`."
+      ],
+      "id": "ex:bool.chained-compare/teen-check",
+      "misconceptions": [],
+      "prompt": "The variable `age` holds a whole number. Print `True` when `age` is from 13 up to 19, with 13 and 19 too. Print `False` when it is not.\n\nFor example, when `age = 15` the program shows:\n\n    True\n\nUse one chained comparison.\n",
+      "solution": "age = 15\nprint(13 <= age <= 19)\n",
+      "source": "original",
+      "starter": "age = 15\n",
+      "title": "A teenager?",
+      "type": "code"
+    },
+    {
+      "concept": "bool.chained-compare",
+      "contentHash": "99a4d8fe3ee49340",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:bool.chained-compare/tricky-chain",
+      "predict": {
+        "answer": "False",
+        "explanation": "`5 > 3 > 4` means `5 > 3 and 3 > 4`. The first part is `True`, but 3 is not more than 4. So the answer is `False`.",
+        "option_misconceptions": {},
+        "options": [
+          "True",
+          "False",
+          "Error"
+        ],
+        "program": "print(5 > 3 > 4)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "A tricky chain",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "temperature"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "temperature": "int"
+          }
+        },
+        "tests": [
+          {
+            "temperature": 40
+          },
+          {
+            "temperature": -3
+          },
+          {
+            "temperature": 0
+          },
+          {
+            "temperature": 99
+          },
+          {
+            "temperature": 100
+          }
+        ]
+      },
+      "concept": "bool.chained-compare",
+      "contentHash": "c5c02901f8e34195",
+      "difficulty": "medium",
+      "hints": [
+        "Use `if`, `elif` and `else`. Check `water` first, with one chain: `0 <= temperature < 100`.",
+        "Write `if 0 <= temperature < 100:` for `water`, then `elif temperature < 0:` for `ice`, then `else:` for `steam`."
+      ],
+      "id": "ex:bool.chained-compare/water-state",
+      "misconceptions": [],
+      "prompt": "The variable `temperature` holds a whole number. Print what water is at that temperature:\n\n`ice` below 0, `water` from 0 up to 99, and `steam` at 100 or more.\n\nFor example, when `temperature = 40` the program shows:\n\n    water\n",
+      "solution": "temperature = 40\nif 0 <= temperature < 100:\n    print(\"water\")\nelif temperature < 0:\n    print(\"ice\")\nelse:\n    print(\"steam\")\n",
+      "source": "original",
+      "starter": "temperature = 40\n",
+      "title": "Ice, water or steam",
+      "type": "code"
+    },
+    {
+      "concept": "bool.compare-strings",
+      "contentHash": "c419514572d62993",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.compare-strings/alphabet-order",
+      "predict": {
+        "answer": "True\nFalse",
+        "explanation": "`<` asks: does this text come first in the alphabet? \"ant\" comes before \"bee\", so that is `True`. \"zebra\" comes after \"apple\", so that is `False`.",
+        "option_misconceptions": {},
+        "options": [
+          "True\nFalse",
+          "False\nTrue",
+          "True\nTrue",
+          "Error"
+        ],
+        "program": "print(\"ant\" < \"bee\")\nprint(\"zebra\" < \"apple\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Alphabet order",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.compare-strings",
+      "contentHash": "3dff67a9171096a1",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.compare-strings/capital-matters",
+      "predict": {
+        "answer": "False",
+        "explanation": "`\"Secret\"` starts with a capital S and `\"secret\"` does not. They are different text, so `==` gives `False`.",
+        "option_misconceptions": {
+          "True": {
+            "id": "mc.case-insensitive",
+            "message": "Python cares about capital letters. `\"Secret\"` and `\"secret\"` are not the same text."
+          }
+        },
+        "options": [
+          "True",
+          "False",
+          "Error"
+        ],
+        "program": "password = \"Secret\"\nprint(password == \"secret\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Capital letters",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.compare-strings",
+      "contentHash": "d5e8cec142f0e552",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:bool.compare-strings/capitals-first",
+      "predict": {
+        "answer": "True",
+        "explanation": "Every capital letter from A to Z comes before every small letter from a to z. \"Zoo\" starts with a capital Z, so it comes before \"apple\". The answer is `True`.",
+        "option_misconceptions": {
+          "False": {
+            "id": "mc.case-insensitive",
+            "message": "Python does not sort text like a dictionary. Capital letters come first, so `\"Zoo\"` comes before `\"apple\"`."
+          }
+        },
+        "options": [
+          "True",
+          "False",
+          "Error"
+        ],
+        "program": "print(\"Zoo\" < \"apple\")\n"
+      },
+      "prompt": "What does this program show? Think about capital letters.",
+      "source": "original",
+      "title": "Big letters first",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "word": "Python"
+          },
+          {
+            "word": "python"
+          },
+          {
+            "word": "Python "
+          }
+        ]
+      },
+      "concept": "bool.compare-strings",
+      "contentHash": "e785efc9f4e3cf1a",
+      "difficulty": "easy",
+      "hints": [
+        "Compare `word` with the text `\"Python\"`. Which sign asks if two values are equal?",
+        "Print the comparison: `print(word == \"Python\")`."
+      ],
+      "id": "ex:bool.compare-strings/is-it-python",
+      "misconceptions": [
+        {
+          "id": "mc.quoted-name",
+          "message": "With quotes, `\"word\"` is just the text word, not the variable. Remove the quotes around `word` to use the value stored in it.",
+          "program": "word = \"Python\"\nprint(\"word\" == \"Python\")\n"
+        }
+      ],
+      "prompt": "The variable `word` holds some text. Print `True` when it is exactly `Python`, with a capital P. Print `False` when it is not.\n\nFor example, when `word = \"Python\"` the program shows:\n\n    True\n\nYour program must work for **any** word.\n",
+      "solution": "word = \"Python\"\nprint(word == \"Python\")\n",
+      "source": "original",
+      "starter": "word = \"Python\"\n",
+      "title": "Is it Python?",
+      "type": "code"
+    },
+    {
+      "concept": "bool.compare-strings",
+      "contentHash": "ee027ff020de501e",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "\"yes\"",
+        "expected_output": "True\n",
+        "explanation": "`answer` holds `\"yes\"`. The text on the other side is exactly the same, so `==` gives `True`.",
+        "template": "answer = \"yes\"\nprint(answer == ____)",
+        "tile_feedback": {
+          "\"Yes\"": {
+            "output": "False\n"
+          },
+          "yes": {
+            "error": "NameError",
+            "explanation": {
+              "id": "name.undefined",
+              "lineno": 2,
+              "params": {
+                "name": "yes"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {
+          "\"Yes\"": {
+            "id": "mc.case-insensitive",
+            "message": "Python cares about capital letters. `\"Yes\"` and `\"yes\"` are different text, so this gives `False`."
+          },
+          "yes": {
+            "id": "mc.missing-quotes",
+            "message": "Without quotes, Python looks for a variable called `yes`, and there isn't one. Text needs quotes: `\"yes\"`."
+          }
+        },
+        "tiles": [
+          "\"yes\"",
+          "\"Yes\"",
+          "yes"
+        ]
+      },
+      "hints": [],
+      "id": "ex:bool.compare-strings/same-text",
+      "prompt": "Fill the gap so the program shows `True`.",
+      "source": "original",
+      "title": "The same text",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "first",
+          "second"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "first": "str",
+            "second": "str"
+          }
+        },
+        "tests": [
+          {
+            "first": "apple",
+            "second": "banana"
+          },
+          {
+            "first": "pear",
+            "second": "Pear"
+          },
+          {
+            "first": "cat",
+            "second": "cat"
+          }
+        ]
+      },
+      "concept": "bool.compare-strings",
+      "contentHash": "881e6483b16239fe",
+      "difficulty": "medium",
+      "hints": [
+        "Comes before means less than. Which sign is that?",
+        "Print the comparison: `print(first < second)`."
+      ],
+      "id": "ex:bool.compare-strings/which-comes-first",
+      "misconceptions": [],
+      "prompt": "The variables `first` and `second` hold two words. Print `True` when `first` comes before `second` in Python's order. Print `False` when it does not.\n\nFor example, when `first = \"apple\"` and `second = \"banana\"` the program shows:\n\n    True\n\nYour program must work for **any** two words.\n",
+      "solution": "first = \"apple\"\nsecond = \"banana\"\nprint(first < second)\n",
+      "source": "original",
+      "starter": "first = \"apple\"\nsecond = \"banana\"\n",
+      "title": "Which comes first?",
+      "type": "code"
+    },
+    {
+      "concept": "bool.compare",
+      "contentHash": "d386621cc72e4e11",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:bool.compare/at-least",
+      "predict": {
+        "answer": "True\nFalse",
+        "explanation": "`>=` means more than **or equal to**. 10 is equal to 10, so the first line is `True`. 10 is not more than 10, so the second line is `False`.",
+        "option_misconceptions": {},
+        "options": [
+          "True\nFalse",
+          "True\nTrue",
+          "False\nFalse",
+          "Error"
+        ],
+        "program": "score = 10\nprint(score >= 10)\nprint(score > 10)\n"
+      },
+      "prompt": "What does this program show? Look closely at `>=` and `>`.",
+      "source": "original",
+      "title": "Right on the line",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "temperature"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "temperature": "int"
+          }
+        },
+        "tests": [
+          {
+            "temperature": -5
+          },
+          {
+            "temperature": 0
+          },
+          {
+            "temperature": 12
+          }
+        ]
+      },
+      "concept": "bool.compare",
+      "contentHash": "1b8bce0f9478e502",
+      "difficulty": "easy",
+      "hints": [
+        "Below zero means less than `0`. Which sign means less than?",
+        "Print the comparison itself: `print(temperature < 0)`."
+      ],
+      "id": "ex:bool.compare/below-zero",
+      "misconceptions": [
+        {
+          "id": "mc.quoted-name",
+          "message": "With quotes, the comparison is just text, and Python prints it as it is. Remove the quotes so Python works out `True` or `False`.",
+          "program": "temperature = -5\nprint(\"temperature < 0\")\n"
+        }
+      ],
+      "prompt": "The variable `temperature` holds a whole number. Print `True` when it is below zero, and `False` when it is not.\n\nFor example, when `temperature = -5` the program shows:\n\n    True\n\nUse a comparison. Your program must work for **any** temperature.\n",
+      "solution": "temperature = -5\nprint(temperature < 0)\n",
+      "source": "original",
+      "starter": "temperature = -5\n",
+      "title": "Below zero?",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "a",
+          "b"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 4,
+          "types": {
+            "a": "int",
+            "b": "int"
+          }
+        },
+        "tests": [
+          {
+            "a": 3,
+            "b": 3
+          },
+          {
+            "a": 3,
+            "b": 8
+          },
+          {
+            "a": 0,
+            "b": 0
+          },
+          {
+            "a": -2,
+            "b": 2
+          }
+        ]
+      },
+      "concept": "bool.compare",
+      "contentHash": "bdef4b8608de5964",
+      "difficulty": "medium",
+      "hints": [
+        "Inside `print`, `a = b` is not a question. It tries to give a value.",
+        "To compare, use two equals signs: `print(a == b)`."
+      ],
+      "id": "ex:bool.compare/fix-the-compare",
+      "misconceptions": [
+        {
+          "id": "mc.assign-vs-equals",
+          "message": "One `=` gives a variable a value, so `print(a = b)` is an error. To ask if two values are equal, use two: `a == b`.",
+          "program": "a = 3\nb = 3\nprint(a = b)\n"
+        }
+      ],
+      "prompt": "This program should show whether `a` and `b` are equal. Run it and read the error. Then fix it.\n\nFor example, when `a = 3` and `b = 3` the program shows:\n\n    True\n\nYour program must work for **any** two numbers.\n",
+      "solution": "a = 3\nb = 3\nprint(a == b)\n",
+      "source": "original",
+      "starter": "a = 3\nb = 3\nprint(a = b)\n",
+      "title": "Fix the comparison",
+      "type": "code"
+    },
+    {
+      "concept": "bool.compare",
+      "contentHash": "60458bff1fcb40e3",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.compare/greater-than",
+      "predict": {
+        "answer": "True\nFalse",
+        "explanation": "7 is more than 3, so `7 > 3` is `True`. 7 is not less than 3, so `7 < 3` is `False`.",
+        "option_misconceptions": {},
+        "options": [
+          "True\nFalse",
+          "False\nTrue",
+          "7\n3",
+          "Error"
+        ],
+        "program": "print(7 > 3)\nprint(7 < 3)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "More or less",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.compare",
+      "contentHash": "fc16bfd95107df5d",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:bool.compare/number-or-text",
+      "predict": {
+        "answer": "False",
+        "explanation": "`5` is a number and `\"5\"` is text. A number is never equal to text, even when they look the same. So `==` gives `False`.",
+        "option_misconceptions": {},
+        "options": [
+          "True",
+          "False",
+          "Error"
+        ],
+        "program": "print(5 == \"5\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "A number and some text",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.compare",
+      "contentHash": "2192995b29e32209",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "==",
+        "expected_output": "True\n",
+        "explanation": "`==` compares two values. 4 is equal to 4, so the answer is `True`.",
+        "template": "x = 4\nprint(x ____ 4)",
+        "tile_feedback": {
+          "!=": {
+            "output": "False\n"
+          },
+          "=": {
+            "error": "TypeError",
+            "explanation": {
+              "id": "runtime.generic",
+              "lineno": 2,
+              "params": {
+                "type": "TypeError"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {
+          "=": {
+            "id": "mc.assign-vs-equals",
+            "message": "One `=` gives a variable a value. It does not compare. To ask if two values are equal, use two: `==`."
+          }
+        },
+        "tiles": [
+          "==",
+          "=",
+          "!="
+        ]
+      },
+      "hints": [],
+      "id": "ex:bool.compare/two-equals",
+      "prompt": "Fill the gap so the program asks: is `x` equal to 4? It should show `True`.",
+      "source": "original",
+      "title": "Is it equal?",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "balance"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "balance": "int"
+          }
+        },
+        "tests": [
+          {
+            "balance": 25
+          },
+          {
+            "balance": 0
+          },
+          {
+            "balance": -10
+          }
+        ]
+      },
+      "concept": "bool.truthiness",
+      "contentHash": "1cd15067795a8c13",
+      "difficulty": "easy",
+      "hints": [
+        "`0` counts as `False`, and every other number counts as `True`.",
+        "Write `if balance:` with `print(\"Balance:\", balance)` under it. Then `else:` with `print(\"Nothing here.\")`."
+      ],
+      "id": "ex:bool.truthiness/any-money",
+      "misconceptions": [],
+      "prompt": "The variable `balance` holds a whole number. When it is not zero, print `Balance:` and the number. When it is zero, print `Nothing here.`\n\nFor example, when `balance = 25` the program shows:\n\n    Balance: 25\n\nTry writing the condition as just `if balance:`.\n",
+      "solution": "balance = 25\nif balance:\n    print(\"Balance:\", balance)\nelse:\n    print(\"Nothing here.\")\n",
+      "source": "original",
+      "starter": "balance = 25\n",
+      "title": "Any money?",
+      "type": "code"
+    },
+    {
+      "concept": "bool.truthiness",
+      "contentHash": "77dbe827b70644c9",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:bool.truthiness/bool-of-values",
+      "predict": {
+        "answer": "True\nTrue",
+        "explanation": "Among whole numbers, only `0` counts as `False`. So `-1` counts as `True`. `\"False\"` is text that is not empty, so it counts as `True` too.",
+        "option_misconceptions": {},
+        "options": [
+          "True\nTrue",
+          "False\nFalse",
+          "False\nTrue",
+          "Error"
+        ],
+        "program": "print(bool(-1))\nprint(bool(\"False\"))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "What counts as True?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.truthiness",
+      "contentHash": "357a7fe94829e98c",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "\"\"",
+        "expected_output": "Inbox empty.\n",
+        "explanation": "`\"\"` is empty text, and empty text counts as `False`. So Python runs the `else` block.",
+        "template": "message = ____\nif message:\n    print(\"You have a message.\")\nelse:\n    print(\"Inbox empty.\")",
+        "tile_feedback": {
+          "\" \"": {
+            "output": "You have a message.\n"
+          },
+          "\"0\"": {
+            "output": "You have a message.\n"
+          }
+        },
+        "tile_misconceptions": {
+          "\" \"": {
+            "id": "mc.space-is-empty",
+            "message": "A space is still text, so `\" \"` is not empty and counts as `True`. Only `\"\"`, with nothing inside, counts as `False`."
+          },
+          "\"0\"": {
+            "id": "mc.zero-text-is-false",
+            "message": "`\"0\"` is text with one character in it, so it counts as `True`. Only empty text, `\"\"`, counts as `False`."
+          }
+        },
+        "tiles": [
+          "\"\"",
+          "\" \"",
+          "\"0\""
+        ]
+      },
+      "hints": [],
+      "id": "ex:bool.truthiness/fill-empty",
+      "prompt": "Fill the gap so the program shows `Inbox empty.`",
+      "source": "original",
+      "title": "An empty inbox",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "name"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "name": "str"
+          }
+        },
+        "tests": [
+          {
+            "name": "Ada"
+          },
+          {
+            "name": ""
+          },
+          {
+            "name": "Grace Hopper"
+          }
+        ]
+      },
+      "concept": "bool.truthiness",
+      "contentHash": "e47a4602516fe140",
+      "difficulty": "medium",
+      "hints": [
+        "Empty text counts as `False`. So `if name:` is `True` only when there is a name.",
+        "Under `if name:` write `print(\"Hello,\", name)`. Under `else:` write `print(\"Hello, guest\")`."
+      ],
+      "id": "ex:bool.truthiness/name-or-guest",
+      "misconceptions": [],
+      "prompt": "The variable `name` holds some text. It may be empty. Greet the person by name. When the name is empty, greet a guest.\n\nFor example, when `name = \"Ada\"` the program shows:\n\n    Hello, Ada\n\nWhen `name = \"\"`, it shows `Hello, guest`.\n",
+      "solution": "name = \"Ada\"\nif name:\n    print(\"Hello,\", name)\nelse:\n    print(\"Hello, guest\")\n",
+      "source": "original",
+      "starter": "name = \"Ada\"\n",
+      "title": "Hello, guest",
+      "type": "code"
+    },
+    {
+      "concept": "bool.truthiness",
+      "contentHash": "9549bb0285a5a2d6",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:bool.truthiness/space-is-text",
+      "predict": {
+        "answer": "Hello",
+        "explanation": "`\" \"` is not empty: it holds one space. Only empty text, `\"\"`, counts as `False`. So the `if` block runs.",
+        "option_misconceptions": {
+          "No name": {
+            "id": "mc.space-is-empty",
+            "message": "A space is still text, so `\" \"` is not empty. Only empty text, `\"\"`, counts as `False`. So the program shows `Hello`."
+          }
+        },
+        "options": [
+          "Hello",
+          "No name",
+          "Error"
+        ],
+        "program": "name = \" \"\nif name:\n    print(\"Hello\")\nelse:\n    print(\"No name\")\n"
+      },
+      "prompt": "What does this program show? Look closely at the text in `name`.",
+      "source": "original",
+      "title": "Just a space",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.truthiness",
+      "contentHash": "f3e4b6607c0671e1",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.truthiness/zero-is-false",
+      "predict": {
+        "answer": "No apples.",
+        "explanation": "`apples` is `0`, and `0` counts as `False`. So Python runs the `else` block.",
+        "option_misconceptions": {},
+        "options": [
+          "No apples.",
+          "Have an apple!",
+          "0",
+          "Error"
+        ],
+        "program": "apples = 0\nif apples:\n    print(\"Have an apple!\")\nelse:\n    print(\"No apples.\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Zero apples",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.values",
+      "contentHash": "a6e6709273fabdc9",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "True",
+        "expected_output": "<class 'bool'>\n",
+        "explanation": "`True` has a capital T and no quotes. That makes it a bool.",
+        "template": "game_over = ____\nprint(type(game_over))",
+        "tile_feedback": {
+          "\"True\"": {
+            "output": "<class 'str'>\n"
+          },
+          "true": {
+            "error": "NameError",
+            "explanation": {
+              "id": "name.case",
+              "lineno": 1,
+              "params": {
+                "name": "true",
+                "suggestion": "True"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {
+          "true": {
+            "id": "mc.case-insensitive",
+            "message": "Python cares about capital letters. It knows `True`, but not `true`."
+          }
+        },
+        "tiles": [
+          "True",
+          "true",
+          "\"True\""
+        ]
+      },
+      "hints": [],
+      "id": "ex:bool.values/capital-t",
+      "prompt": "Fill the gap so that `game_over` holds a bool. The program should show `<class 'bool'>`.",
+      "source": "original",
+      "title": "A real bool",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "door_open"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 4,
+          "types": {
+            "door_open": "bool"
+          }
+        },
+        "tests": [
+          {
+            "door_open": true
+          },
+          {
+            "door_open": false
+          }
+        ]
+      },
+      "concept": "bool.values",
+      "contentHash": "62925bb27f1d5540",
+      "difficulty": "easy",
+      "hints": [
+        "You need two `print` lines. The first shows the value of the variable.",
+        "To show the type, put `type(door_open)` inside `print`."
+      ],
+      "id": "ex:bool.values/door-open",
+      "misconceptions": [
+        {
+          "id": "mc.quoted-name",
+          "message": "With quotes, Python prints the word `door_open` itself. Remove the quotes to print the value stored in the variable.",
+          "program": "door_open = True\nprint(\"door_open\")\nprint(type(door_open))\n"
+        }
+      ],
+      "prompt": "The variable `door_open` holds `True` or `False`. Print its value. Then print its type.\n\nFor example, when `door_open = True` the program shows:\n\n    True\n    <class 'bool'>\n\nYour program must work when `door_open` is `True` **and** when it is `False`.\n",
+      "solution": "door_open = True\nprint(door_open)\nprint(type(door_open))\n",
+      "source": "original",
+      "starter": "door_open = True\n",
+      "title": "Is the door open?",
+      "type": "code"
+    },
+    {
+      "concept": "bool.values",
+      "contentHash": "6139a20a3782f1d8",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.values/not-text",
+      "predict": {
+        "answer": "<class 'str'>",
+        "explanation": "The quotes make `\"True\"` text, so its type is `str`. A bool has no quotes: `is_ready = True`.",
+        "option_misconceptions": {},
+        "options": [
+          "<class 'bool'>",
+          "<class 'str'>",
+          "Error"
+        ],
+        "program": "is_ready = \"True\"\nprint(type(is_ready))\n"
+      },
+      "prompt": "What does this program show? Look closely at the first line.",
+      "source": "original",
+      "title": "Not text",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.values",
+      "contentHash": "3e0e81f1feff607e",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.values/print-a-bool",
+      "predict": {
+        "answer": "False",
+        "explanation": "The variable `is_open` holds the value `False`, so `print` shows `False`.",
+        "option_misconceptions": {
+          "is_open": {
+            "id": "mc.quoted-name",
+            "message": "`is_open` has no quotes, so it is a variable. Python shows the value stored in it: `False`."
+          }
+        },
+        "options": [
+          "False",
+          "is_open",
+          "True",
+          "Error"
+        ],
+        "program": "is_open = False\nprint(is_open)\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Print a bool",
+      "type": "predict-output"
+    },
+    {
+      "concept": "bool.values",
+      "contentHash": "8c0444d5b4b46cb6",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:bool.values/type-of-bool",
+      "predict": {
+        "answer": "<class 'bool'>",
+        "explanation": "`True` is not text. It is a value of its own type: `bool`.",
+        "option_misconceptions": {},
+        "options": [
+          "<class 'bool'>",
+          "<class 'str'>",
+          "True",
+          "Error"
+        ],
+        "program": "print(type(True))\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "The type of True",
+      "type": "predict-output"
+    },
+    {
       "concept": "comments.basic",
       "contentHash": "9148f1e8767a2aea",
       "difficulty": "easy",
@@ -129,6 +1546,781 @@
       "starter": "print(\"Start\")\nprint(\"Middle\")\nprint(\"End\")\n",
       "title": "Switch off a line",
       "type": "code"
+    },
+    {
+      "concept": "cond.elif",
+      "contentHash": "83b7f9de6b166b37",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "elif",
+        "expected_output": "Go\n",
+        "explanation": "With `elif`, all three blocks are one chain. The first condition is `True`, so only `Go` shows.",
+        "template": "light = \"green\"\nif light == \"green\":\n    print(\"Go\")\n____ light == \"yellow\":\n    print(\"Slow down\")\nelse:\n    print(\"Stop\")",
+        "tile_feedback": {
+          "else": {
+            "error": "SyntaxError",
+            "explanation": {
+              "id": "syntax.generic",
+              "lineno": 4,
+              "params": {
+                "offset": 6
+              }
+            }
+          },
+          "if": {
+            "output": "Go\nStop\n"
+          }
+        },
+        "tile_misconceptions": {
+          "if": {
+            "id": "mc.separate-ifs-chain",
+            "message": "A new `if` starts a new check. Then the `else` belongs to it, so `Stop` shows too. Use `elif` to keep one chain."
+          }
+        },
+        "tiles": [
+          "elif",
+          "if",
+          "else"
+        ]
+      },
+      "hints": [],
+      "id": "ex:cond.elif/fill-elif",
+      "prompt": "Fill the gap to make one chain. When the light is green, the program should show only `Go`.",
+      "source": "original",
+      "title": "One chain",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "score"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "score": "int"
+          }
+        },
+        "tests": [
+          {
+            "score": 85
+          },
+          {
+            "score": 95
+          },
+          {
+            "score": 90
+          },
+          {
+            "score": 80
+          },
+          {
+            "score": 70
+          },
+          {
+            "score": 69
+          }
+        ]
+      },
+      "concept": "cond.elif",
+      "contentHash": "267dc55942c13567",
+      "difficulty": "medium",
+      "hints": [
+        "Check the highest grade first: `if score >= 90:`. Then add `elif` lines for the others.",
+        "Use `if`, then two `elif` lines for 80 and 70, then `else:` for `F`."
+      ],
+      "id": "ex:cond.elif/grade-letters",
+      "misconceptions": [
+        {
+          "id": "mc.separate-ifs-chain",
+          "message": "Each `if` starts a new check, so more than one letter can show. Use `elif` for the next conditions. Then only the first `True` block runs.",
+          "program": "score = 85\nif score >= 90:\n    print(\"A\")\nif score >= 80:\n    print(\"B\")\nif score >= 70:\n    print(\"C\")\nelse:\n    print(\"F\")\n"
+        }
+      ],
+      "prompt": "The variable `score` holds a whole number. Print one letter for it:\n\n`A` for 90 or more, `B` for 80 or more, `C` for 70 or more, and `F` for anything less.\n\nFor example, when `score = 85` the program shows:\n\n    B\n\nYour program must show **one** letter for **any** score.\n",
+      "solution": "score = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"F\")\n",
+      "source": "original",
+      "starter": "score = 85\n",
+      "title": "Grade letters",
+      "type": "code"
+    },
+    {
+      "concept": "cond.elif",
+      "contentHash": "b70a9152087c653e",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:cond.elif/only-the-first",
+      "predict": {
+        "answer": "Very hot",
+        "explanation": "`35 > 30` is `True`, so Python runs that block. Then it skips the rest of the chain. It never even checks `35 > 20`.",
+        "option_misconceptions": {
+          "Very hot\nWarm": {
+            "id": "mc.elif-all-run",
+            "message": "In one chain, only the first `True` block runs. `35 > 20` is also `True`, but Python skips it after `Very hot`."
+          }
+        },
+        "options": [
+          "Very hot",
+          "Very hot\nWarm",
+          "Warm",
+          "Error"
+        ],
+        "program": "temperature = 35\nif temperature > 30:\n    print(\"Very hot\")\nelif temperature > 20:\n    print(\"Warm\")\nelse:\n    print(\"Cool\")\n"
+      },
+      "prompt": "What does this program show? Both conditions are `True`.",
+      "source": "original",
+      "title": "Only the first",
+      "type": "predict-output"
+    },
+    {
+      "concept": "cond.elif",
+      "contentHash": "d3c5fb528a557a89",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:cond.elif/order-matters",
+      "predict": {
+        "answer": "Pass",
+        "explanation": "Python checks `95 >= 50` first. It is `True`, so the program shows `Pass` and skips the rest. To show `Top score`, check `score >= 90` first.",
+        "option_misconceptions": {
+          "Pass\nTop score": {
+            "id": "mc.elif-all-run",
+            "message": "Only one block of a chain runs: the first one that is `True`. Here that is `Pass`, so the `elif` is skipped."
+          }
+        },
+        "options": [
+          "Pass",
+          "Top score",
+          "Pass\nTop score",
+          "Error"
+        ],
+        "program": "score = 95\nif score >= 50:\n    print(\"Pass\")\nelif score >= 90:\n    print(\"Top score\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "The order matters",
+      "type": "predict-output"
+    },
+    {
+      "concept": "cond.elif",
+      "contentHash": "33dc4fa3b29da5f2",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:cond.elif/two-ifs",
+      "predict": {
+        "answer": "big\nmedium",
+        "explanation": "These are two separate `if`s, not one chain. Python checks each one on its own. Both conditions are `True`, so both blocks run.",
+        "option_misconceptions": {
+          "big": {
+            "id": "mc.separate-ifs-chain",
+            "message": "Two separate `if`s are not one chain, so Python checks both. `n > 5` is also `True`, so `medium` shows after `big`."
+          }
+        },
+        "options": [
+          "big\nmedium",
+          "big",
+          "medium",
+          "Error"
+        ],
+        "program": "n = 12\nif n > 10:\n    print(\"big\")\nif n > 5:\n    print(\"medium\")\n"
+      },
+      "prompt": "What does this program show? There is no `elif` here.",
+      "source": "original",
+      "title": "Two ifs, not elif",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "temperature"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "temperature": "int"
+          }
+        },
+        "tests": [
+          {
+            "temperature": 18
+          },
+          {
+            "temperature": -5
+          },
+          {
+            "temperature": 0
+          },
+          {
+            "temperature": 14
+          },
+          {
+            "temperature": 15
+          },
+          {
+            "temperature": 25
+          }
+        ]
+      },
+      "concept": "cond.elif",
+      "contentHash": "7f70c72426346add",
+      "difficulty": "medium",
+      "hints": [
+        "Start with the coldest case: `if temperature < 0:`. Each `elif` can then check the next limit.",
+        "After `if temperature < 0:` write `elif temperature < 15:` and `elif temperature < 25:`. End with `else:` for `Hot`."
+      ],
+      "id": "ex:cond.elif/weather-words",
+      "misconceptions": [],
+      "prompt": "The variable `temperature` holds a whole number. Print one word for it:\n\n`Freezing` below 0, `Cold` below 15, `Mild` below 25, and `Hot` for 25 or more.\n\nFor example, when `temperature = 18` the program shows:\n\n    Mild\n\nYour program must work for **any** temperature.\n",
+      "solution": "temperature = 18\nif temperature < 0:\n    print(\"Freezing\")\nelif temperature < 15:\n    print(\"Cold\")\nelif temperature < 25:\n    print(\"Mild\")\nelse:\n    print(\"Hot\")\n",
+      "source": "original",
+      "starter": "temperature = 18\n",
+      "title": "Weather words",
+      "type": "code"
+    },
+    {
+      "concept": "cond.else",
+      "contentHash": "75535b47bf88fdf6",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "else:",
+        "expected_output": "Stop\n",
+        "explanation": "`else:` starts the block that runs when the condition is `False`. Like the `if` line, it ends with a colon.",
+        "template": "light = \"red\"\nif light == \"green\":\n    print(\"Go\")\n____\n    print(\"Stop\")",
+        "tile_feedback": {
+          "else": {
+            "error": "SyntaxError",
+            "explanation": {
+              "id": "syntax.generic",
+              "lineno": 4,
+              "params": {
+                "offset": 5
+              }
+            }
+          },
+          "if:": {
+            "error": "SyntaxError",
+            "explanation": {
+              "id": "syntax.generic",
+              "lineno": 4,
+              "params": {
+                "offset": 3
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "else:",
+          "else",
+          "if:"
+        ]
+      },
+      "hints": [],
+      "id": "ex:cond.else/fill-else",
+      "prompt": "Fill the gap so the program shows `Stop` when the light is not green.",
+      "source": "original",
+      "title": "Stop or go",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "cond.else",
+      "contentHash": "8c8726923a24c5c5",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:cond.else/no-condition",
+      "predict": {
+        "answer": "Error",
+        "explanation": "`else` never has a condition. It means: in every other case. Here `x < 5` after `else` is a mistake, so Python shows an error.",
+        "option_misconceptions": {
+          "B": {
+            "id": "mc.else-needs-condition",
+            "message": "`else` never takes a condition. It runs in every other case. To add a condition, use `elif`. Here Python shows an error."
+          }
+        },
+        "options": [
+          "A",
+          "B",
+          "Error"
+        ],
+        "program": "x = 1\nif x > 5:\n    print(\"A\")\nelse x < 5:\n    print(\"B\")\n"
+      },
+      "prompt": "What happens when you run this program?",
+      "source": "original",
+      "title": "else with a condition",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 7
+          },
+          {
+            "n": 10
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": -3
+          }
+        ]
+      },
+      "concept": "cond.else",
+      "contentHash": "ffa307a6dfe41478",
+      "difficulty": "medium",
+      "hints": [
+        "A number is even when `n % 2` is `0`. Every other number is odd.",
+        "Write `if n % 2 == 0:` with `print(n, \"is even\")` under it. Then `else:` with `print(n, \"is odd\")`."
+      ],
+      "id": "ex:cond.else/odd-or-even",
+      "misconceptions": [],
+      "prompt": "The variable `n` holds a whole number. Print the number, then `is even` or `is odd`.\n\nFor example, when `n = 7` the program shows:\n\n    7 is odd\n\nYour program must work for **any** whole number.\n",
+      "solution": "n = 7\nif n % 2 == 0:\n    print(n, \"is even\")\nelse:\n    print(n, \"is odd\")\n",
+      "source": "original",
+      "starter": "n = 7\n",
+      "title": "Odd or even",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "score"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "score": "int"
+          }
+        },
+        "tests": [
+          {
+            "score": 72
+          },
+          {
+            "score": 50
+          },
+          {
+            "score": 49
+          },
+          {
+            "score": 0
+          }
+        ]
+      },
+      "concept": "cond.else",
+      "contentHash": "75226c50bf49074f",
+      "difficulty": "easy",
+      "hints": [
+        "50 or more means `score >= 50`.",
+        "Under `if score >= 50:` print `Pass`. Then write `else:` and, under it, print `Fail`. Both `print` lines need 4 spaces."
+      ],
+      "id": "ex:cond.else/pass-or-fail",
+      "misconceptions": [],
+      "prompt": "The variable `score` holds a whole number. When it is 50 or more, print `Pass`. Otherwise, print `Fail`.\n\nFor example, when `score = 72` the program shows:\n\n    Pass\n\nUse `if` and `else`. Your program must work for **any** score.\n",
+      "solution": "score = 72\nif score >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Fail\")\n",
+      "source": "original",
+      "starter": "score = 72\n",
+      "title": "Pass or fail",
+      "type": "code"
+    },
+    {
+      "concept": "cond.else",
+      "contentHash": "c8469d96acec3153",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:cond.else/which-block",
+      "predict": {
+        "answer": "small",
+        "explanation": "`4 > 5` is `False`, so Python skips the `if` block and runs the `else` block.",
+        "option_misconceptions": {},
+        "options": [
+          "small",
+          "big",
+          "big\nsmall",
+          "Error"
+        ],
+        "program": "n = 4\nif n > 5:\n    print(\"big\")\nelse:\n    print(\"small\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Which block runs?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "cond.if",
+      "contentHash": "03a430c80b2cc2e7",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "==",
+        "expected_output": "Welcome!\n",
+        "explanation": "`age == 18` is `True`, so the line under the `if` runs.",
+        "template": "age = 18\nif age ____ 18:\n    print(\"Welcome!\")",
+        "tile_feedback": {
+          "<": {
+            "output": ""
+          },
+          "=": {
+            "error": "SyntaxError",
+            "explanation": {
+              "id": "syntax.bad-name",
+              "lineno": 2,
+              "params": {
+                "name": "if age",
+                "suggestion": "if_age"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {
+          "=": {
+            "id": "mc.assign-vs-equals",
+            "message": "One `=` gives a variable a value. In an `if`, it is an error. To compare, use two: `==`."
+          }
+        },
+        "tiles": [
+          "==",
+          "=",
+          "<"
+        ]
+      },
+      "hints": [],
+      "id": "ex:cond.if/compare-in-if",
+      "prompt": "Fill the gap so the program shows `Welcome!` when `age` is equal to 18.",
+      "source": "original",
+      "title": "Welcome at 18",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 8
+          },
+          {
+            "n": 7
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": -4
+          }
+        ]
+      },
+      "concept": "cond.if",
+      "contentHash": "c4177d063f7bc8e1",
+      "difficulty": "medium",
+      "hints": [
+        "`n % 2` is the remainder after dividing `n` by 2. For an even number it is `0`.",
+        "Write `if n % 2 == 0:` and under it, with 4 spaces, `print(n, \"is even\")`."
+      ],
+      "id": "ex:cond.if/even-number",
+      "misconceptions": [],
+      "prompt": "The variable `n` holds a whole number. When `n` is even, print the number and `is even`. When it is odd, print nothing.\n\nFor example, when `n = 8` the program shows:\n\n    8 is even\n\nA number is even when it leaves no remainder after dividing by 2.\n",
+      "solution": "n = 8\nif n % 2 == 0:\n    print(n, \"is even\")\n",
+      "source": "original",
+      "starter": "n = 8\n",
+      "title": "Even numbers",
+      "type": "code"
+    },
+    {
+      "concept": "cond.if",
+      "contentHash": "a878345be6ec7fec",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:cond.if/one-equals",
+      "predict": {
+        "answer": "Error",
+        "explanation": "One `=` gives a variable a value. It can't be used to compare, so Python shows an error. Write `if x == 5:` instead.",
+        "option_misconceptions": {
+          "five": {
+            "id": "mc.assign-vs-equals",
+            "message": "In an `if`, one `=` is a mistake and Python shows an error. To compare two values, use two: `==`."
+          }
+        },
+        "options": [
+          "five",
+          "x = 5",
+          "Error"
+        ],
+        "program": "x = 5\nif x = 5:\n    print(\"five\")\n"
+      },
+      "prompt": "What happens when you run this program?",
+      "source": "original",
+      "title": "One equals sign",
+      "type": "predict-output"
+    },
+    {
+      "concept": "cond.if",
+      "contentHash": "327aac12f856902a",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:cond.if/skip-the-block",
+      "predict": {
+        "answer": "Game over",
+        "explanation": "`3 > 5` is `False`, so Python skips the line under the `if`. The last line has no spaces in front, so it always runs.",
+        "option_misconceptions": {},
+        "options": [
+          "Game over",
+          "You win!\nGame over",
+          "You win!",
+          "Error"
+        ],
+        "program": "points = 3\nif points > 5:\n    print(\"You win!\")\nprint(\"Game over\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Skip it",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "speed"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "speed": "int"
+          }
+        },
+        "tests": [
+          {
+            "speed": 60
+          },
+          {
+            "speed": 40
+          },
+          {
+            "speed": 50
+          },
+          {
+            "speed": 51
+          }
+        ]
+      },
+      "concept": "cond.if",
+      "contentHash": "6f89a19d800d6d3d",
+      "difficulty": "easy",
+      "hints": [
+        "Start with `if speed > 50:` and end the line with a colon.",
+        "The line under the `if` needs 4 spaces in front: `    print(\"Slow down!\")`. Keep `print(\"Drive safe.\")` at the end, with no spaces."
+      ],
+      "id": "ex:cond.if/slow-down",
+      "misconceptions": [],
+      "prompt": "The variable `speed` holds a whole number. Add an `if`: when `speed` is more than 50, print `Slow down!`.\nThe program always ends with `Drive safe.`\n\nFor example, when `speed = 60` the program shows:\n\n    Slow down!\n    Drive safe.\n\nWhen `speed = 40`, it shows only `Drive safe.`\n",
+      "solution": "speed = 60\nif speed > 50:\n    print(\"Slow down!\")\nprint(\"Drive safe.\")\n",
+      "source": "original",
+      "starter": "speed = 60\n# Add your if here\n\nprint(\"Drive safe.\")\n",
+      "title": "Slow down",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "temperature",
+          "raining"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "raining": "bool",
+            "temperature": "int"
+          }
+        },
+        "tests": [
+          {
+            "raining": false,
+            "temperature": 25
+          },
+          {
+            "raining": true,
+            "temperature": 25
+          },
+          {
+            "raining": false,
+            "temperature": 15
+          },
+          {
+            "raining": true,
+            "temperature": 20
+          }
+        ]
+      },
+      "concept": "cond.nested",
+      "contentHash": "46b1ed609c163c15",
+      "difficulty": "hard",
+      "hints": [
+        "Look at the `else`. Which `if` does it line up with now? Which one should it belong to?",
+        "Move the `else` 4 spaces to the right, so it lines up with `if raining:`. Its `print` line then needs 8 spaces."
+      ],
+      "id": "ex:cond.nested/beach-day",
+      "misconceptions": [
+        {
+          "id": "mc.indentation-cosmetic",
+          "message": "This `else` lines up with `if temperature > 20`, so it runs when it is cold. Move it 4 spaces to the right, so it belongs to `if raining:`.",
+          "program": "temperature = 25\nraining = False\nif temperature > 20:\n    if raining:\n        print(\"Warm but wet.\")\nelse:\n    print(\"Beach day!\")\n"
+        }
+      ],
+      "prompt": "When it is warmer than 20 degrees, the program should say `Warm but wet.` if it rains, and `Beach day!` if it doesn't.\nWhen it is 20 or colder, it should show nothing.\n\nOne line is in the wrong place. Fix it by changing the spaces only.\n\nFor example, when `temperature = 25` and `raining = False` the program shows:\n\n    Beach day!\n",
+      "solution": "temperature = 25\nraining = False\nif temperature > 20:\n    if raining:\n        print(\"Warm but wet.\")\n    else:\n        print(\"Beach day!\")\n",
+      "source": "original",
+      "starter": "temperature = 25\nraining = False\nif temperature > 20:\n    if raining:\n        print(\"Warm but wet.\")\nelse:\n    print(\"Beach day!\")\n",
+      "title": "Beach day",
+      "type": "code"
+    },
+    {
+      "concept": "cond.nested",
+      "contentHash": "779d2795e7ecec8b",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "if",
+        "expected_output": "You can come in.\n",
+        "explanation": "The inner `if` checks `with_adult` only for people under 18. It is `True`, so the program shows `You can come in.`",
+        "template": "age = 12\nwith_adult = True\nif age < 18:\n    ____ with_adult:\n        print(\"You can come in.\")\n    else:\n        print(\"Come back with an adult.\")\nelse:\n    print(\"Welcome!\")",
+        "tile_feedback": {
+          "if age > 18 and": {
+            "output": "Come back with an adult.\n"
+          },
+          "if not": {
+            "output": "Come back with an adult.\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "if",
+          "if not",
+          "if age > 18 and"
+        ]
+      },
+      "hints": [],
+      "id": "ex:cond.nested/fill-inner",
+      "prompt": "Fill the gap so a child who comes with an adult sees `You can come in.`",
+      "source": "original",
+      "title": "Under 18",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "cond.nested",
+      "contentHash": "8a47b424720a8f85",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:cond.nested/inner-skipped",
+      "predict": {
+        "answer": "Please log in",
+        "explanation": "`logged_in` is `False`, so Python skips the whole outer block. It never checks `is_admin` and runs the outer `else`.",
+        "option_misconceptions": {},
+        "options": [
+          "Please log in",
+          "Admin page",
+          "Admin page\nPlease log in",
+          "Error"
+        ],
+        "program": "logged_in = False\nis_admin = True\nif logged_in:\n    if is_admin:\n        print(\"Admin page\")\n    else:\n        print(\"Home page\")\nelse:\n    print(\"Please log in\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Not logged in",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 7
+          },
+          {
+            "n": 4
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": -3
+          },
+          {
+            "n": -4
+          }
+        ]
+      },
+      "concept": "cond.nested",
+      "contentHash": "6ffbd87d79b188c7",
+      "difficulty": "medium",
+      "hints": [
+        "Start with `if n > 0:`. Inside its block, put a second `if` that checks `n % 2 == 0`.",
+        "The inner `if` and its `else` need 4 spaces, and their `print` lines need 8. The outer `else:` has no spaces and prints `not positive`."
+      ],
+      "id": "ex:cond.nested/sign-and-parity",
+      "misconceptions": [],
+      "prompt": "The variable `n` holds a whole number. When `n` is more than 0, check if it is even or odd. Print `positive and even` or `positive and odd`.\n\nWhen `n` is 0 or less, print `not positive`.\n\nFor example, when `n = 7` the program shows:\n\n    positive and odd\n",
+      "solution": "n = 7\nif n > 0:\n    if n % 2 == 0:\n        print(\"positive and even\")\n    else:\n        print(\"positive and odd\")\nelse:\n    print(\"not positive\")\n",
+      "source": "original",
+      "starter": "n = 7\n",
+      "title": "Positive and even?",
+      "type": "code"
+    },
+    {
+      "concept": "cond.nested",
+      "contentHash": "ee1868b7713fa7de",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:cond.nested/which-else",
+      "predict": {
+        "answer": "end",
+        "explanation": "The `else` lines up with `if x > 0`, so it belongs to that `if`. `x > 0` is `True`, so the `else` is skipped. The inner `x > 10` is `False`, so only `end` shows.",
+        "option_misconceptions": {
+          "not positive\nend": {
+            "id": "mc.indentation-cosmetic",
+            "message": "The spaces decide where the `else` belongs. It lines up with `if x > 0`, not with `if x > 10`. And `x > 0` is `True`, so this `else` is skipped."
+          }
+        },
+        "options": [
+          "end",
+          "not positive\nend",
+          "big\nend",
+          "Error"
+        ],
+        "program": "x = 5\nif x > 0:\n    if x > 10:\n        print(\"big\")\nelse:\n    print(\"not positive\")\nprint(\"end\")\n"
+      },
+      "prompt": "What does this program show? Look at where the `else` lines up.",
+      "source": "original",
+      "title": "Whose else is it?",
+      "type": "predict-output"
     },
     {
       "concept": "intro.errors-are-normal",
@@ -4773,6 +6965,275 @@
   "grader": 1,
   "lessons": [
     {
+      "concept": "blocks.indentation",
+      "contentHash": "05d8b3a779197ddf",
+      "id": "lesson:blocks.indentation",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "score = 3\nif score > 5:\n    print(\"Great score!\")\n    print(\"Well done.\")\nprint(\"Thanks for playing.\")",
+          "example_output": "Thanks for playing.\n",
+          "kind": "explain",
+          "text": "The spaces at the start of a line are part of your code. They are not just for looks.\n\nThe lines with 4 spaces under an `if` make a **block**. The whole block runs, or the whole block is skipped.\n\nA line with no spaces is outside the block, so it always runs.\nEvery line in one block must start with the same number of spaces.\n\nA block starts after a line that ends with `:`. Spaces in front of a line belong only inside a block. Anywhere else, they are an error."
+        },
+        {
+          "id": "ex:blocks.indentation/inside-or-outside",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:blocks.indentation/unexpected-indent",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:blocks.indentation/same-spaces",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:blocks.indentation/pay-only-if",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:blocks.indentation/always-show",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:blocks.indentation/add-the-spaces",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Indentation and blocks"
+    },
+    {
+      "concept": "bool.and-or-not",
+      "contentHash": "d28e2fbd043fab39",
+      "id": "lesson:bool.and-or-not",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "age = 20\nhas_ticket = True\nprint(age >= 18 and has_ticket)\nprint(age < 12 or age > 65)\nprint(not has_ticket)",
+          "example_output": "True\nFalse\nFalse\n",
+          "kind": "explain",
+          "text": "You can join two conditions into one.\n\n`and` is `True` only when **both** sides are `True`.\n\n`or` is `True` when **at least one** side is `True`.\n\n`not` turns `True` into `False`, and `False` into `True`.\n\nEach side of `and` and `or` should be a whole condition. Write `x == 1 or x == 2`, not `x == 1 or 2`.\n\n`x == 1 or 2` is not an error, but it is always `True`. Python reads it as `(x == 1) or 2`.\nOn its own, a number like `2` or text like `\"blue\"` counts as `True`. The Truthiness lesson shows why."
+        },
+        {
+          "id": "ex:bool.and-or-not/and-or",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.and-or-not/or-english",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.and-or-not/not-flips",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.and-or-not/fill-or",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.and-or-not/bonus-round",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.and-or-not/special-roll",
+          "kind": "exercise"
+        }
+      ],
+      "title": "and, or, not"
+    },
+    {
+      "concept": "bool.chained-compare",
+      "contentHash": "1399af9e979d51e3",
+      "id": "lesson:bool.chained-compare",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "age = 15\nprint(13 <= age <= 19)\nprint(0 < age < 10)",
+          "example_output": "True\nFalse\n",
+          "kind": "explain",
+          "text": "Is a number between two others? You could write `1 <= x and x <= 10`.\n\nPython lets you write this in a shorter way: `1 <= x <= 10`. It means the same thing.\nBoth parts must be `True`.\n\nWatch the signs at the edges. `<` leaves the edge number out, and `<=` keeps it in."
+        },
+        {
+          "id": "ex:bool.chained-compare/in-range",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.chained-compare/edge-of-range",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.chained-compare/tricky-chain",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.chained-compare/fill-between",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.chained-compare/teen-check",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.chained-compare/water-state",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Chained comparisons"
+    },
+    {
+      "concept": "bool.compare",
+      "contentHash": "e844240099641afd",
+      "id": "lesson:bool.compare",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "age = 15\nprint(age > 12)\nprint(age == 18)\nprint(age != 18)",
+          "example_output": "True\nFalse\nTrue\n",
+          "kind": "explain",
+          "text": "A comparison asks a question about two values. The answer is `True` or `False`.\n\n`==` means equal to. `!=` means not equal to.\n\n`<` means less than. `>` means more than.\n\n`<=` means less than or equal to. `>=` means more than or equal to.\n\nCareful: one `=` gives a variable a value. Two, `==`, compare."
+        },
+        {
+          "id": "ex:bool.compare/greater-than",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare/at-least",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare/number-or-text",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare/two-equals",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare/below-zero",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare/fix-the-compare",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Comparisons"
+    },
+    {
+      "concept": "bool.compare-strings",
+      "contentHash": "c37950cfdd2adbc0",
+      "id": "lesson:bool.compare-strings",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "print(\"cat\" == \"cat\")\nprint(\"cat\" == \"Cat\")\nprint(\"apple\" < \"banana\")\nprint(\"Zoo\" < \"apple\")",
+          "example_output": "True\nFalse\nTrue\nTrue\n",
+          "kind": "explain",
+          "text": "You can compare text too. With `==`, two pieces of text are equal only when they are **exactly** the same.\nCapital letters matter, and so do spaces.\n\nWith `<` and `>`, Python compares text in alphabet order, one letter at a time.\nBut there is a catch: the capital letters A to Z come **before** the small letters a to z.\nLetters with marks, like `Ç`, `Ö` and `ë`, come after both."
+        },
+        {
+          "id": "ex:bool.compare-strings/capital-matters",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare-strings/alphabet-order",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare-strings/capitals-first",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare-strings/same-text",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare-strings/is-it-python",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.compare-strings/which-comes-first",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Comparing strings"
+    },
+    {
+      "concept": "bool.truthiness",
+      "contentHash": "d134a046f868b799",
+      "id": "lesson:bool.truthiness",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "print(bool(0))\nprint(bool(42))\nprint(bool(\"\"))\nprint(bool(\"hi\"))",
+          "example_output": "False\nTrue\nFalse\nTrue\n",
+          "kind": "explain",
+          "text": "An `if` works with any value, not just `True` and `False`.\n\nOf the values you know so far, only these count as `False`: zero (`0` or `0.0`), empty text `\"\"`, and `False` itself.\n\nEvery other number and every other text counts as `True`. Even `-1`, a space `\" \"`, and the text `\"False\"`!\n\nTo see what a value counts as, put it inside `bool()`."
+        },
+        {
+          "id": "ex:bool.truthiness/zero-is-false",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.truthiness/space-is-text",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.truthiness/bool-of-values",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.truthiness/fill-empty",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.truthiness/any-money",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.truthiness/name-or-guest",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Truthiness"
+    },
+    {
+      "concept": "bool.values",
+      "contentHash": "443dec3534b4e803",
+      "id": "lesson:bool.values",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "sunny = True\nprint(sunny)\nprint(type(sunny))",
+          "example_output": "True\n<class 'bool'>\n",
+          "kind": "explain",
+          "text": "Some questions have only two answers: yes or no. Is it sunny? Is the door open?\n\nPython has two special values for this: `True` and `False`. Their type is `bool`.\n\nWrite them **without** quotes, and with a capital first letter."
+        },
+        {
+          "id": "ex:bool.values/print-a-bool",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.values/type-of-bool",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.values/not-text",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.values/capital-t",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:bool.values/door-open",
+          "kind": "exercise"
+        }
+      ],
+      "title": "True and False"
+    },
+    {
       "concept": "comments.basic",
       "contentHash": "adc1a159ffaf28b1",
       "id": "lesson:comments.basic",
@@ -4806,6 +7267,150 @@
         }
       ],
       "title": "Comments"
+    },
+    {
+      "concept": "cond.elif",
+      "contentHash": "fb65f6c880eb7d62",
+      "id": "lesson:cond.elif",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "score = 85\nif score >= 90:\n    print(\"A\")\nelif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nelse:\n    print(\"Keep trying\")",
+          "example_output": "B\n",
+          "kind": "explain",
+          "text": "Sometimes there are more than two cases. `elif` means \"else if\". It adds one more condition to the chain.\n\nPython checks the conditions from top to bottom. It runs the block of the **first** condition that is `True`.\nThen it skips the rest of the chain, even if other conditions are `True` too.\n\n`else` at the end catches every other case.\n\nOnly the first `True` condition wins, so the order of the conditions matters."
+        },
+        {
+          "id": "ex:cond.elif/only-the-first",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.elif/order-matters",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.elif/two-ifs",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.elif/fill-elif",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.elif/grade-letters",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.elif/weather-words",
+          "kind": "exercise"
+        }
+      ],
+      "title": "elif chains"
+    },
+    {
+      "concept": "cond.else",
+      "contentHash": "8039620cab109257",
+      "id": "lesson:cond.else",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "age = 10\nif age >= 13:\n    print(\"You can join.\")\nelse:\n    print(\"Sorry, you are too young.\")",
+          "example_output": "Sorry, you are too young.\n",
+          "kind": "explain",
+          "text": "Often you want to do one thing or the other. `else` gives the `if` a second block.\nIt runs when the condition is `False`.\n\nSo exactly one of the two blocks runs, never both.\n\n`else` has no condition of its own. It lines up with its `if` and ends with a colon `:`."
+        },
+        {
+          "id": "ex:cond.else/which-block",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.else/no-condition",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.else/fill-else",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.else/pass-or-fail",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.else/odd-or-even",
+          "kind": "exercise"
+        }
+      ],
+      "title": "else"
+    },
+    {
+      "concept": "cond.if",
+      "contentHash": "696a5306bf40afb9",
+      "id": "lesson:cond.if",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "temperature = 30\nif temperature > 25:\n    print(\"It is hot.\")\nprint(\"Have a nice day.\")",
+          "example_output": "It is hot.\nHave a nice day.\n",
+          "kind": "explain",
+          "text": "With `if`, your program can make a choice. The lines under the `if` run only when the condition is `True`.\nWhen it is `False`, Python skips them.\n\nThe `if` line ends with a colon `:`. The lines that belong to it start with 4 spaces.\nAfter them, the program goes on as usual.\n\nIn the condition, compare with `==`. One `=` is an error there."
+        },
+        {
+          "id": "ex:cond.if/skip-the-block",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.if/one-equals",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.if/compare-in-if",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.if/slow-down",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.if/even-number",
+          "kind": "exercise"
+        }
+      ],
+      "title": "if"
+    },
+    {
+      "concept": "cond.nested",
+      "contentHash": "9d383223b115ecd9",
+      "id": "lesson:cond.nested",
+      "module": "M5",
+      "steps": [
+        {
+          "example": "age = 20\nhas_ticket = False\nif age >= 18:\n    if has_ticket:\n        print(\"Enjoy the film!\")\n    else:\n        print(\"Buy a ticket first.\")\nelse:\n    print(\"Sorry, adults only.\")",
+          "example_output": "Buy a ticket first.\n",
+          "kind": "explain",
+          "text": "A block can hold another `if`. This is called a nested condition.\n\nThe inner `if` starts 4 spaces further to the right, and its block 4 spaces more.\nPython checks the inner `if` only when the outer condition is `True`.\n\nWhich `if` does an `else` belong to? Look at the spaces: an `else` lines up with its own `if`."
+        },
+        {
+          "id": "ex:cond.nested/inner-skipped",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.nested/which-else",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.nested/fill-inner",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.nested/sign-and-parity",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:cond.nested/beach-day",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Nested conditions"
     },
     {
       "concept": "intro.errors-are-normal",
@@ -5971,6 +8576,23 @@
       ],
       "module": "M3",
       "title": "Numbers and operators"
+    },
+    {
+      "lessons": [
+        "lesson:bool.values",
+        "lesson:bool.compare",
+        "lesson:bool.compare-strings",
+        "lesson:cond.if",
+        "lesson:blocks.indentation",
+        "lesson:cond.else",
+        "lesson:cond.elif",
+        "lesson:bool.and-or-not",
+        "lesson:bool.chained-compare",
+        "lesson:bool.truthiness",
+        "lesson:cond.nested"
+      ],
+      "module": "M5",
+      "title": "Booleans and conditions"
     }
   ],
   "python": "3.14",

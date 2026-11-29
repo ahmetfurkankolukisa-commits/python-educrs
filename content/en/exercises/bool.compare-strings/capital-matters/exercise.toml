@@ -1,0 +1,11 @@
+id = "ex:bool.compare-strings/capital-matters"
+concept = "bool.compare-strings"
+type = "predict-output"
+difficulty = "easy"
+title = "Capital letters"
+prompt = "What does this program show?"
+options = ["True", "False"]
+explanation = "`\"Secret\"` starts with a capital S and `\"secret\"` does not. They are different text, so `==` gives `False`."
+
+[option_misconceptions]
+"True" = { id = "mc.case-insensitive", message = "Python cares about capital letters. `\"Secret\"` and `\"secret\"` are not the same text." }

@@ -1,0 +1,20 @@
+{
+  "answer": "if",
+  "grader": 1,
+  "id": "ex:cond.nested/fill-inner",
+  "outcomes": {
+    "if": {
+      "error": null,
+      "stdout": "You can come in.\n"
+    },
+    "if age > 18 and": {
+      "error": null,
+      "stdout": "Come back with an adult.\n"
+    },
+    "if not": {
+      "error": null,
+      "stdout": "Come back with an adult.\n"
+    }
+  },
+  "python": "3.14"
+}

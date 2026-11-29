@@ -1,0 +1,10 @@
+{
+  "answer": "<class 'str'>",
+  "grader": 1,
+  "id": "ex:bool.values/not-text",
+  "outcome": {
+    "error": null,
+    "stdout": "<class 'str'>\n"
+  },
+  "python": "3.14"
+}

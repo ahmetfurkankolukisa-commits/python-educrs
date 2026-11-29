@@ -1,0 +1,33 @@
+id = "ex:cond.elif/grade-letters"
+concept = "cond.elif"
+type = "code"
+difficulty = "medium"
+title = "Grade letters"
+prompt = """
+The variable `score` holds a whole number. Print one letter for it:
+
+`A` for 90 or more, `B` for 80 or more, `C` for 70 or more, and `F` for anything less.
+
+For example, when `score = 85` the program shows:
+
+    B
+
+Your program must show **one** letter for **any** score.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["score"]
+tests = [{ score = 85 }, { score = 95 }, { score = 90 }, { score = 80 }, { score = 70 }, { score = 69 }]
+random = { count = 6, types = { score = "int" } }
+
+[[hints]]
+text = "Check the highest grade first: `if score >= 90:`. Then add `elif` lines for the others."
+
+[[hints]]
+text = "Use `if`, then two `elif` lines for 80 and 70, then `else:` for `F`."
+
+[[misconceptions]]
+id = "mc.separate-ifs-chain"
+program = "wrong/separate-ifs.py"
+message = "Each `if` starts a new check, so more than one letter can show. Use `elif` for the next conditions. Then only the first `True` block runs."

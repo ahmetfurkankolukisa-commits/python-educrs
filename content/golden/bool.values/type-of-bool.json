@@ -1,0 +1,10 @@
+{
+  "answer": "<class 'bool'>",
+  "grader": 1,
+  "id": "ex:bool.values/type-of-bool",
+  "outcome": {
+    "error": null,
+    "stdout": "<class 'bool'>\n"
+  },
+  "python": "3.14"
+}

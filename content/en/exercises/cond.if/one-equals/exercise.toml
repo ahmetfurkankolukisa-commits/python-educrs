@@ -1,0 +1,11 @@
+id = "ex:cond.if/one-equals"
+concept = "cond.if"
+type = "predict-output"
+difficulty = "medium"
+title = "One equals sign"
+prompt = "What happens when you run this program?"
+options = ["five", "x = 5"]
+explanation = "One `=` gives a variable a value. It can't be used to compare, so Python shows an error. Write `if x == 5:` instead."
+
+[option_misconceptions]
+"five" = { id = "mc.assign-vs-equals", message = "In an `if`, one `=` is a mistake and Python shows an error. To compare two values, use two: `==`." }

@@ -1,0 +1,65 @@
+{
+  "grader": 1,
+  "id": "ex:cond.nested/beach-day",
+  "misconceptions": {
+    "mc.indentation-cosmetic": {
+      "error": null,
+      "failed": {
+        "actual": "",
+        "error": null,
+        "expected": "Beach day!\n",
+        "inputs": {
+          "raining": false,
+          "temperature": 25
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.indentation-cosmetic",
+        "message": "This `else` lines up with `if temperature > 20`, so it runs when it is cold. Move it 4 spaces to the right, so it belongs to `if raining:`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 3,
+      "tests_total": 10
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 10,
+    "tests_total": 10
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "Beach day!\n",
+      "inputs": {
+        "raining": false,
+        "temperature": 25
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.indentation-cosmetic",
+      "message": "This `else` lines up with `if temperature > 20`, so it runs when it is cold. Move it 4 spaces to the right, so it belongs to `if raining:`."
+    },
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 3,
+    "tests_total": 10
+  }
+}

@@ -1,0 +1,14 @@
+id = "ex:cond.else/fill-else"
+concept = "cond.else"
+type = "fill-gap"
+difficulty = "easy"
+title = "Stop or go"
+prompt = "Fill the gap so the program shows `Stop` when the light is not green."
+template = """light = "red"
+if light == "green":
+    print("Go")
+____
+    print("Stop")"""
+tiles = ["else:", "else", "if:"]
+answer = "else:"
+explanation = "`else:` starts the block that runs when the condition is `False`. Like the `if` line, it ends with a colon."

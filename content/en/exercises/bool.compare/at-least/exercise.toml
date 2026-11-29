@@ -1,0 +1,8 @@
+id = "ex:bool.compare/at-least"
+concept = "bool.compare"
+type = "predict-output"
+difficulty = "medium"
+title = "Right on the line"
+prompt = "What does this program show? Look closely at `>=` and `>`."
+options = ["True\nFalse", "True\nTrue", "False\nFalse"]
+explanation = "`>=` means more than **or equal to**. 10 is equal to 10, so the first line is `True`. 10 is not more than 10, so the second line is `False`."

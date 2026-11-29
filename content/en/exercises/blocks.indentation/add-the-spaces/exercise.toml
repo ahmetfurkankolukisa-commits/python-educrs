@@ -1,0 +1,32 @@
+id = "ex:blocks.indentation/add-the-spaces"
+concept = "blocks.indentation"
+type = "code"
+difficulty = "easy"
+title = "Add the spaces"
+prompt = """
+Run this program: Python stops with an error. Both messages should show only when `battery` is below 20.
+
+For example, when `battery = 15` the program shows:
+
+    Low battery!
+    Please charge me.
+
+When `battery = 80`, it shows nothing.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["battery"]
+tests = [{ battery = 15 }, { battery = 80 }, { battery = 20 }, { battery = 19 }]
+random = { count = 6, types = { battery = "int" } }
+
+[[hints]]
+text = "After a line that ends with `:`, the next lines need spaces in front."
+
+[[hints]]
+text = "Put 4 spaces in front of **both** `print` lines."
+
+[[misconceptions]]
+id = "mc.indentation-cosmetic"
+program = "wrong/one-line.py"
+message = "`print(\"Please charge me.\")` has no spaces in front, so it runs every time. Give it 4 spaces too, so it belongs to the `if` block."

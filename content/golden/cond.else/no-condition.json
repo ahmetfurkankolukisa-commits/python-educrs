@@ -1,0 +1,17 @@
+{
+  "answer": "Error",
+  "grader": 1,
+  "id": "ex:cond.else/no-condition",
+  "outcome": {
+    "error": {
+      "lineno": 4,
+      "message": "expected ':'",
+      "offset": 6,
+      "text": "else x < 5:",
+      "traceback": "  File \"/main.py\", line 4\n    else x < 5:\n         ^\nSyntaxError: expected ':'\n",
+      "type": "SyntaxError"
+    },
+    "stdout": ""
+  },
+  "python": "3.14"
+}

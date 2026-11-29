@@ -1,0 +1,42 @@
+concept = "cond.nested"
+title = "Nested conditions"
+
+[[steps]]
+kind = "explain"
+text = """
+A block can hold another `if`. This is called a nested condition.
+
+The inner `if` starts 4 spaces further to the right, and its block 4 spaces more.
+Python checks the inner `if` only when the outer condition is `True`.
+
+Which `if` does an `else` belong to? Look at the spaces: an `else` lines up with its own `if`.
+"""
+example = """age = 20
+has_ticket = False
+if age >= 18:
+    if has_ticket:
+        print("Enjoy the film!")
+    else:
+        print("Buy a ticket first.")
+else:
+    print("Sorry, adults only.")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.nested/inner-skipped"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.nested/which-else"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.nested/fill-inner"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.nested/sign-and-parity"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.nested/beach-day"

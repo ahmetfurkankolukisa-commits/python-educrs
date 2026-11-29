@@ -1,0 +1,28 @@
+id = "ex:bool.and-or-not/special-roll"
+concept = "bool.and-or-not"
+type = "code"
+difficulty = "medium"
+title = "A special roll"
+prompt = """
+A roll of the dice is special when it is 1 or 6. This program says **every** roll is special. Run it a few times with other numbers, then fix it.
+
+For example, when `dice = 3` the program shows:
+
+    Normal roll.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["dice"]
+tests = [{ dice = 3 }, { dice = 1 }, { dice = 6 }, { dice = 2 }, { dice = 4 }, { dice = 5 }]
+
+[[hints]]
+text = "Look at the right side of `or`. Is `6` on its own a comparison?"
+
+[[hints]]
+text = "Compare `dice` on both sides: `if dice == 1 or dice == 6:`."
+
+[[misconceptions]]
+id = "mc.or-english"
+program = "wrong/or-six.py"
+message = "Python doesn't read `or` like English. `6` on its own counts as `True`, so every roll is special. Write `dice == 1 or dice == 6`."
