@@ -1,0 +1,32 @@
+id = "ex:loops.while-vs-for/halve"
+concept = "loops.while-vs-for"
+type = "code"
+difficulty = "medium"
+title = "Halve it until it is 1"
+prompt = """
+Print `n`, then halve it with `//` and print it again. Go on until `n` is 1, and print that 1 too.
+
+For example, when `n = 100` the program prints:
+
+    100
+    50
+    25
+    12
+    6
+    3
+    1
+
+You don't know how many rounds this takes, so use `while`. When `n` is 1 or less, the program just prints `n` once.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 100 }, { n = 1 }, { n = 2 }, { n = -4 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "The loop goes on while `n` is more than 1. In each round, print `n` and then make it half as big."
+
+[[hints]]
+text = "Inside `while n > 1:` write `print(n)` and `n //= 2`. After the loop, `print(n)` shows the last value."

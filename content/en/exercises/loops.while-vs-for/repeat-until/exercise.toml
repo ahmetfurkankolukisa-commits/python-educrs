@@ -1,0 +1,13 @@
+id = "ex:loops.while-vs-for/repeat-until"
+concept = "loops.while-vs-for"
+type = "fill-gap"
+difficulty = "medium"
+title = "Repeat until it is big enough"
+prompt = "Fill the gap so `n` is multiplied by 3 again and again, until it is 50 or more. The program should print `81`."
+template = """n = 1
+____ n < 50:
+    n *= 3
+print(n)"""
+tiles = ["while", "if", "for"]
+answer = "while"
+explanation = "We know when to stop, but not how many rounds it takes. That is a job for `while`. `n` goes 3, 9, 27, 81, and then `n < 50` is `False`."

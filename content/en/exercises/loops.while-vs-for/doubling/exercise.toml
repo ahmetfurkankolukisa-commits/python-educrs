@@ -1,0 +1,12 @@
+id = "ex:loops.while-vs-for/doubling"
+concept = "loops.while-vs-for"
+type = "predict-output"
+difficulty = "medium"
+title = "Double it until it is 100"
+prompt = """
+The money doubles every year. We don't know how many years it takes to reach 100, so the program uses `while`. What does it print?
+"""
+options = ["7 128", "6 64", "100 100"]
+explanation = """
+`money` goes 2, 4, 8, 16, 32, 64, 128. After 6 years it is 64, which is still less than 100, so there is one more round. After 7 years it is 128 and the loop ends.
+"""

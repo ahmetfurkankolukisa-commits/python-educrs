@@ -1,0 +1,33 @@
+id = "ex:loops.while-vs-for/repeat-word"
+concept = "loops.while-vs-for"
+type = "code"
+difficulty = "easy"
+title = "Say it again"
+prompt = """
+Print `word` `times` times, one line each, with the number of the line in front. You know how many rounds you need, so use `for`.
+
+For example, when `word = "Ada"` and `times = 3` the program prints:
+
+    1 Ada
+    2 Ada
+    3 Ada
+
+Your program must work for **any** word and any whole number. When `times` is 0 or less, it prints nothing.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word", "times"]
+tests = [{ word = "Ada", times = 3 }, { word = "hi there", times = 1 }, { word = "x", times = 0 }]
+random = { count = 6, types = { word = "str", times = "int" } }
+
+[[hints]]
+text = "Loop over the numbers from 1 to `times` with `range`. The stop number is not included."
+
+[[hints]]
+text = "Write `for i in range(1, times + 1):` and, inside it, `print(i, word)`."
+
+[[misconceptions]]
+id = "mc.range-inclusive"
+program = "wrong/one-short.py"
+message = "Your program prints one line too few. `range(1, times)` stops before `times`, so use `range(1, times + 1)`."

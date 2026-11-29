@@ -1,0 +1,38 @@
+concept = "loops.while-vs-for"
+title = "Choosing while or for"
+
+[[steps]]
+kind = "explain"
+text = """
+You now know two loops. Which one should you use?
+
+Use `for` when you know how many rounds you need. For example, one round for each letter of a word, or for each number in a range. `for` moves on by itself, so you can't forget the update.
+
+Use `while` when you don't know how many rounds it will take. You only know when to stop: when the money is 100 or more, or when a number is small enough. Then you must change the variable yourself, in every round.
+"""
+example = """for n in range(1, 4):
+    print("for:", n)
+n = 1
+while n <= 3:
+    print("while:", n)
+    n += 1"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while-vs-for/doubling"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while-vs-for/repeat-until"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while-vs-for/same-numbers"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while-vs-for/halve"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while-vs-for/repeat-word"
