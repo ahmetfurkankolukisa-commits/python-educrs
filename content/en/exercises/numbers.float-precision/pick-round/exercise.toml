@@ -5,6 +5,6 @@ difficulty = "easy"
 title = "Hide the tiny error"
 prompt = "Fill the gap so the program shows `0.3`."
 template = "print(____(0.1 + 0.2, 2))"
-tiles = ["round", "Round", "print"]
+tiles = ["round", "Round", "rond"]
 answer = "round"
 explanation = "`round(0.1 + 0.2, 2)` keeps 2 digits after the point, so the tiny error is gone."
