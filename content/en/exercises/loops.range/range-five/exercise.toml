@@ -1,0 +1,13 @@
+id = "ex:loops.range/range-five"
+concept = "loops.range"
+type = "predict-output"
+difficulty = "easy"
+title = "range(5)"
+prompt = "What will this program print?"
+options = ["0 1 2 3 4", "0 1 2 3 4 5", "1 2 3 4 5"]
+explanation = """
+`range(5)` starts at 0 and stops **before** 5. So the loop prints five numbers: 0, 1, 2, 3 and 4.
+"""
+
+[option_misconceptions]
+"0 1 2 3 4 5" = { id = "mc.range-inclusive", message = "`range` never includes its stop number. `range(5)` stops before 5, so the last number is 4." }

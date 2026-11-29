@@ -1,0 +1,48 @@
+concept = "loops.range"
+title = "Counting with range()"
+
+[[steps]]
+kind = "explain"
+text = """
+To repeat something a number of times, loop over `range`. It gives a row of whole numbers, one for each round.
+
+`range(5)` gives 0, 1, 2, 3 and 4. It starts at 0, and it stops **before** 5. That is still five numbers.
+
+`range(1, 5)` gives 1, 2, 3 and 4. The first number is the start, the second is the stop. The stop is never included, so to count from 1 to 5 you write `range(1, 6)`.
+"""
+example = """for n in range(1, 4):
+    print("Round", n)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.range/range-five"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.range/fill-stop"
+
+[[steps]]
+kind = "explain"
+text = """
+A third number sets the **step**: how much to add each time. `range(0, 10, 2)` gives 0, 2, 4, 6 and 8.
+
+Each round, the loop variable gets the next number from `range`. If you change the variable inside the block, the change only lasts until the end of that round.
+"""
+example = """for n in range(0, 10, 2):
+    print(n, end=" ")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.range/count-by-twos"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.range/change-the-loop-var"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.range/count-to-n"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.range/times-table"

@@ -1,0 +1,33 @@
+id = "ex:loops.range/times-table"
+concept = "loops.range"
+type = "code"
+difficulty = "medium"
+title = "Times table"
+prompt = """
+Print the times table of `number`, from 1 to 10. Each line shows one multiplication and its answer, with spaces between the parts.
+
+For example, when `number = 3` the program starts like this, and its last line is `3 x 10 = 30`:
+
+    3 x 1 = 3
+    3 x 2 = 6
+    3 x 3 = 9
+
+Your program must work for **any** whole number.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["number"]
+tests = [{ number = 3 }, { number = 7 }]
+random = { count = 6, types = { number = "int" } }
+
+[[hints]]
+text = "Loop over the numbers from 1 to 10 with `range`. The stop number is not included."
+
+[[hints]]
+text = "Write `for i in range(1, 11):`. Inside the loop, print with commas: `print(number, \"x\", i, \"=\", number * i)`."
+
+[[misconceptions]]
+id = "mc.range-inclusive"
+program = "wrong/stop-at-ten.py"
+message = "Your table ends at 9. `range(1, 10)` stops before 10, so use `range(1, 11)`."

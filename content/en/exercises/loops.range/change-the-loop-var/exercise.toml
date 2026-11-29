@@ -1,0 +1,14 @@
+id = "ex:loops.range/change-the-loop-var"
+concept = "loops.range"
+type = "predict-output"
+difficulty = "hard"
+title = "Changing n in the loop"
+prompt = "The block adds 2 to `n` after printing it. What will this program print?"
+options = ["1 2 3 4 5", "1 4", "1 3 5"]
+explanation = """
+Each round, `n` gets the next number from `range`: 1, 2, 3, 4, 5. The `n += 2` changes `n` only until the end of the round. It does not change which numbers come next.
+"""
+
+[option_misconceptions]
+"1 4" = { id = "mc.loop-var-control", message = "Changing `n` in the block does not change the next round. Each round, `n` simply gets the next number from `range`." }
+"1 3 5" = { id = "mc.loop-var-control", message = "Changing `n` in the block does not skip any numbers. Each round, `n` simply gets the next number from `range`." }

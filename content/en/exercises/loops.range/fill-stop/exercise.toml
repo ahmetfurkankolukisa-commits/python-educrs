@@ -1,0 +1,14 @@
+id = "ex:loops.range/fill-stop"
+concept = "loops.range"
+type = "fill-gap"
+difficulty = "easy"
+title = "From 1 to 10"
+prompt = "Fill the gap so the program prints the numbers from 1 to 10."
+template = """for n in range(1, ____):
+    print(n)"""
+tiles = ["11", "10", "9"]
+answer = "11"
+explanation = "The stop number is not included. To get 10 as the last number, the stop must be 11."
+
+[tile_misconceptions]
+"10" = { id = "mc.range-inclusive", message = "`range(1, 10)` stops before 10, so the last number is 9. The stop is never included: use 11." }
