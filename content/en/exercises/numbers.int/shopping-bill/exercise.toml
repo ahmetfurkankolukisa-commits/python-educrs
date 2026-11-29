@@ -23,4 +23,4 @@ random = { count = 6, types = { books = "int" } }
 text = "First work out what the books cost. Then add the bag."
 
 [[hints]]
-text = "Python does `*` before `+`, so `books * 7 + 2` works."
+text = "Multiply first, then add the bag: `print(books * 7 + 2)`."

@@ -4,7 +4,7 @@ type = "code"
 difficulty = "medium"
 title = "Level up"
 prompt = """
-A player has `points`. Use `+=` to add 10 points, and show `points`. Then use `*=` to double the points, and show them again.
+A player has `points`. Add 10 points and show `points`. Then double the points and show them again. The shortcuts `+=` and `*=` keep each change short.
 
 For example, when `points = 7`, the program shows:
 

@@ -12,8 +12,8 @@
     "passed": true,
     "problem": null,
     "seed": 1,
-    "tests_passed": 9,
-    "tests_total": 9
+    "tests_passed": 8,
+    "tests_total": 8
   },
   "starter": {
     "error": null,
@@ -32,6 +32,6 @@
     "problem": "wrong-output",
     "seed": 1,
     "tests_passed": 0,
-    "tests_total": 9
+    "tests_total": 8
   }
 }

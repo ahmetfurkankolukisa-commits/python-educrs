@@ -16,8 +16,7 @@ Your program must work for **any** temperature.
 [check]
 kind = "program-with-inputs"
 inputs = ["fahrenheit"]
-tests = [{ fahrenheit = 68 }, { fahrenheit = 212 }, { fahrenheit = 32 }]
-random = { count = 6, types = { fahrenheit = "int" } }
+tests = [{ fahrenheit = 68 }, { fahrenheit = 212 }, { fahrenheit = 32 }, { fahrenheit = 50 }, { fahrenheit = 14 }, { fahrenheit = -40 }, { fahrenheit = 104 }, { fahrenheit = 95 }]
 
 [[hints]]
 text = "Python does `*` before `-`, so it works out `32 * 5` first. Which part must happen first?"

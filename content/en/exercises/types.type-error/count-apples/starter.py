@@ -1,2 +1,2 @@
 apples = 5
-print("Apples: " + apples)
+print("Apples:" + apples)

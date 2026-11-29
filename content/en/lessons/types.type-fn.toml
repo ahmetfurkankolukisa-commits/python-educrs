@@ -8,7 +8,7 @@ Every value in Python has a **type**. The type says what kind of value it is. Yo
 
 `type` tells you the type of a value. Python shows it like `<class 'int'>`. Just read the word in the quotes.
 """
-example = """print(type(7))
+example = """print(type(12))
 print(type(2.5))
 print(type("hello"))"""
 

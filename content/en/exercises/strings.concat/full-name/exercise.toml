@@ -7,7 +7,7 @@ prompt = "Fill the gap so the program shows `Ada Lovelace`, with a space in the 
 template = """first = "Ada"
 last = "Lovelace"
 print(first ____ last)"""
-tiles = ['+ " " +', "+", "*"]
+tiles = ['+ " " +', "+", "* 2 +"]
 answer = '+ " " +'
 explanation = "`+` adds no space, so the middle string `\" \"` puts one between the two names."
 

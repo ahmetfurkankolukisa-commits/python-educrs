@@ -876,11 +876,23 @@
           {
             "extra": 2.5,
             "price": 2.5
+          },
+          {
+            "extra": 0.3,
+            "price": 0.15
+          },
+          {
+            "extra": 1.15,
+            "price": 3.3
+          },
+          {
+            "extra": 1.0,
+            "price": 1.234
           }
         ]
       },
       "concept": "numbers.float-precision",
-      "contentHash": "dcaf36fa226d6971",
+      "contentHash": "2a774598e6d7eed3",
       "difficulty": "medium",
       "hints": [
         "`round` takes two values: the number, and how many digits to keep.",
@@ -1359,7 +1371,7 @@
     },
     {
       "concept": "numbers.floor-mod",
-      "contentHash": "a91a1e980544eae8",
+      "contentHash": "efafd65da487bf3c",
       "difficulty": "hard",
       "hints": [],
       "id": "ex:numbers.floor-mod/round-down",
@@ -1377,7 +1389,7 @@
       },
       "prompt": "Careful: the first number is negative. What does this program show?",
       "source": "original",
-      "title": "Below zero",
+      "title": "Rounding down a negative",
       "type": "predict-output"
     },
     {
@@ -1418,13 +1430,13 @@
     },
     {
       "concept": "numbers.floor-mod",
-      "contentHash": "8f4e17dbc23c73f0",
+      "contentHash": "24705db3d95e2603",
       "difficulty": "easy",
       "hints": [],
       "id": "ex:numbers.floor-mod/whole-part",
       "predict": {
         "answer": "3",
-        "explanation": "`17 // 5` keeps only the whole part of the answer. Five goes into 17 three times, so it shows `3`.",
+        "explanation": "`//` divides and rounds down to a whole number. Five goes into 17 three times, with 2 left over, so it shows `3`.",
         "option_misconceptions": {},
         "options": [
           "3",
@@ -1436,7 +1448,7 @@
       },
       "prompt": "What does this program show?",
       "source": "original",
-      "title": "The whole part",
+      "title": "How many fives?",
       "type": "predict-output"
     },
     {
@@ -1582,11 +1594,11 @@
         ]
       },
       "concept": "numbers.int",
-      "contentHash": "7707a45893011cf3",
+      "contentHash": "ae5c6ab8185eb4b9",
       "difficulty": "medium",
       "hints": [
         "First work out what the books cost. Then add the bag.",
-        "Python does `*` before `+`, so `books * 7 + 2` works."
+        "Multiply first, then add the bag: `print(books * 7 + 2)`."
       ],
       "id": "ex:numbers.int/shopping-bill",
       "misconceptions": [],
@@ -1765,7 +1777,7 @@
         ]
       },
       "concept": "numbers.power",
-      "contentHash": "819b7169aa3202c3",
+      "contentHash": "8d50d023a60ef60d",
       "difficulty": "easy",
       "hints": [
         "A number times itself is that number to the power of 2.",
@@ -1773,7 +1785,7 @@
       ],
       "id": "ex:numbers.power/square-area",
       "misconceptions": [],
-      "prompt": "A square has sides of length `side`. Its area is the side times itself. Show the area, and use `**`.\n\nFor example, when `side = 7`, the program shows:\n\n    49\n\nYour program must work for **any** side.\n",
+      "prompt": "A square has sides of length `side`. Its area is the side times itself, which is `side` to the power of 2. Show the area.\n\nFor example, when `side = 7`, the program shows:\n\n    49\n\nYour program must work for **any** side.\n",
       "solution": "side = 7\nprint(side ** 2)\n",
       "source": "original",
       "starter": "side = 7\n# Show the area of the square\n",
@@ -1832,12 +1844,6 @@
           "fahrenheit"
         ],
         "kind": "program-with-inputs",
-        "random": {
-          "count": 6,
-          "types": {
-            "fahrenheit": "int"
-          }
-        },
         "tests": [
           {
             "fahrenheit": 68
@@ -1847,11 +1853,26 @@
           },
           {
             "fahrenheit": 32
+          },
+          {
+            "fahrenheit": 50
+          },
+          {
+            "fahrenheit": 14
+          },
+          {
+            "fahrenheit": -40
+          },
+          {
+            "fahrenheit": 104
+          },
+          {
+            "fahrenheit": 95
           }
         ]
       },
       "concept": "numbers.precedence",
-      "contentHash": "c7e68f9a1f3bb458",
+      "contentHash": "e9fc176baadedb6c",
       "difficulty": "medium",
       "hints": [
         "Python does `*` before `-`, so it works out `32 * 5` first. Which part must happen first?",
@@ -1899,13 +1920,13 @@
     },
     {
       "concept": "numbers.precedence",
-      "contentHash": "344075341edbeb07",
+      "contentHash": "6d80b80225dc1b9a",
       "difficulty": "hard",
       "hints": [],
       "id": "ex:numbers.precedence/minus-squared",
       "predict": {
         "answer": "-9",
-        "explanation": "`**` goes before the minus sign. So Python works out `3 ** 2` first, which is 9, and then makes it negative: `-9`. To square minus three, write `(-3) ** 2`.",
+        "explanation": "A minus sign in front of a number waits only for `**`. So Python works out `3 ** 2` first, which is 9, and then makes it negative: `-9`. To square minus three, write `(-3) ** 2`. With `*`, `/`, `//` and `%`, the minus goes first: `-7 // 2` is `(-7) // 2`, which is `-4`.",
         "option_misconceptions": {},
         "options": [
           "-9",
@@ -2612,7 +2633,7 @@
     },
     {
       "concept": "strings.concat",
-      "contentHash": "28ab1000fc0a0480",
+      "contentHash": "5252a2247718e617",
       "difficulty": "medium",
       "fill": {
         "answer": "+ \" \" +",
@@ -2620,15 +2641,8 @@
         "explanation": "`+` adds no space, so the middle string `\" \"` puts one between the two names.",
         "template": "first = \"Ada\"\nlast = \"Lovelace\"\nprint(first ____ last)",
         "tile_feedback": {
-          "*": {
-            "error": "TypeError",
-            "explanation": {
-              "id": "runtime.generic",
-              "lineno": 3,
-              "params": {
-                "type": "TypeError"
-              }
-            }
+          "* 2 +": {
+            "output": "AdaAdaLovelace\n"
           },
           "+": {
             "output": "AdaLovelace\n"
@@ -2643,7 +2657,7 @@
         "tiles": [
           "+ \" \" +",
           "+",
-          "*"
+          "* 2 +"
         ]
       },
       "hints": [],
@@ -3190,7 +3204,7 @@
         ]
       },
       "concept": "types.type-error",
-      "contentHash": "81f0ed5b58d17374",
+      "contentHash": "85763e39a5b98cdf",
       "difficulty": "medium",
       "hints": [
         "`+` can't join a string and a number. `print` can show both if you give them as two separate values.",
@@ -3201,7 +3215,7 @@
       "prompt": "This program stops with a `TypeError`. Fix the last line so it shows the text and the number.\n\nFor example, when `apples = 5`, the program shows:\n\n    Apples: 5\n\nYour program must work for **any** number of apples.\n",
       "solution": "apples = 5\nprint(\"Apples:\", apples)\n",
       "source": "original",
-      "starter": "apples = 5\nprint(\"Apples: \" + apples)\n",
+      "starter": "apples = 5\nprint(\"Apples:\" + apples)\n",
       "title": "Count the apples",
       "type": "code"
     },
@@ -3701,7 +3715,7 @@
         ]
       },
       "concept": "vars.augmented",
-      "contentHash": "ffcacb7baf2cc7a0",
+      "contentHash": "1c20e0a2b1e6c6a4",
       "difficulty": "medium",
       "hints": [
         "You need four lines: change, show, change, show. To double a number, multiply it by 2.",
@@ -3709,7 +3723,7 @@
       ],
       "id": "ex:vars.augmented/level-up",
       "misconceptions": [],
-      "prompt": "A player has `points`. Use `+=` to add 10 points, and show `points`. Then use `*=` to double the points, and show them again.\n\nFor example, when `points = 7`, the program shows:\n\n    17\n    34\n\nYour program must work for **any** number of points.\n",
+      "prompt": "A player has `points`. Add 10 points and show `points`. Then double the points and show them again. The shortcuts `+=` and `*=` keep each change short.\n\nFor example, when `points = 7`, the program shows:\n\n    17\n    34\n\nYour program must work for **any** number of points.\n",
       "solution": "points = 7\npoints += 10\nprint(points)\npoints *= 2\nprint(points)\n",
       "source": "original",
       "starter": "points = 7\n# Add 10 points, show them, then double them and show them again\n",
@@ -4976,15 +4990,15 @@
     },
     {
       "concept": "numbers.float",
-      "contentHash": "2022875d19ff22ac",
+      "contentHash": "a3aebef3dcef164f",
       "id": "lesson:numbers.float",
       "module": "M3",
       "steps": [
         {
-          "example": "print(7 / 2)\nprint(6 / 2)\nprint(1.5 + 1)",
-          "example_output": "3.5\n3.0\n2.5\n",
+          "example": "print(9 / 2)\nprint(8 / 4)\nprint(1.5 + 1)",
+          "example_output": "4.5\n2.0\n2.5\n",
           "kind": "explain",
-          "text": "A number with a decimal point, like `2.5` or `0.75`, is a **float**. Use a point, not a comma: `2.5`.\n\n`/` divides. It always gives a float, even when the answer is a whole number. So `6 / 2` is `3.0`, not `3`.\n\nWhen you mix an `int` and a float, you get a float too."
+          "text": "A number with a decimal point, like `2.5` or `0.75`, is a **float**. Use a point, not a comma: `2.5`.\n\n`/` divides. It always gives a float, even when the answer is a whole number. So `8 / 4` is `2.0`, not `2`.\n\nWhen you mix an `int` and a float, you get a float too."
         },
         {
           "id": "ex:numbers.float/halves",
@@ -5064,15 +5078,15 @@
     },
     {
       "concept": "numbers.floor-mod",
-      "contentHash": "b654f8678920e321",
+      "contentHash": "364be31e799a972e",
       "id": "lesson:numbers.floor-mod",
       "module": "M3",
       "steps": [
         {
-          "example": "print(17 // 5)\nprint(17 % 5)",
+          "example": "print(14 // 4)\nprint(14 % 4)",
           "example_output": "3\n2\n",
           "kind": "explain",
-          "text": "Think of 17 sweets shared by 5 children. Each child gets 3, and 2 are left over.\n\nPython has two signs for this. `//` gives the whole part of a division: `17 // 5` is `3`. `%` gives what is left over, the **remainder**: `17 % 5` is `2`.\n\nWith two integers, both answers are integers too."
+          "text": "Think of 14 sweets shared by 4 children. Each child gets 3, and 2 are left over.\n\nPython has two signs for this. `//` divides and rounds down to a whole number: `14 // 4` is `3`. `%` gives what is left over, the **remainder**: `14 % 4` is `2`.\n\nWith two integers, both answers are integers too."
         },
         {
           "id": "ex:numbers.floor-mod/whole-part",
@@ -5094,7 +5108,7 @@
           "example": "print(10 % 2)\nprint(7 % 2)\nprint(-7 // 2)",
           "example_output": "0\n1\n-4\n",
           "kind": "explain",
-          "text": "Two more facts. `%` with 2 tells you if a number is even or odd: the answer is `0` for even numbers and `1` for odd ones.\n\nAnd `//` always rounds **down**, to the smaller number. For negative numbers, that is further from zero: `-7 // 2` is `-4`."
+          "text": "Two more facts. `%` with 2 tells you if a number is even or odd: the answer is `0` for even numbers and `1` for odd ones.\n\nAnd `//` always rounds **down**, to the smaller number, even for negative numbers. Below zero, that is further from zero: `-7 // 2` is `-4`."
         },
         {
           "id": "ex:numbers.floor-mod/even-or-odd",
@@ -5148,15 +5162,15 @@
     },
     {
       "concept": "numbers.power",
-      "contentHash": "742f59b6518ff644",
+      "contentHash": "eeb0c3b673c6f220",
       "id": "lesson:numbers.power",
       "module": "M3",
       "steps": [
         {
-          "example": "print(2 ** 3)\nprint(5 ** 2)",
-          "example_output": "8\n25\n",
+          "example": "print(4 ** 3)\nprint(5 ** 2)\nprint(16 ** 0.5)",
+          "example_output": "64\n25\n4.0\n",
           "kind": "explain",
-          "text": "`**` raises a number to a **power**. `2 ** 3` means 2 times 2 times 2, which is `8`.\n\nYou will use it a lot for squares. `5 ** 2` is 5 times 5, which is `25`.\n\nBe careful: `^` is not a power in Python. It does something else."
+          "text": "`**` raises a number to a **power**. `4 ** 3` means 4 times 4 times 4, which is `64`.\n\nYou will use it a lot for squares. `5 ** 2` is 5 times 5, which is `25`. A power of `0.5` gives the square root, as a float: `16 ** 0.5` is `4.0`.\n\nBe careful: `^` is not a power in Python. It does something else."
         },
         {
           "id": "ex:numbers.power/cube",
@@ -5187,15 +5201,15 @@
     },
     {
       "concept": "numbers.precedence",
-      "contentHash": "896a1b8c183e637f",
+      "contentHash": "cffd30a43f2d46ee",
       "id": "lesson:numbers.precedence",
       "module": "M3",
       "steps": [
         {
-          "example": "print(2 + 3 * 4)\nprint((2 + 3) * 4)",
-          "example_output": "14\n20\n",
+          "example": "print(1 + 2 * 5)\nprint((1 + 2) * 5)",
+          "example_output": "11\n15\n",
           "kind": "explain",
-          "text": "When a sum has several signs, Python does not just go from left to right. It follows the same order as maths at school.\n\nFirst comes `**`. Next come `*`, `/`, `//` and `%`. Last come `+` and `-`. Signs at the same level go from left to right.\n\nBrackets change the order: Python works out what is inside them first."
+          "text": "When a sum has several signs, Python does not just go from left to right. It follows the same order as maths at school.\n\nFirst comes `**`. Next come `*`, `/`, `//` and `%`. Last come `+` and `-`. Signs at the same level go from left to right. Only `**` goes from right to left: `2 ** 3 ** 2` is `2 ** 9`.\n\nA minus sign in front of a number, like in `-5`, is not a take-away. It waits only for `**`. It goes before `*`, `/`, `//` and `%`.\n\nBrackets change the order: Python works out what is inside them first."
         },
         {
           "id": "ex:numbers.precedence/times-first",
@@ -5539,15 +5553,15 @@
     },
     {
       "concept": "types.type-error",
-      "contentHash": "d38c6b0d41c2962a",
+      "contentHash": "91f07c08c542b802",
       "id": "lesson:types.type-error",
       "module": "M3",
       "steps": [
         {
-          "example": "age = 30\nprint(\"Age:\", age)\nprint(\"Age: \" + \"30\")",
-          "example_output": "Age: 30\nAge: 30\n",
+          "example": "lives = 3\nprint(\"Lives:\", lives)\nprint(\"Lives: \" + \"3\")",
+          "example_output": "Lives: 3\nLives: 3\n",
           "kind": "explain",
-          "text": "Python will not add text and a number. Should `\"Age: \" + 30` glue or add? Python can't tell, so it stops with a `TypeError`.\n\nThere are two easy fixes. In `print`, use a comma between the text and the number. Or write the number as text, in quotes."
+          "text": "Python will not add text and a number. Should `\"Lives: \" + 3` glue or add? Python can't tell, so it stops with a `TypeError`.\n\nThere are two easy fixes. In `print`, use a comma between the text and the number. Or write the number as text, in quotes."
         },
         {
           "id": "ex:types.type-error/text-plus-number",
@@ -5582,12 +5596,12 @@
     },
     {
       "concept": "types.type-fn",
-      "contentHash": "5b1b00af7cfdbac9",
+      "contentHash": "c68922f9c7ecae29",
       "id": "lesson:types.type-fn",
       "module": "M3",
       "steps": [
         {
-          "example": "print(type(7))\nprint(type(2.5))\nprint(type(\"hello\"))",
+          "example": "print(type(12))\nprint(type(2.5))\nprint(type(\"hello\"))",
           "example_output": "<class 'int'>\n<class 'float'>\n<class 'str'>\n",
           "kind": "explain",
           "text": "Every value in Python has a **type**. The type says what kind of value it is. You have met three types so far: `int` for whole numbers, `float` for decimals and `str` for text.\n\n`type` tells you the type of a value. Python shows it like `<class 'int'>`. Just read the word in the quotes."
@@ -5656,13 +5670,13 @@
     },
     {
       "concept": "vars.augmented",
-      "contentHash": "5c8864eefca1f505",
+      "contentHash": "b57fe79a4c0b884b",
       "id": "lesson:vars.augmented",
       "module": "M3",
       "steps": [
         {
-          "example": "score = 10\nscore += 5\nprint(score)\nscore -= 3\nprint(score)",
-          "example_output": "15\n12\n",
+          "example": "score = 20\nscore += 5\nprint(score)\nscore -= 3\nprint(score)",
+          "example_output": "25\n22\n",
           "kind": "explain",
           "text": "Programs often change a variable by a little: add a point, take away a life. You could write `score = score + 5`.\n\nPython has a shortcut for this: `score += 5`. It means the same thing. Take the old value, add 5, and keep the new value in `score`.\n\nThe same works with other signs: `-=`, `*=` and `/=`. The variable needs a value first, or Python stops with a `NameError`."
         },

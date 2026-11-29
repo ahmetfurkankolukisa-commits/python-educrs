@@ -6,12 +6,14 @@ kind = "explain"
 text = """
 When a sum has several signs, Python does not just go from left to right. It follows the same order as maths at school.
 
-First comes `**`. Next come `*`, `/`, `//` and `%`. Last come `+` and `-`. Signs at the same level go from left to right.
+First comes `**`. Next come `*`, `/`, `//` and `%`. Last come `+` and `-`. Signs at the same level go from left to right. Only `**` goes from right to left: `2 ** 3 ** 2` is `2 ** 9`.
+
+A minus sign in front of a number, like in `-5`, is not a take-away. It waits only for `**`. It goes before `*`, `/`, `//` and `%`.
 
 Brackets change the order: Python works out what is inside them first.
 """
-example = """print(2 + 3 * 4)
-print((2 + 3) * 4)"""
+example = """print(1 + 2 * 5)
+print((1 + 2) * 5)"""
 
 [[steps]]
 kind = "exercise"

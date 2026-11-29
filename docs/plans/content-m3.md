@@ -18,7 +18,7 @@ Bölen bir girdi olduğunda rastgele test kullanılmıyor: rastgele int −20..1
 | 2 | `numbers.float` Decimal numbers and `/` | Ondalık sayı noktalı yazılır; `/` her zaman float verir (`6 / 2` → `3.0`); int ile float karışınca float; sıfıra bölme `ZeroDivisionError`. | P `7 / 2` · P `6 / 2` → `3.0` · P `2.5 * 2` → `5.0` · F `10 / ____` (`4` / `0` / `5`) · C inputs iki sayının ortalaması (`total / 2`) · C inputs hesabı bölüştür (elle testler) | `mc.int-division` (P `6 / 2` ve `7 / 2`'de `3` şıkkı) |
 | 3 | `numbers.floor-mod` `//` and `%` | `//` bölmenin tam kısmı, `%` kalan; dakika → saat; `//` aşağı yuvarlar: `-7 // 2` → `-4`. | P `17 // 5` · P `17 % 5` · F `minutes ____ 60` (`//` / `/` / `%`) · P `-7 // 2` (zor) · C inputs saat ve dakika (elle testler) · C inputs çift/tek: `number % 2` (rastgele int) | `mc.int-division` (F'de `/` kutucuğu) |
 | 4 | `numbers.power` Powers | `2 ** 3` = 2·2·2; `^` üs değil; `9 ** 0.5` karekök, float. | P `2 ** 3` · P `2 ^ 3` → `1` · F `10 ____ 2` = 100 (`**` / `*` / `^`) · P `9 ** 0.5` → `3.0` · C inputs karenin alanı (rastgele int) · C inputs taban ve üs (elle testler: negatif üs 0 tabanda hata verir) | — |
-| 5 | `numbers.precedence` Which operator goes first | `**`, sonra `* / // %`, sonra `+ -`; aynı seviyede soldan sağa; parantez önce. `-3 ** 2` → `-9`. | P `2 + 3 * 4` · P `(2 + 3) * 4` · P `10 - 4 - 3` · F ortalama `____ / 2` (`(a + b)` / `a + b` / `a * b`) · P `-3 ** 2` (zor) · C inputs düzelt: Fahrenheit → Celsius, başlangıçta parantez eksik | — |
+| 5 | `numbers.precedence` Which operator goes first | `**`, sonra `* / // %`, sonra `+ -`; aynı seviyede soldan sağa; parantez önce. `-3 ** 2` → `-9`. | P `2 + 3 * 4` · P `(2 + 3) * 4` · P `10 - 4 - 3` · F ortalama `____ / 2` (`(a + b)` / `a + b` / `a * b`) · P `-3 ** 2` (zor) · C inputs düzelt: Fahrenheit → Celsius, başlangıçta parantez eksik (elle testler, 9'un katı) | — |
 | 6 | `numbers.float-precision` Floats are not exact | Float ikili sistemde saklanır, `0.1` tam saklanamaz; `round(x, 2)` ile göster. | P `0.1 + 0.2` · P `1.1 * 3` · P `round(0.1 + 0.2, 2)` · F `____(0.1 + 0.2, 2)` (`round` / `Round` / `rond`) · C inputs iki fiyatı topla ve yuvarla (elle float testler) + yanılgı programı (`round` yok) | `mc.float-exact` (iki P şıkkı + C yanılgı programı) |
 | 7 | `numbers.builtins` abs, min, max, round | `abs` sıfıra uzaklık; `min`/`max` birçok değer alır; `round` en yakın tam sayıya, tam ortada çift sayıya (`round(2.5)` → `2`). | P `abs(-7)` · P `max(...)`, `min(...)` · P `round(3.7), round(2.5)` (zor) · F `____(12, -3, 7)` = -3 (`min` / `max` / `Min`) · C inputs iki sayı arasındaki uzaklık `abs(a - b)` · C inputs en yüksek ve en düşük puan | — |
 | 8 | `vars.augmented` Shortcuts like `+=` | `score += 5` = `score = score + 5`; `-= *= /=`; değişkenin önce bir değeri olmalı; `=+` başka bir şey. | P `+= 5` · P `=+ 3` → `3` · P `*=` sonra `-=` · P `b = a`, sonra `a += 1`, `b` ne? · F `lives ____ 1` (`-=` / `=-` / `+=`) · C inputs puan ekle ve iki katına çıkar (rastgele int) | `mc.vars-auto-update` (P `b = a` şıkkı) |
@@ -63,6 +63,27 @@ Bugün yalnızca mevcut yanılgılar kullanılıyor. İleride eklenmesi önerile
   yukarıdaki kural istekleri grader PR'ından sonra ele alınabilir.
 - Ayrıntılar planlanandan biraz farklı: `numbers.floor-mod` negatif örneği `-9 // 4` (açıklama kartı `-7 // 2`'yi zaten gösteriyor),
   `numbers.builtins` yarım örneği `round(4.5), round(5.5)`.
+
+## İnceleme bulguları (iki bağımsız inceleme, düzeltildi)
+
+- **Kart örneği = tahmin alıştırması**: kartın örneği çıktısıyla gösterildiği için hemen ardından gelen aynı program tahmin değil, kopyaydı.
+  Kart örnekleri değişti: `9 / 2`, `8 / 4` (float); 14 şeker / 4 çocuk, `14 // 4`, `14 % 4` (floor-mod); `4 ** 3`, `16 ** 0.5` (power);
+  `1 + 2 * 5`, `(1 + 2) * 5` (precedence); `type(12)` (type-fn); `score = 20` (augmented); `"Lives:"` (type-error). `tenths` bilerek tekrar ediyor.
+- **`//` tanımı**: "bölmenin tam kısmı" kesme (truncation) gibi okunuyordu (`mc.floor-div-truncates`). Artık ilk kartta "bölüp aşağı yuvarlar";
+  `whole-part` başlığı "How many fives?", `round-down` başlığı "Rounding down a negative" (`numbers.int/below-zero` ile aynı başlık olmasın).
+- **Öncelik kartı**: `**` sağdan sola gider (`2 ** 3 ** 2` = `2 ** 9`); sayının önündeki eksi yalnız `**`'yi bekler, `* / // %`'den önce gelir.
+  `minus-squared` açıklaması `-7 // 2` = `(-7) // 2` = `-4` ile floor-mod dersine bağlanıyor.
+- **`9 ** 0.5`**: karta "0.5 kuvveti karekök, float" cümlesi ve `16 ** 0.5` eklendi (planın açıklama fikrindeydi, karta girmemişti).
+- **Fahrenheit**: `(fahrenheit - 32) * (5 / 9)` ve `(fahrenheit - 32) / 9 * 5` rastgele testlerde son basamakta farklıydı (float hassasiyeti bir sonraki ders).
+  Rastgele test kaldırıldı; elle testler `fahrenheit - 32` 9'un katı (68, 212, 32, 50, 14, −40, 104, 95), bu sıralamaların hepsi tam sonuç veriyor.
+- **add-prices**: tüm toplamlar tek ondalıklıydı, `round(…, 1)` ve `round(…, 3)` da geçiyordu. Testler eklendi: `0.15 + 0.3`, `3.3 + 1.15`, `1.234 + 1.0`.
+- **count-apples**: başlangıç `"Apples: " + apples` idi; `+` yerine virgül koyan öğrenci iki boşluk görüyordu. Başlangıç artık `"Apples:" + apples`.
+- **Kontrol edilemeyen talimat**: `square-area` "`**` kullan", `level-up` "`+=`/`*=` kullan" diyordu ama çıktı kontrolü bunu ölçmüyor.
+  İstem artık öneri olarak yazılı (yapı kontrolü grader'da yok).
+- **`full-name` `*` kutucuğu**: henüz öğretilmemiş `TypeError` ve "sequence / non-int" jargonu. Yerine `* 2 +` (→ `AdaAdaLovelace`, `*` tekrarını sınar).
+- `numbers.int/shopping-bill` ipucu dört ders sonra öğretilen önceliğe dayanıyordu; artık yalnız "önce çarp, sonra torbayı ekle".
+- **Açık (bu PR'da değil, packages/** grader'ın işi)**: `point += 10` (yazım hatası) açıklayıcıda `name.before-assign` "line 2'yi bunun üstüne taşı" diyor;
+  `AugAssign` hedefi atama sayılmamalı. `strings.concat/divider`'da `"-" + width` hâlâ `runtime.generic` TypeError alıyor (`type.str-plus-number` kuralı bekleniyor).
 
 ## Doğrulama
 

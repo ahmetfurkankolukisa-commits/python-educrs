@@ -4,14 +4,14 @@ title = "// and %"
 [[steps]]
 kind = "explain"
 text = """
-Think of 17 sweets shared by 5 children. Each child gets 3, and 2 are left over.
+Think of 14 sweets shared by 4 children. Each child gets 3, and 2 are left over.
 
-Python has two signs for this. `//` gives the whole part of a division: `17 // 5` is `3`. `%` gives what is left over, the **remainder**: `17 % 5` is `2`.
+Python has two signs for this. `//` divides and rounds down to a whole number: `14 // 4` is `3`. `%` gives what is left over, the **remainder**: `14 % 4` is `2`.
 
 With two integers, both answers are integers too.
 """
-example = """print(17 // 5)
-print(17 % 5)"""
+example = """print(14 // 4)
+print(14 % 4)"""
 
 [[steps]]
 kind = "exercise"
@@ -34,7 +34,7 @@ kind = "explain"
 text = """
 Two more facts. `%` with 2 tells you if a number is even or odd: the answer is `0` for even numbers and `1` for odd ones.
 
-And `//` always rounds **down**, to the smaller number. For negative numbers, that is further from zero: `-7 // 2` is `-4`.
+And `//` always rounds **down**, to the smaller number, even for negative numbers. Below zero, that is further from zero: `-7 // 2` is `-4`.
 """
 example = """print(10 % 2)
 print(7 % 2)

@@ -10,7 +10,7 @@ Python has a shortcut for this: `score += 5`. It means the same thing. Take the 
 
 The same works with other signs: `-=`, `*=` and `/=`. The variable needs a value first, or Python stops with a `NameError`.
 """
-example = """score = 10
+example = """score = 20
 score += 5
 print(score)
 score -= 3

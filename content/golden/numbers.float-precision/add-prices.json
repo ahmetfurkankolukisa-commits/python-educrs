@@ -23,7 +23,7 @@
       "problem": "wrong-output",
       "seed": 1,
       "tests_passed": 2,
-      "tests_total": 5
+      "tests_total": 8
     }
   },
   "python": "3.14",
@@ -36,8 +36,8 @@
     "passed": true,
     "problem": null,
     "seed": 1,
-    "tests_passed": 5,
-    "tests_total": 5
+    "tests_passed": 8,
+    "tests_total": 8
   },
   "starter": {
     "error": null,
@@ -60,6 +60,6 @@
     "problem": "wrong-output",
     "seed": 1,
     "tests_passed": 2,
-    "tests_total": 5
+    "tests_total": 8
   }
 }

@@ -4,13 +4,13 @@ title = "TypeError"
 [[steps]]
 kind = "explain"
 text = """
-Python will not add text and a number. Should `"Age: " + 30` glue or add? Python can't tell, so it stops with a `TypeError`.
+Python will not add text and a number. Should `"Lives: " + 3` glue or add? Python can't tell, so it stops with a `TypeError`.
 
 There are two easy fixes. In `print`, use a comma between the text and the number. Or write the number as text, in quotes.
 """
-example = """age = 30
-print("Age:", age)
-print("Age: " + "30")"""
+example = """lives = 3
+print("Lives:", lives)
+print("Lives: " + "3")"""
 
 [[steps]]
 kind = "exercise"
