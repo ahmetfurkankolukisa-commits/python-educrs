@@ -1,6 +1,7 @@
+import fs from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { setCode } from "./helpers.ts";
-import { seriousViolations } from "./flows.ts";
+import { openSettings, seriousViolations } from "./flows.ts";
 
 // Step-by-step lessons and the learning path (docs/05-f3-mvp0.md §13, map §14).
 // Every test starts with a fresh browser context, so a fresh IndexedDB: a brand-new learner.
@@ -204,6 +205,39 @@ test.describe("projects", () => {
     await setCode(page, 'print("Ada Lovelace")\nprint("Programmer")');
     await checkExpect(page, "correct");
     await expect(page.getByTestId("lesson-progress")).toHaveAttribute("aria-valuemax", "4");
+  });
+});
+
+test.describe("a program that never ends (docs/plans/timeout-feedback.md)", () => {
+  test("Check says the program didn't finish, and that counts as a try: the next wrong one opens 'Show me'", async ({ page }) => {
+    test.setTimeout(180_000);
+    await openLesson(page, "/learn/m1/proj-business-card/");
+    await page.getByTestId("continue").click();
+    await expectStep(page, "code");
+    await sandboxReady(page);
+
+    // 1st try: an endless loop. The host stops it at its time limit (10 s).
+    await setCode(page, "while True:\n    pass");
+    await checkExpect(page, "wrong");
+    await expect(feedback(page)).toContainText("didn't finish within the time limit");
+    await expect(feedback(page)).toContainText("condition");
+    await expect(feedback(page)).not.toContainText("didn't count as a try");
+    await expect(page.getByRole("button", { name: "Show me" })).toHaveCount(0); // one try so far
+    await page.getByTestId("feedback-primary").click(); // Try again
+
+    // 2nd try: an ordinary wrong output. Two tries → "Show me", so the loop was counted.
+    await setCode(page, 'print("Ada Lovelace")');
+    await checkExpect(page, "wrong");
+    await expect(feedback(page).getByRole("button", { name: "Show me" })).toBeVisible();
+
+    // Both tries were stored (before their feedback showed), the loop with its own problem.
+    await openSettings(page);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-data").click()]);
+    const doc = JSON.parse(fs.readFileSync(await file.path(), "utf8")) as { events: { type: string; p: Record<string, unknown> }[] };
+    expect(doc.events.filter((e) => e.type === "exercise.attempt").map((e) => e.p)).toMatchObject([
+      { exerciseId: "ex:proj.business-card/name-and-job", correct: false, attempt: 1, problem: "time-limit" },
+      { exerciseId: "ex:proj.business-card/name-and-job", correct: false, attempt: 2, problem: "wrong-output" },
+    ]);
   });
 });
 

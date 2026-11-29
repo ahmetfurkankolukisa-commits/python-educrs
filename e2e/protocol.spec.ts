@@ -21,7 +21,7 @@ async function run(page: Page, code: string) {
   return (await page.getByTestId("runner-output").textContent()) ?? "";
 }
 
-type CheckResult = { status: string; error: string | null; extra: string | null };
+type CheckResult = { status: string; reason: string | null; error: string | null; extra: string | null };
 
 /** Send a `check` straight to the sandbox iframe from the app page, the way lesson pages will. */
 async function check(page: Page, code: string, spec: object, seed = 7): Promise<CheckResult & { grade: Record<string, unknown> | null }> {
@@ -33,7 +33,7 @@ async function check(page: Page, code: string, spec: object, seed = 7): Promise<
         const onMsg = (e: MessageEvent) => {
           if (e.origin !== origin || e.data?.type !== "result" || e.data.runId !== runId) return;
           window.removeEventListener("message", onMsg);
-          resolve({ status: e.data.status, error: e.data.error, extra: e.data.extra });
+          resolve({ status: e.data.status, reason: e.data.reason ?? null, error: e.data.error, extra: e.data.extra ?? null });
         };
         window.addEventListener("message", onMsg);
         frame.contentWindow!.postMessage({ type: "check", runId, code: c, spec: s, seed: seedValue }, origin as string);
@@ -106,9 +106,11 @@ test.describe("grading runs in a fresh worker", () => {
     test.setTimeout(60_000);
     await ready(page);
     const hang = await check(page, "while True:\n    pass", HELLO);
-    expect(hang.status).toBe("timeout");
+    // The PROGRAM ran past the limit — not "the worker never started" (docs/plans/timeout-feedback.md).
+    expect(hang).toMatchObject({ status: "timeout", reason: "time-limit", extra: null, grade: null });
     const next = await check(page, 'print("hello")', HELLO);
     expect(next.grade).toMatchObject({ passed: true, worker_runs: 1 });
+    expect(next.reason).toBeNull(); // only a timeout carries a reason
   });
 
   test("Run keeps working after checks (the active worker is untouched)", async ({ page }) => {
