@@ -5,6 +5,7 @@
   import { t } from "@educrs/i18n";
   import type { EditorHandle } from "./codemirror-setup.ts";
   import SymbolBar from "./SymbolBar.svelte";
+  import { bindsCommand } from "./run-shortcut.ts";
 
   interface Props {
     value?: string;
@@ -18,6 +19,7 @@
     enhance?: boolean;
     /** Fill the container's height and scroll inside it (full-screen mode) instead of growing. */
     fill?: boolean;
+    /** Ctrl/⌘+Enter in the editor calls this. With it, a line under the editor says so. */
     onRun?: () => void;
   }
   let {
@@ -36,12 +38,20 @@
   let fallback = $state<HTMLTextAreaElement>();
   let editor = $state<EditorHandle | null>(null);
   let coarse = $state(false);
+  // The Run shortcut, in words (docs/plans/editor-start-over.md §2.2). The key is the one CodeMirror
+  // binds "Mod" to: Cmd on Apple devices, Ctrl elsewhere. The static HTML cannot know, so it says
+  // Ctrl + Enter and an Apple device corrects it on mount; the keys end the line, so nothing moves.
+  let apple = $state(false);
+  const showShortcut = $derived(!readonly && onRun !== undefined);
+  const KEYS = "\u0000";
+  const shortcutText = t("runner.shortcut", { keys: KEYS }).split(KEYS);
   const showBar = $derived(!readonly && (symbolBar === "always" || (symbolBar === "auto" && coarse)));
   // One row per line, like the editor that replaces it: the same height, so nothing moves.
   const rows = $derived(value.split("\n").length);
 
   onMount(() => {
     coarse = window.matchMedia("(pointer: coarse)").matches;
+    apple = bindsCommand(navigator);
     if (!enhance) return;
     let cancelled = false;
     let handle: EditorHandle | null = null;
@@ -132,6 +142,12 @@
     {#if enhance}<span class="sr-only" id={`${id}-loading`}>{t("editor.loading")}</span>{/if}
   {/if}
   <div bind:this={host} class="host" class:hidden={editor === null}></div>
+  {#if showShortcut}
+    <!-- Shown by CSS to devices with a mouse and a keyboard only: no line at all on a phone. -->
+    <p class="shortcut" data-testid="run-shortcut">
+      {shortcutText[0]}<span class="keys">{#if apple}<kbd><span aria-hidden="true">⌘</span><span class="sr-only">{t("runner.keyCommand")}</span></kbd> + <kbd>{t("runner.keyReturn")}</kbd>{:else}<kbd>{t("runner.keyCtrl")}</kbd> + <kbd>{t("runner.keyEnter")}</kbd>{/if}</span>{shortcutText[1] ?? ""}
+    </p>
+  {/if}
   {#if showBar}
     <SymbolBar oninsert={insert} onmove={move} />
   {/if}
@@ -173,6 +189,34 @@
   }
   .fill textarea {
     resize: none;
+  }
+  /* The Run shortcut: for a keyboard, so not on touch-only devices (and no empty line there). */
+  .shortcut {
+    display: none;
+    flex: 0 0 auto;
+    margin: var(--space-2) 0 0;
+    font: 400 var(--text-sm) / 1.6 var(--font-sans);
+    color: var(--color-text-muted);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .shortcut {
+      display: block;
+    }
+  }
+  .keys {
+    white-space: nowrap;
+  }
+  kbd {
+    display: inline-block;
+    min-width: 1.5em;
+    padding: 0 var(--space-1);
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px;
+    border-radius: var(--radius-sm);
+    background: var(--color-code-bg);
+    color: var(--color-text);
+    font: 600 var(--text-sm) / 1.4 var(--font-sans);
+    text-align: center;
   }
   textarea:focus-visible {
     outline: 3px solid var(--color-focus);

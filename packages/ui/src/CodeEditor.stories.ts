@@ -18,4 +18,7 @@ export const LongLine: Story = {
   name: "Long line wraps",
   args: { value: 'print("This is a long line that wraps instead of scrolling sideways on a small phone screen")' },
 };
+// The line is for a keyboard: it shows on devices with a mouse, with ⌘ + Return on Apple devices.
+export const RunShortcut: Story = { name: "With the Run shortcut hint", args: { onRun: () => {} } };
+export const RunShortcutFallback: Story = { name: "Run shortcut hint before the editor loads", args: { onRun: () => {}, enhance: false } };
 export const Fallback: Story = { name: "Before the editor loads (textarea)", args: { enhance: false } };
