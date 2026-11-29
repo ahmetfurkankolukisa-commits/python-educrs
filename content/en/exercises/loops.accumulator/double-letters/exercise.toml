@@ -1,0 +1,31 @@
+id = "ex:loops.accumulator/double-letters"
+concept = "loops.accumulator"
+type = "code"
+difficulty = "medium"
+title = "Double every letter"
+prompt = """
+Build a new string in `result` where every character of `word` comes twice. Print `result` once, at the end.
+
+For example, when `word = "Ada"` the program prints:
+
+    AAddaa
+
+Your program must work for **any** word.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word"]
+tests = [{ word = "Ada" }, { word = "hi there" }]
+random = { count = 6, types = { word = "str" } }
+
+[[hints]]
+text = "`result` starts as the empty string `\"\"`, before the loop. In each round, add the letter two times."
+
+[[hints]]
+text = "Inside `for letter in word:` write `result += letter + letter`. Print `result` after the loop."
+
+[[misconceptions]]
+id = "mc.accumulator-reset"
+program = "wrong/reset-inside.py"
+message = "Only the last letter is left, because `result = \"\"` is inside the loop and empties it in every round. Put `result = \"\"` above the `for` line."

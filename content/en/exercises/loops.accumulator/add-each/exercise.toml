@@ -1,0 +1,13 @@
+id = "ex:loops.accumulator/add-each"
+concept = "loops.accumulator"
+type = "fill-gap"
+difficulty = "easy"
+title = "Add each number"
+prompt = "Fill the gap so the program adds up 1, 2, 3, 4 and 5, and prints `15`."
+template = """total = 0
+for n in range(1, 6):
+    ____
+print(total)"""
+tiles = ["total += n", "total = n", "total + n"]
+answer = "total += n"
+explanation = "`total += n` adds the number of this round to the total and keeps the result in `total`."

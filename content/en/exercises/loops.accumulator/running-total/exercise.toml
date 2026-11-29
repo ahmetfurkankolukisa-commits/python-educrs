@@ -1,0 +1,10 @@
+id = "ex:loops.accumulator/running-total"
+concept = "loops.accumulator"
+type = "predict-output"
+difficulty = "easy"
+title = "Watch the total grow"
+prompt = "Here the `print` is inside the loop. What will this program print?"
+options = ["1\n3\n6", "6", "1\n2\n3"]
+explanation = """
+The total grows in each round: 0 + 1 is 1, then 1 + 2 is 3, then 3 + 3 is 6. The `print` is in the block, so it shows the total after every round.
+"""

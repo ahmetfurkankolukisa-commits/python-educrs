@@ -1,0 +1,53 @@
+concept = "loops.accumulator"
+title = "Adding up in a loop"
+
+[[steps]]
+kind = "explain"
+text = """
+Many loops collect something as they go, such as a total. This is called the **accumulator** pattern. It has three parts.
+
+Before the loop, give the variable a starting value: `total = 0`. Inside the loop, add to it with `+=`. After the loop, print the result.
+
+The starting value must come **before** the loop. If `total = 0` is inside the loop, it runs in every round and throws away what was collected so far.
+"""
+example = """total = 0
+for n in range(1, 5):
+    total += n
+print("The total is", total)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.accumulator/running-total"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.accumulator/reset-inside"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.accumulator/add-each"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.accumulator/sum-to-n"
+
+[[steps]]
+kind = "explain"
+text = """
+The same pattern can count things or build a string. To count, start at 0 and add 1 in each round. To build a string, start with the empty string `""` and add characters with `+=`.
+"""
+example = """count = 0
+shout = ""
+for letter in "hey":
+    count += 1
+    shout += letter + "!"
+print(count)
+print(shout)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.accumulator/count-the-letters"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.accumulator/double-letters"

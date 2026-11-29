@@ -1,0 +1,13 @@
+id = "ex:loops.accumulator/reset-inside"
+concept = "loops.accumulator"
+type = "predict-output"
+difficulty = "medium"
+title = "A total that starts again"
+prompt = "Look at where `total = 0` is. What will this program print?"
+options = ["6", "3", "0"]
+explanation = """
+`total = 0` is inside the loop, so it runs in every round. In the last round, `total` goes back to 0 and then gets 3. So the program prints 3, not 6.
+"""
+
+[option_misconceptions]
+"6" = { id = "mc.accumulator-reset", message = "`total = 0` is inside the loop, so the total starts again in every round. Only the last number is kept. Put `total = 0` above the `for` line." }

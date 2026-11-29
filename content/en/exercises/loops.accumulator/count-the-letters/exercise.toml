@@ -1,0 +1,29 @@
+id = "ex:loops.accumulator/count-the-letters"
+concept = "loops.accumulator"
+type = "code"
+difficulty = "easy"
+title = "Count the characters"
+prompt = """
+Count how many characters `word` has, with a loop. Print the count once, at the end. Spaces count too.
+
+For example, when `word = "Ada"` the program prints `3`.
+
+Your program must work for **any** word.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word"]
+tests = [{ word = "Ada" }, { word = "hi there" }]
+random = { count = 6, types = { word = "str" } }
+
+[[hints]]
+text = "Start a counter at 0 before the loop. Each character gives one round, so add 1 in each round."
+
+[[hints]]
+text = "`count = 0`, then `for letter in word:` with `count += 1` inside. Print `count` after the loop."
+
+[[misconceptions]]
+id = "mc.accumulator-reset"
+program = "wrong/reset-inside.py"
+message = "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line."
