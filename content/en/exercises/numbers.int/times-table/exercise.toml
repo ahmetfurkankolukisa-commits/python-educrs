@@ -1,0 +1,8 @@
+id = "ex:numbers.int/times-table"
+concept = "numbers.int"
+type = "predict-output"
+difficulty = "easy"
+title = "Times"
+prompt = "What does this program show?"
+options = ["12", "34", "3 * 4"]
+explanation = "`*` means times. Python works out `3 * 4` first, and then `print` shows `12`."

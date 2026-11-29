@@ -1,0 +1,8 @@
+id = "ex:numbers.int/below-zero"
+concept = "numbers.int"
+type = "predict-output"
+difficulty = "easy"
+title = "Below zero"
+prompt = "What does this program show?"
+options = ["-3", "3", "0"]
+explanation = "Start at 5 and take away 8. You go below zero, so the answer is `-3`. Integers can be negative."

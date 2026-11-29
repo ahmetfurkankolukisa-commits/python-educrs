@@ -1,0 +1,8 @@
+id = "ex:numbers.int/no-commas"
+concept = "numbers.int"
+type = "predict-output"
+difficulty = "medium"
+title = "A comma in a number"
+prompt = "Someone wants to show one thousand. What does this program show?"
+options = ["1000", "1,000", "1 0"]
+explanation = "To Python, the comma splits two values: `1` and `000`, which is just zero. So `print` shows `1 0`. Write big numbers with no comma: `1000`."

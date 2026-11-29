@@ -1,0 +1,39 @@
+concept = "numbers.int"
+title = "Whole numbers"
+
+[[steps]]
+kind = "explain"
+text = """
+Python can do maths for you. A whole number, like `7` or `-3`, is called an **integer**. In Python its short name is `int`.
+
+Write numbers without quotes. Then Python can work with them. `+` adds, `-` takes away, and `*` multiplies. You can read `*` as "times".
+
+Don't put commas in big numbers. Write `1000`, not `1,000`.
+"""
+example = """print(7 + 5)
+print(10 - 3)
+print(4 * 6)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.int/times-table"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.int/below-zero"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.int/pick-the-sign"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.int/no-commas"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.int/egg-boxes"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.int/shopping-bill"
