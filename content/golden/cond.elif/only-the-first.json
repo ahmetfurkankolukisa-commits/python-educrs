@@ -1,0 +1,10 @@
+{
+  "answer": "Very hot",
+  "grader": 1,
+  "id": "ex:cond.elif/only-the-first",
+  "outcome": {
+    "error": null,
+    "stdout": "Very hot\n"
+  },
+  "python": "3.14"
+}

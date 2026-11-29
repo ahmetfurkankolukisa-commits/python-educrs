@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:bool.values/door-open",
+  "misconceptions": {
+    "mc.quoted-name": {
+      "error": null,
+      "failed": {
+        "actual": "door_open\n<class 'bool'>\n",
+        "error": null,
+        "expected": "True\n<class 'bool'>\n",
+        "inputs": {
+          "door_open": true
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.quoted-name",
+        "message": "With quotes, Python prints the word `door_open` itself. Remove the quotes to print the value stored in the variable."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 0,
+      "tests_total": 2
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 2,
+    "tests_total": 2
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "True\n<class 'bool'>\n",
+      "inputs": {
+        "door_open": true
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 2
+  }
+}

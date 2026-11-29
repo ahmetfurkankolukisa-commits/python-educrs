@@ -1,0 +1,27 @@
+{
+  "answer": "==",
+  "grader": 1,
+  "id": "ex:bool.compare/two-equals",
+  "outcomes": {
+    "!=": {
+      "error": null,
+      "stdout": "False\n"
+    },
+    "=": {
+      "error": {
+        "lineno": 2,
+        "message": "print() got an unexpected keyword argument 'x'",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 2, in <module>\nTypeError: print() got an unexpected keyword argument 'x'\n",
+        "type": "TypeError"
+      },
+      "stdout": ""
+    },
+    "==": {
+      "error": null,
+      "stdout": "True\n"
+    }
+  },
+  "python": "3.14"
+}

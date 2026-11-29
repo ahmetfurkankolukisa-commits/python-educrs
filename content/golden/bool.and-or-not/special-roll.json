@@ -1,0 +1,63 @@
+{
+  "grader": 1,
+  "id": "ex:bool.and-or-not/special-roll",
+  "misconceptions": {
+    "mc.or-english": {
+      "error": null,
+      "failed": {
+        "actual": "Special roll!\n",
+        "error": null,
+        "expected": "Normal roll.\n",
+        "inputs": {
+          "dice": 3
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.or-english",
+        "message": "Python doesn't read `or` like English. `6` on its own counts as `True`, so every roll is special. Write `dice == 1 or dice == 6`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 2,
+      "tests_total": 6
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 6,
+    "tests_total": 6
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "Special roll!\n",
+      "error": null,
+      "expected": "Normal roll.\n",
+      "inputs": {
+        "dice": 3
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.or-english",
+      "message": "Python doesn't read `or` like English. `6` on its own counts as `True`, so every roll is special. Write `dice == 1 or dice == 6`."
+    },
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 2,
+    "tests_total": 6
+  }
+}

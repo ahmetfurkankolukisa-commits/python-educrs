@@ -1,0 +1,10 @@
+{
+  "answer": "False\nTrue",
+  "grader": 1,
+  "id": "ex:bool.and-or-not/and-or",
+  "outcome": {
+    "error": null,
+    "stdout": "False\nTrue\n"
+  },
+  "python": "3.14"
+}

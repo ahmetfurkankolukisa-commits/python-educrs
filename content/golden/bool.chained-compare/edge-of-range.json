@@ -1,0 +1,10 @@
+{
+  "answer": "False\nTrue",
+  "grader": 1,
+  "id": "ex:bool.chained-compare/edge-of-range",
+  "outcome": {
+    "error": null,
+    "stdout": "False\nTrue\n"
+  },
+  "python": "3.14"
+}

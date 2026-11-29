@@ -1,0 +1,10 @@
+{
+  "answer": "Please log in",
+  "grader": 1,
+  "id": "ex:cond.nested/inner-skipped",
+  "outcome": {
+    "error": null,
+    "stdout": "Please log in\n"
+  },
+  "python": "3.14"
+}

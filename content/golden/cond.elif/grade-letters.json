@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:cond.elif/grade-letters",
+  "misconceptions": {
+    "mc.elif-all-run": {
+      "error": null,
+      "failed": {
+        "actual": "B\nC\n",
+        "error": null,
+        "expected": "B\n",
+        "inputs": {
+          "score": 85
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.elif-all-run",
+        "message": "Each `if` starts a new check, so more than one letter can show. Use `elif` for the next conditions. Then only the first `True` block runs."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 6,
+      "tests_total": 12
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 12,
+    "tests_total": 12
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "B\n",
+      "inputs": {
+        "score": 85
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 12
+  }
+}

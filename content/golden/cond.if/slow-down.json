@@ -1,0 +1,37 @@
+{
+  "grader": 1,
+  "id": "ex:cond.if/slow-down",
+  "misconceptions": {},
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 10,
+    "tests_total": 10
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "Drive safe.\n",
+      "error": null,
+      "expected": "Slow down!\nDrive safe.\n",
+      "inputs": {
+        "speed": 60
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 4,
+    "tests_total": 10
+  }
+}

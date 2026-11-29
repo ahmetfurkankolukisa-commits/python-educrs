@@ -1,0 +1,10 @@
+{
+  "answer": "small",
+  "grader": 1,
+  "id": "ex:cond.else/which-block",
+  "outcome": {
+    "error": null,
+    "stdout": "small\n"
+  },
+  "python": "3.14"
+}

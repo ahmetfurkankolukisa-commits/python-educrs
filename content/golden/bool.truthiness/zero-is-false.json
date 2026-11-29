@@ -1,0 +1,10 @@
+{
+  "answer": "No apples.",
+  "grader": 1,
+  "id": "ex:bool.truthiness/zero-is-false",
+  "outcome": {
+    "error": null,
+    "stdout": "No apples.\n"
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,27 @@
+{
+  "answer": "<=",
+  "grader": 1,
+  "id": "ex:bool.chained-compare/fill-between",
+  "outcomes": {
+    "<=": {
+      "error": null,
+      "stdout": "Valid level\n"
+    },
+    "=": {
+      "error": {
+        "lineno": 2,
+        "message": "invalid syntax",
+        "offset": 15,
+        "text": "if 1 <= level = 10:",
+        "traceback": "  File \"/main.py\", line 2\n    if 1 <= level = 10:\n                  ^\nSyntaxError: invalid syntax\n",
+        "type": "SyntaxError"
+      },
+      "stdout": ""
+    },
+    ">=": {
+      "error": null,
+      "stdout": "Not a level\n"
+    }
+  },
+  "python": "3.14"
+}

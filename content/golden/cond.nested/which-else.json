@@ -1,0 +1,10 @@
+{
+  "answer": "end",
+  "grader": 1,
+  "id": "ex:cond.nested/which-else",
+  "outcome": {
+    "error": null,
+    "stdout": "end\n"
+  },
+  "python": "3.14"
+}

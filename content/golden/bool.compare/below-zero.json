@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:bool.compare/below-zero",
+  "misconceptions": {
+    "mc.quoted-name": {
+      "error": null,
+      "failed": {
+        "actual": "temperature < 0\n",
+        "error": null,
+        "expected": "True\n",
+        "inputs": {
+          "temperature": -5
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.quoted-name",
+        "message": "With quotes, the comparison is just text, and Python prints it as it is. Remove the quotes so Python works out `True` or `False`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 0,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "True\n",
+      "inputs": {
+        "temperature": -5
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 9
+  }
+}

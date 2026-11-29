@@ -1,0 +1,63 @@
+{
+  "grader": 1,
+  "id": "ex:blocks.indentation/pay-only-if",
+  "misconceptions": {
+    "mc.indentation-cosmetic": {
+      "error": null,
+      "failed": {
+        "actual": "Coins left: -1\n",
+        "error": null,
+        "expected": "Coins left: 99\n",
+        "inputs": {
+          "coins": 99
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.indentation-cosmetic",
+        "message": "`coins = coins - 100` has no spaces in front, so it runs every time. Give it 4 spaces, so it belongs to the `if` block."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 2,
+      "tests_total": 10
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 10,
+    "tests_total": 10
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "Coins left: -1\n",
+      "error": null,
+      "expected": "Coins left: 99\n",
+      "inputs": {
+        "coins": 99
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.indentation-cosmetic",
+      "message": "`coins = coins - 100` has no spaces in front, so it runs every time. Give it 4 spaces, so it belongs to the `if` block."
+    },
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 2,
+    "tests_total": 10
+  }
+}

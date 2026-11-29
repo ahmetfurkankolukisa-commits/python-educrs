@@ -1,0 +1,17 @@
+{
+  "answer": "Error",
+  "grader": 1,
+  "id": "ex:blocks.indentation/unexpected-indent",
+  "outcome": {
+    "error": {
+      "lineno": 2,
+      "message": "unexpected indent",
+      "offset": 4,
+      "text": "    print(\"End\")",
+      "traceback": "  File \"/main.py\", line 2\n    print(\"End\")\nIndentationError: unexpected indent\n",
+      "type": "IndentationError"
+    },
+    "stdout": ""
+  },
+  "python": "3.14"
+}

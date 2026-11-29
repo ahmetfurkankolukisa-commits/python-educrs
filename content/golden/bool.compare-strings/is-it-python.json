@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:bool.compare-strings/is-it-python",
+  "misconceptions": {
+    "mc.quoted-name": {
+      "error": null,
+      "failed": {
+        "actual": "False\n",
+        "error": null,
+        "expected": "True\n",
+        "inputs": {
+          "word": "Python"
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.quoted-name",
+        "message": "With quotes, `\"word\"` is just the text word, not the variable. Remove the quotes around `word` to use the value stored in it."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 8,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "True\n",
+      "inputs": {
+        "word": "Python"
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 9
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "answer": "True",
+  "grader": 1,
+  "id": "ex:bool.values/capital-t",
+  "outcomes": {
+    "\"True\"": {
+      "error": null,
+      "stdout": "<class 'str'>\n"
+    },
+    "True": {
+      "error": null,
+      "stdout": "<class 'bool'>\n"
+    },
+    "true": {
+      "error": {
+        "lineno": 1,
+        "message": "name 'true' is not defined",
+        "name": "true",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 1, in <module>\nNameError: name 'true' is not defined. Did you mean: 'True'?\n",
+        "type": "NameError"
+      },
+      "stdout": ""
+    }
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,20 @@
+{
+  "answer": "\"\"",
+  "grader": 1,
+  "id": "ex:bool.truthiness/fill-empty",
+  "outcomes": {
+    "\" \"": {
+      "error": null,
+      "stdout": "You have a message.\n"
+    },
+    "\"\"": {
+      "error": null,
+      "stdout": "Inbox empty.\n"
+    },
+    "\"0\"": {
+      "error": null,
+      "stdout": "You have a message.\n"
+    }
+  },
+  "python": "3.14"
+}

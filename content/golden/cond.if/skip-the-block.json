@@ -1,0 +1,10 @@
+{
+  "answer": "Game over",
+  "grader": 1,
+  "id": "ex:cond.if/skip-the-block",
+  "outcome": {
+    "error": null,
+    "stdout": "Game over\n"
+  },
+  "python": "3.14"
+}

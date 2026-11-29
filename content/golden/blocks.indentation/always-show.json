@@ -1,0 +1,63 @@
+{
+  "grader": 1,
+  "id": "ex:blocks.indentation/always-show",
+  "misconceptions": {
+    "mc.indentation-cosmetic": {
+      "error": null,
+      "failed": {
+        "actual": "",
+        "error": null,
+        "expected": "Your score: 3\n",
+        "inputs": {
+          "score": 3
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.indentation-cosmetic",
+        "message": "`print(\"Your score:\", score)` has 4 spaces in front, so it is inside the `if` block. Remove the spaces, so it runs every time."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 6,
+      "tests_total": 10
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 10,
+    "tests_total": 10
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "Your score: 3\n",
+      "inputs": {
+        "score": 3
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.indentation-cosmetic",
+      "message": "`print(\"Your score:\", score)` has 4 spaces in front, so it is inside the `if` block. Remove the spaces, so it runs every time."
+    },
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 6,
+    "tests_total": 10
+  }
+}
