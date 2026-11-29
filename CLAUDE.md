@@ -3,16 +3,30 @@
 ## Communication
 - Talk to the user in **Turkish**. Plan documents in `docs/` are Turkish; code, identifiers, UI strings and course content are **English**.
 - The user wants everything planned and re-verified before coding ("algoritma haritaları"). Update `docs/00-MASTER-PLAN.md` (bump version + changelog line) when a decision changes.
+- **Merging** (owner's decision 1a, plan v0.36): the agent merges a PR into `main` itself once every GitHub CI job of its head is green (today 6: `checks`, 4× E2E, stories; the two Cloudflare "Workers Builds" checks fail on every PR for a dashboard reason and do not count) and every review finding that would mislead a learner is fixed. Afterwards it checks the live site and reports.
+- **Content** (3a): a module goes live once the content pipeline's checks pass and two independent review agents (pedagogy/correctness; feedback/tests) have reviewed it. The owner reviews on the live site (early access, `noindex`). The "5-person test" of F12+ is not a merge condition.
 
 ## Commands
 - `pnpm run check` — everything CI runs. Needs `pnpm exec playwright install chromium firefox webkit` once.
 - `pnpm test` (vitest), `pnpm typecheck` (in `apps/web` it is `astro check` **and** `svelte-check`: `astro check` alone skips `.svelte` files), `pnpm lint:deps`, `pnpm test:boundaries`, `pnpm test:concepts`, `pnpm test:parity`, `pnpm budget`.
 - `pnpm build:e2e && pnpm e2e` — e2e against built sites with the real `_headers`. CI runs one job per Playwright project (`pnpm e2e --project=<name>`); `pnpm lint:ci` fails unless the job list in `.github/workflows/ci.yml` equals the projects in `playwright.config.ts` — add a project to both.
-- `pnpm build:e2e && pnpm lighthouse [--runs 3]` — Lighthouse (mobile profile) on home, path, settings and a lesson; fails below 90. Not in CI on purpose: the score is a simulation and varies with the machine (docs/05-f3-mvp0.md §17.16, §17.19). Run it after work that touches the UI.
+- `pnpm build:e2e && pnpm lighthouse [--runs 3]` — Lighthouse (mobile profile) on home, path, settings and a lesson; fails below 90. Not in CI on purpose: the score is a simulation and varies with the machine (docs/05-f3-mvp0.md §17.16, §17.19). The integrator runs it once per UI pull request (`--runs 3` only when a page is near 90).
 - `pnpm a11y:stories` — builds Storybook (`packages/ui`) and axe-scans every story in all 3 themes; it plants violations (light DOM + editor shadow root) each run and fails if axe misses them. New UI components ship with stories.
 - `pnpm docs:concepts` regenerates `docs/01-concept-graph.md` from `content/concepts.toml`. Never hand-edit the generated doc.
 - `pnpm content` regenerates `content/build/exercises.json` and `content/golden/**` by running every exercise in Pyodide (the browser's Python). Never hand-edit them; `pnpm test:content` fails if they are stale. While writing content, `python3 tools/content/pipeline.py --check --readability` validates without writing and prints each lesson's reading ease. A concept with a lesson needs ≥ 5 exercises, must teach its catalog misconceptions, and must read at Flesch ≥ 70 with sentences ≤ 25 words (docs/05-f3-mvp0.md §16.4). Read the generated wrong-tile/starter feedback before shipping: the explainer can be misleading for a given template (§16.7). Never run `tools/content/pipeline.py` WITHOUT `--check` under a CPython whose minor version differs from Pyodide's — it would write mismatching files.
 - One grader + explainer for browser and CI: `packages/grader/educrs_grader.py`, `educrs_explain.py`. Explainer rules look at structure (type, lineno, source, assigned names), never at exception messages; every rule needs a triggering program in `tools/tests/test_explain.py` and an `explain.<id>` message in `packages/i18n/locales/en.json` (tests enforce both). Expected output is never hand-written (it comes from running the solution); reference programs run before learner code.
+
+## Process (owner's decision 4a, plan v0.36; details in `docs/plans/README.md`)
+- **Verification tiers** — pick the highest one a change touches:
+  - (a) docs only: no local checks.
+  - (b) content only (`content/en/**`): `python3 tools/content/pipeline.py --check --readability`, `pnpm content`, `pnpm test:content`, `pnpm test:concepts`, `pnpm test`, and read the generated wrong-tile/starter feedback (§16.7).
+  - (c) small UI/logic: `pnpm typecheck && pnpm test && pnpm lint:deps` (+ `pnpm build && pnpm budget`); new or changed e2e spec files on all four projects; the full e2e and Storybook scan run in CI.
+  - (d) risky — `apps/run`, CSP/`_headers`, `packages/store`, the event schema, reward rules, grader/explainer, a new gate, first paint: targeted tests + one full `pnpm run check` by the integrator per PR + break-to-prove.
+- **Break-to-prove** only in tier (d) and for property tests. Elsewhere a new test must have been seen red once against the unfixed code. The full screenshot tour only in a "visual pass".
+- **One work package = one git worktree + one writer + one pull request.** Its map is `docs/plans/<id>.md` (Turkish), the PR's first commit.
+- **Integrator-owned files**: only the integrator (the session in the main checkout) writes `docs/00-MASTER-PLAN.md`, `docs/05-f3-mvp0.md`, `CLAUDE.md`, `CONTRIBUTING.md` and `content/concepts.toml`. A package that changes a decision gets its decision line into the master plan before its code.
+- **Writer worktrees** never run full e2e, `pnpm a11y:stories`, `pnpm lighthouse` or `pnpm run check` (the ports are fixed and shared); at most one worktree at a time runs its own spec files.
+- **Content line** (2a): M3, M5, then M6, M4 … run in parallel now, without waiting for the F3 owner review (`docs/06-f3-review.md`) or F4–F11. Accepted risk: if that review changes the lesson format, new modules get reworked.
 
 ## Non-negotiables
 - **Sandbox** (`apps/run`) must stay a different *site* from the app (`python-educrs-run.<account>.workers.dev`; workers.dev is on the PSL), CSP without `'unsafe-eval'`, `connect-src 'self'`, `frame-ancestors` = app origin only. Grading always runs in a fresh worker.
