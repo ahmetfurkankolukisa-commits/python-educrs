@@ -1,0 +1,13 @@
+id = "ex:loops.loop-condition/count-outside-if"
+concept = "loops.loop-condition"
+type = "predict-output"
+difficulty = "medium"
+title = "Inside the if, or not?"
+prompt = "Look at the spaces in front of `count += 1`. What will this program print?"
+options = ["found n\nfound n\n6", "found n\nfound n\n2", "found n\n6"]
+explanation = """
+`print("found n")` is inside the `if`, so it runs only for the two `n` letters. But `count += 1` has only 4 spaces in front. It is in the loop, not in the `if`, so it runs in all 6 rounds.
+"""
+
+[option_misconceptions]
+"found n\nfound n\n2" = { id = "mc.indentation-cosmetic", message = "The spaces decide which block a line is in. `count += 1` lines up with the `if`, not with the `print` under it. So it runs in every round of the loop." }

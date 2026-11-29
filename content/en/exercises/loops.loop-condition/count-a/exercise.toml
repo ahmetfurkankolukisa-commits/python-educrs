@@ -1,0 +1,34 @@
+id = "ex:loops.loop-condition/count-a"
+concept = "loops.loop-condition"
+type = "code"
+difficulty = "medium"
+title = "Count the small a's"
+prompt = """
+Count how many times the small letter `a` appears in `word`, and print the count at the end. A capital `A` does not count.
+
+For example, when `word = "Margaret"` the program prints `2`. When `word = "Ada"` it prints `1`.
+
+Your program must work for **any** word.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word"]
+tests = [{ word = "Margaret" }, { word = "Ada" }, { word = "banana" }, { word = "hello" }]
+random = { count = 6, types = { word = "str" } }
+
+[[hints]]
+text = "Start a counter at 0 before the loop. In each round, check if the letter is `\"a\"`, and only then add 1."
+
+[[hints]]
+text = "Inside `for letter in word:` write `if letter == \"a\":`, and under it, with 8 spaces in front, `count += 1`."
+
+[[misconceptions]]
+id = "mc.indentation-cosmetic"
+program = "wrong/count-outside-if.py"
+message = "Your program counts every character. `count += 1` must be inside the `if`, with 4 more spaces in front than the `if` line."
+
+[[misconceptions]]
+id = "mc.accumulator-reset"
+program = "wrong/reset-inside.py"
+message = "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line."

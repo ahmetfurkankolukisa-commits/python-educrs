@@ -1,0 +1,34 @@
+id = "ex:loops.loop-condition/add-multiples"
+concept = "loops.loop-condition"
+type = "code"
+difficulty = "hard"
+title = "Add the threes"
+prompt = """
+Add up the numbers from 1 to `n` that can be divided by 3, and print the total at the end.
+
+For example, when `n = 10` the program prints `18`, because 3 + 6 + 9 is 18. When there is no such number, it prints `0`.
+
+Your program must work for **any** whole number.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 10 }, { n = 9 }, { n = 2 }, { n = 0 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "You need three things: a total that starts at 0, a loop over 1 to `n`, and an `if` that lets only some numbers in."
+
+[[hints]]
+text = "`total = 0`, then `for i in range(1, n + 1):`, then `if i % 3 == 0:` with `total += i` under it. Print `total` after the loop."
+
+[[misconceptions]]
+id = "mc.accumulator-reset"
+program = "wrong/reset-inside.py"
+message = "Your total starts again in every round, because `total = 0` is inside the loop. Put `total = 0` above the `for` line."
+
+[[misconceptions]]
+id = "mc.range-inclusive"
+program = "wrong/stop-at-n.py"
+message = "Your loop stops before `n`, so `n` itself is never added. Use `range(1, n + 1)`."

@@ -1,0 +1,14 @@
+id = "ex:loops.loop-condition/even-only"
+concept = "loops.loop-condition"
+type = "fill-gap"
+difficulty = "medium"
+title = "Add only the even numbers"
+prompt = "Fill the gap so the program adds up only the even numbers from 1 to 10: 2 + 4 + 6 + 8 + 10. It should print `30`."
+template = """total = 0
+for n in range(1, 11):
+    if ____:
+        total += n
+print(total)"""
+tiles = ["n % 2 == 0", "n % 2 == 1", "n == 2"]
+answer = "n % 2 == 0"
+explanation = "An even number leaves nothing over when you divide it by 2, so `n % 2 == 0` is `True` for 2, 4, 6, 8 and 10."

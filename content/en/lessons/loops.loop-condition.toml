@@ -1,0 +1,39 @@
+concept = "loops.loop-condition"
+title = "An if inside a loop"
+
+[[steps]]
+kind = "explain"
+text = """
+Put an `if` inside a loop to act only in some rounds. For example, you can count only one letter, or add up only the even numbers.
+
+The counter starts at 0 before the loop, as always. But `count += 1` goes **inside** the `if`, with 4 more spaces in front. Then it only runs in the rounds where the condition is `True`.
+"""
+example = """count = 0
+for letter in "good food":
+    if letter == "o":
+        count += 1
+print("o appears", count, "times")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.loop-condition/count-the-as"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.loop-condition/count-outside-if"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.loop-condition/even-only"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.loop-condition/count-a"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.loop-condition/fizz"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.loop-condition/add-multiples"

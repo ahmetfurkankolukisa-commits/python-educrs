@@ -1,0 +1,10 @@
+id = "ex:loops.loop-condition/count-the-as"
+concept = "loops.loop-condition"
+type = "predict-output"
+difficulty = "easy"
+title = "How many a's?"
+prompt = "What will this program print?"
+options = ["3", "6", "1"]
+explanation = """
+`count += 1` is inside the `if`, so it only runs when the letter is `a`. `"banana"` has three of them.
+"""
