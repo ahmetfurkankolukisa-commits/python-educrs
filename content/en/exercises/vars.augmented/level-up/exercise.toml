@@ -1,0 +1,27 @@
+id = "ex:vars.augmented/level-up"
+concept = "vars.augmented"
+type = "code"
+difficulty = "medium"
+title = "Level up"
+prompt = """
+A player has `points`. Use `+=` to add 10 points, and show `points`. Then use `*=` to double the points, and show them again.
+
+For example, when `points = 7`, the program shows:
+
+    17
+    34
+
+Your program must work for **any** number of points.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["points"]
+tests = [{ points = 7 }, { points = 0 }]
+random = { count = 6, types = { points = "int" } }
+
+[[hints]]
+text = "You need four lines: change, show, change, show. To double a number, multiply it by 2."
+
+[[hints]]
+text = "`points += 10`, then `print(points)`, then `points *= 2`, then `print(points)`."

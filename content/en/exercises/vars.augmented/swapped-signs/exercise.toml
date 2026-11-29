@@ -1,0 +1,8 @@
+id = "ex:vars.augmented/swapped-signs"
+concept = "vars.augmented"
+type = "predict-output"
+difficulty = "hard"
+title = "Swapped signs"
+prompt = "Look closely: this program has `=+`, not `+=`. What does it show?"
+options = ["13", "3", "10"]
+explanation = "`x =+ 3` is really `x = +3`. It gives `x` a new value, plus 3, and the old 10 is gone. So it shows `3`. In a shortcut, the sign always comes before `=`."
