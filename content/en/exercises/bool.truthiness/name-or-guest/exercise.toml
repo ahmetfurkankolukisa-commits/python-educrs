@@ -1,0 +1,26 @@
+id = "ex:bool.truthiness/name-or-guest"
+concept = "bool.truthiness"
+type = "code"
+difficulty = "medium"
+title = "Hello, guest"
+prompt = """
+The variable `name` holds some text. It may be empty. Greet the person by name. When the name is empty, greet a guest.
+
+For example, when `name = "Ada"` the program shows:
+
+    Hello, Ada
+
+When `name = ""`, it shows `Hello, guest`.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["name"]
+tests = [{ name = "Ada" }, { name = "" }, { name = "Grace Hopper" }]
+random = { count = 6, types = { name = "str" } }
+
+[[hints]]
+text = "Empty text counts as `False`. So `if name:` is `True` only when there is a name."
+
+[[hints]]
+text = "Under `if name:` write `print(\"Hello,\", name)`. Under `else:` write `print(\"Hello, guest\")`."

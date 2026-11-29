@@ -1,0 +1,42 @@
+concept = "bool.truthiness"
+title = "Truthiness"
+
+[[steps]]
+kind = "explain"
+text = """
+An `if` works with any value, not just `True` and `False`.
+
+A few values count as `False`: the number `0`, the number `0.0`, empty text `""`, and `False` itself.
+
+Every other value counts as `True`. Even `-1`, a space `" "`, and the text `"False"`!
+
+To see what a value counts as, put it inside `bool()`.
+"""
+example = """print(bool(0))
+print(bool(42))
+print(bool(""))
+print(bool("hi"))"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.truthiness/zero-is-false"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.truthiness/space-is-text"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.truthiness/bool-of-values"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.truthiness/fill-empty"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.truthiness/any-money"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.truthiness/name-or-guest"

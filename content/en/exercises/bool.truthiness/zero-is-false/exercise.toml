@@ -1,0 +1,8 @@
+id = "ex:bool.truthiness/zero-is-false"
+concept = "bool.truthiness"
+type = "predict-output"
+difficulty = "easy"
+title = "Zero apples"
+prompt = "What does this program show?"
+options = ["No apples.", "Have an apple!", "0"]
+explanation = "`apples` is `0`, and `0` counts as `False`. So Python runs the `else` block."
