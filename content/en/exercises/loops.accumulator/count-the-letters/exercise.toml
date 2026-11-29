@@ -18,12 +18,12 @@ tests = [{ word = "Ada" }, { word = "hi there" }]
 random = { count = 6, types = { word = "str" } }
 
 [[hints]]
-text = "Start a counter at 0 before the loop. Each character gives one round, so add 1 in each round."
+text = "`count` already starts at 0, above the loop. Each character gives one round, so add 1 in each round."
 
 [[hints]]
-text = "`count = 0`, then `for letter in word:` with `count += 1` inside. Print `count` after the loop."
+text = "Write `for letter in word:` with `count += 1` inside. Keep `print(count)` after the loop."
 
 [[misconceptions]]
 id = "mc.accumulator-reset"
 program = "wrong/reset-inside.py"
-message = "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line."
+message = "Your count starts again in every round, because there is a `count = 0` inside the loop. Write `count = 0` only once, above the `for` line."

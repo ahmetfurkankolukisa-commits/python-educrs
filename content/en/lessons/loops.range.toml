@@ -26,7 +26,7 @@ kind = "explain"
 text = """
 A third number sets the **step**: how much to add each time. `range(0, 10, 2)` gives 0, 2, 4, 6 and 8.
 
-Each round, the loop variable gets the next number from `range`. If you change the variable inside the block, the change only lasts until the end of that round.
+Each round, the loop variable gets the next number from `range`. You can change the variable inside the block, but that does not change the next round. It still gets the next number from `range`.
 """
 example = """for n in range(0, 10, 2):
     print(n, end=" ")"""

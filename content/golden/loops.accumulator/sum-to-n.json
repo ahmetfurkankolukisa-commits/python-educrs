@@ -16,7 +16,7 @@
       "kind": "program-with-inputs",
       "misconception": {
         "id": "mc.accumulator-reset",
-        "message": "Your total starts again in every round, because there is a `total = 0` inside the loop. Keep only the one above the `for` line."
+        "message": "Your total starts again in every round, because there is a `total = 0` inside the loop. Write `total = 0` only once, above the `for` line."
       },
       "passed": false,
       "problem": "wrong-output",

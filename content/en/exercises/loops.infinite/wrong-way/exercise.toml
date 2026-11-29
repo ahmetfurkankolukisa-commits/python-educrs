@@ -6,7 +6,7 @@ title = "Counting down in twos"
 prompt = """
 This loop counts down in twos and stops at 0. With `n = 6` it works: it prints 6, 4 and 2. But with `n = 7` it prints 7, 5, 3, 1, -1 ... and only the safety stop ends it.
 
-Change the condition so the loop stops for **every** number. It should print only numbers above 0, and then `Done`.
+Change the condition so the loop stops for **every** number. It should print only numbers above 0, and then `Done`. Then remove the safety stop: the lines with `rounds` and the `break`.
 
 For example, when `n = 7` the program should print:
 

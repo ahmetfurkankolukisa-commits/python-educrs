@@ -16,7 +16,7 @@
       "kind": "program-with-inputs",
       "misconception": {
         "id": "mc.accumulator-reset",
-        "message": "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line."
+        "message": "Your count starts again in every round, because there is a `count = 0` inside the loop. Write `count = 0` only once, above the `for` line."
       },
       "passed": false,
       "problem": "wrong-output",

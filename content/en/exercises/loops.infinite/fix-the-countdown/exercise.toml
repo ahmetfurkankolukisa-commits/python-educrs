@@ -6,7 +6,7 @@ title = "Fix the countdown"
 prompt = """
 This countdown should print `n`, then each number below it down to 1, and then `Liftoff!`. But the loop never ends. Only the safety stop ends it after 100 rounds.
 
-Find the missing line and add it. You can keep the safety stop or remove it.
+Find the missing line and add it. Then remove the safety stop: the lines with `rounds` and the `break`. The loop ends by itself now.
 
 For example, when `n = 3` the program should print:
 

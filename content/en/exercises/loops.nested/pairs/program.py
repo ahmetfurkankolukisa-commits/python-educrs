@@ -1,3 +1,3 @@
-for a in "ab":
-    for b in "12":
-        print(a + b)
+for letter in "ab":
+    for digit in "12":
+        print(letter + digit)

@@ -6,7 +6,7 @@ title = "Add up to n"
 prompt = """
 Add up all the whole numbers from 1 to `n`, and print the total once, at the end.
 
-For example, when `n = 4` the program prints `10`, because 1 + 2 + 3 + 4 is 10. When `n` is 0 or less, it prints `0`.
+For example, when `n = 4` the program prints `10`, because `1 + 2 + 3 + 4` is `10`. When `n` is 0 or less, it prints `0`.
 
 Your program must work for **any** whole number.
 """
@@ -18,7 +18,7 @@ tests = [{ n = 4 }, { n = 1 }, { n = 0 }]
 random = { count = 6, types = { n = "int" } }
 
 [[hints]]
-text = "`total` starts at 0 before the loop. In each round, add the number of that round to it."
+text = "`total` already starts at 0, above the loop. In each round, add the number of that round to it."
 
 [[hints]]
 text = "Write `for i in range(1, n + 1):` and, inside it, `total += i`. Keep `print(total)` after the loop."
@@ -26,7 +26,7 @@ text = "Write `for i in range(1, n + 1):` and, inside it, `total += i`. Keep `pr
 [[misconceptions]]
 id = "mc.accumulator-reset"
 program = "wrong/reset-inside.py"
-message = "Your total starts again in every round, because there is a `total = 0` inside the loop. Keep only the one above the `for` line."
+message = "Your total starts again in every round, because there is a `total = 0` inside the loop. Write `total = 0` only once, above the `for` line."
 
 [[misconceptions]]
 id = "mc.range-inclusive"

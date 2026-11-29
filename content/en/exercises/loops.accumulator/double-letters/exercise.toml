@@ -20,7 +20,7 @@ tests = [{ word = "Ada" }, { word = "hi there" }]
 random = { count = 6, types = { word = "str" } }
 
 [[hints]]
-text = "`result` starts as the empty string `\"\"`, before the loop. In each round, add the letter two times."
+text = "`result` already starts as the empty string `\"\"`, above the loop. In each round, add the letter two times."
 
 [[hints]]
 text = "Inside `for letter in word:` write `result += letter + letter`. Print `result` after the loop."
@@ -28,4 +28,4 @@ text = "Inside `for letter in word:` write `result += letter + letter`. Print `r
 [[misconceptions]]
 id = "mc.accumulator-reset"
 program = "wrong/reset-inside.py"
-message = "Only the last letter is left, because `result = \"\"` is inside the loop and empties it in every round. Put `result = \"\"` above the `for` line."
+message = "Only the last letter is left, because there is a `result = \"\"` inside the loop. It empties `result` in every round. Write `result = \"\"` only once, above the `for` line."

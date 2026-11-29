@@ -16,7 +16,7 @@
       "kind": "program-with-inputs",
       "misconception": {
         "id": "mc.accumulator-reset",
-        "message": "Only the last letter is left, because `result = \"\"` is inside the loop and empties it in every round. Put `result = \"\"` above the `for` line."
+        "message": "Only the last letter is left, because there is a `result = \"\"` inside the loop. It empties `result` in every round. Write `result = \"\"` only once, above the `for` line."
       },
       "passed": false,
       "problem": "wrong-output",

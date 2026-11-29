@@ -20,16 +20,8 @@ while n != 10:
     n += 3            # 3, 6, 9, 12 ... n is never 10
 ```
 
-If your program never ends, **Check** stops it and tells you that it did not finish. Then look at the loop and ask: what should make it stop?
+If you press **Run** and your program does not end, press **Stop**. If your program never ends, **Check** stops it and tells you that it did not finish. Then look at the loop and ask: what should make it stop?
 """
-
-[[steps]]
-kind = "exercise"
-id = "ex:loops.infinite/safety-stop"
-
-[[steps]]
-kind = "exercise"
-id = "ex:loops.infinite/jumps-over"
 
 [[steps]]
 kind = "explain"
@@ -49,6 +41,14 @@ print("Done")"""
 [[steps]]
 kind = "exercise"
 id = "ex:loops.infinite/true-and-break"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/safety-stop"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/jumps-over"
 
 [[steps]]
 kind = "exercise"

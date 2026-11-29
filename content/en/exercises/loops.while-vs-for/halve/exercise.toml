@@ -29,4 +29,4 @@ random = { count = 6, types = { n = "int" } }
 text = "The loop goes on while `n` is more than 1. In each round, print `n` and then make it half as big."
 
 [[hints]]
-text = "Inside `while n > 1:` write `print(n)` and `n //= 2`. After the loop, `print(n)` shows the last value."
+text = "Inside `while n > 1:` write `print(n)` and `n = n // 2`. After the loop, `print(n)` shows the last value."
