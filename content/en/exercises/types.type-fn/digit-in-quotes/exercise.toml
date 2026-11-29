@@ -1,0 +1,8 @@
+id = "ex:types.type-fn/digit-in-quotes"
+concept = "types.type-fn"
+type = "predict-output"
+difficulty = "easy"
+title = "A digit in quotes"
+prompt = "Look at the quotes. What does this program show?"
+options = ["<class 'str'>", "<class 'int'>", "7"]
+explanation = "Anything in quotes is text, even a digit. So the type of `\"7\"` is `str`."

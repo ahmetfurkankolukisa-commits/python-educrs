@@ -1,0 +1,11 @@
+id = "ex:types.type-fn/after-division"
+concept = "types.type-fn"
+type = "predict-output"
+difficulty = "medium"
+title = "After a division"
+prompt = "Six divided by two is three. What type is the answer?"
+options = ["<class 'float'>", "<class 'int'>", "<class 'str'>"]
+explanation = "`/` always gives a float, so `6 / 2` is `3.0`. Its type is `float`."
+
+[option_misconceptions]
+"<class 'int'>" = { id = "mc.int-division", message = "`/` always gives a float, even when the answer is whole. `6 / 2` is `3.0`, so its type is `float`." }
