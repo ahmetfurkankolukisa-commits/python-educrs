@@ -1,0 +1,10 @@
+id = "ex:loops.nested/how-many-times"
+concept = "loops.nested"
+type = "predict-output"
+difficulty = "easy"
+title = "How many rounds?"
+prompt = "What will this program print?"
+options = ["6", "5", "3"]
+explanation = """
+The outer loop has 2 rounds. In each of them, the inner loop has 3 rounds. So `count += 1` runs 2 × 3 = 6 times.
+"""

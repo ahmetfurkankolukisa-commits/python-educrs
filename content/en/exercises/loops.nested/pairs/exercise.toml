@@ -1,0 +1,10 @@
+id = "ex:loops.nested/pairs"
+concept = "loops.nested"
+type = "predict-output"
+difficulty = "medium"
+title = "Letters and digits"
+prompt = "What will this program print?"
+options = ["a1\na2\nb1\nb2", "a1\nb2", "a1\nb1\na2\nb2"]
+explanation = """
+First `a` is `"a"`, and the inner loop runs fully: `a1`, `a2`. Then `a` is `"b"`, and the inner loop runs again: `b1`, `b2`.
+"""

@@ -1,0 +1,34 @@
+id = "ex:loops.nested/staircase"
+concept = "loops.nested"
+type = "code"
+difficulty = "hard"
+title = "Staircase"
+prompt = """
+Draw a staircase of stars with `steps` rows. The first row has 1 star, the second row has 2 stars, and so on.
+
+For example, when `steps = 4` the program prints:
+
+    *
+    **
+    ***
+    ****
+
+Your program must work for **any** whole number. When `steps` is 0 or less, it prints nothing.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["steps"]
+tests = [{ steps = 4 }, { steps = 1 }, { steps = 0 }]
+random = { count = 6, types = { steps = "int" } }
+
+[[hints]]
+text = "The outer loop counts the rows from 1 to `steps`. In row number `i`, the inner loop prints `i` stars."
+
+[[hints]]
+text = "Write `for i in range(1, steps + 1):`, and inside it `for j in range(i):` with `print(\"*\", end=\"\")`. End each row with `print()`."
+
+[[misconceptions]]
+id = "mc.range-inclusive"
+program = "wrong/one-row-short.py"
+message = "Your staircase is one row short. `range(1, steps)` stops before `steps`, so use `range(1, steps + 1)`."

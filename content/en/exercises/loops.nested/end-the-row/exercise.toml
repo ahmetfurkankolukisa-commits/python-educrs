@@ -1,0 +1,13 @@
+id = "ex:loops.nested/end-the-row"
+concept = "loops.nested"
+type = "fill-gap"
+difficulty = "medium"
+title = "End the row"
+prompt = "Fill the gap so the program draws 3 rows with 4 stars in each row."
+template = """for row in range(3):
+    for col in range(4):
+        print("*", end="")
+    ____"""
+tiles = ["print()", 'print("*")', 'print(end="")']
+answer = "print()"
+explanation = "The inner loop prints 4 stars on one line. Then `print()` prints nothing but a new line, so the next row starts below."

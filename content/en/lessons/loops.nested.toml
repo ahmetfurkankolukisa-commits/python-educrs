@@ -1,0 +1,49 @@
+concept = "loops.nested"
+title = "A loop inside a loop"
+
+[[steps]]
+kind = "explain"
+text = """
+A loop can have another loop in its block. This is called a **nested loop**.
+
+For each round of the outer loop, the inner loop runs all of its rounds. So 2 rounds outside and 3 rounds inside make 6 rounds in all. Give the two loops different variable names, such as `row` and `col`.
+"""
+example = """for row in range(1, 3):
+    for col in range(1, 4):
+        print(row, col)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.nested/how-many-times"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.nested/pairs"
+
+[[steps]]
+kind = "explain"
+text = """
+To draw a grid, print one row on a single line with `end=""`. After the inner loop, a plain `print()` starts a new line. It lines up with the inner `for`, so it runs once per row.
+
+A `break` in the inner loop ends only the inner loop. The outer loop goes on with its next round.
+"""
+example = """for row in range(3):
+    for col in range(5):
+        print("*", end="")
+    print()"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.nested/end-the-row"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.nested/break-inner"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.nested/rectangle"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.nested/staircase"

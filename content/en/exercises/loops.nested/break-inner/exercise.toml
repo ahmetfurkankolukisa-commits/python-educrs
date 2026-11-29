@@ -1,0 +1,10 @@
+id = "ex:loops.nested/break-inner"
+concept = "loops.nested"
+type = "predict-output"
+difficulty = "hard"
+title = "Which loop does break end?"
+prompt = "The `break` is in the inner loop. What will this program print?"
+options = ["0 0\nend", "0 0\n1 0\n2 0\nend", "0 0\n0 2\n1 0\n1 2\n2 0\n2 2\nend"]
+explanation = """
+When `col` is 1, `break` ends the **inner** loop only. The outer loop goes on with the next `row`. So each row prints only `col` 0.
+"""

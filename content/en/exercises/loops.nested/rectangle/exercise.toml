@@ -1,0 +1,38 @@
+id = "ex:loops.nested/rectangle"
+concept = "loops.nested"
+type = "code"
+difficulty = "medium"
+title = "Draw a rectangle"
+prompt = """
+Draw a rectangle of `#` signs. It has `height` rows, and each row has `width` signs.
+
+For example, when `width = 4` and `height = 3` the program prints:
+
+    ####
+    ####
+    ####
+
+Your program must work for **any** width and height.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["width", "height"]
+tests = [
+    { width = 4, height = 3 },
+    { width = 1, height = 1 },
+    { width = 6, height = 2 },
+    { width = 2, height = 5 },
+    { width = 3, height = 0 },
+]
+
+[[hints]]
+text = "The outer loop goes over the rows, `height` times. The inner loop prints the signs of one row, `width` times."
+
+[[hints]]
+text = "Inside `for row in range(height):` put `for col in range(width):` with `print(\"#\", end=\"\")`. After the inner loop, add `print()`."
+
+[[misconceptions]]
+id = "mc.indentation-cosmetic"
+program = "wrong/print-inside.py"
+message = "Every `#` is on its own line, because `print()` is inside the inner loop. Move `print()` 4 spaces to the left, so it lines up with the inner `for`."
