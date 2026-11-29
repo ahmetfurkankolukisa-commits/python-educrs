@@ -1,0 +1,31 @@
+id = "ex:bool.compare-strings/is-it-python"
+concept = "bool.compare-strings"
+type = "code"
+difficulty = "easy"
+title = "Is it Python?"
+prompt = """
+The variable `word` holds some text. Print `True` when it is exactly `Python`, with a capital P. Print `False` when it is not.
+
+For example, when `word = "Python"` the program shows:
+
+    True
+
+Your program must work for **any** word.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word"]
+tests = [{ word = "Python" }, { word = "python" }, { word = "Python " }]
+random = { count = 6, types = { word = "str" } }
+
+[[hints]]
+text = "Compare `word` with the text `\"Python\"`. Which sign asks if two values are equal?"
+
+[[hints]]
+text = "Print the comparison: `print(word == \"Python\")`."
+
+[[misconceptions]]
+id = "mc.quoted-name"
+program = "wrong/quoted-name.py"
+message = "With quotes, `\"word\"` is just the text word, not the variable. Remove the quotes around `word` to use the value stored in it."

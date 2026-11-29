@@ -1,0 +1,8 @@
+id = "ex:bool.compare-strings/alphabet-order"
+concept = "bool.compare-strings"
+type = "predict-output"
+difficulty = "easy"
+title = "Alphabet order"
+prompt = "What does this program show?"
+options = ["True\nFalse", "False\nTrue", "True\nTrue"]
+explanation = "`<` asks: does this text come first in the alphabet? \"ant\" comes before \"bee\", so that is `True`. \"zebra\" comes after \"apple\", so that is `False`."

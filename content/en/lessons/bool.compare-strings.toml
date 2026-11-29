@@ -1,0 +1,40 @@
+concept = "bool.compare-strings"
+title = "Comparing strings"
+
+[[steps]]
+kind = "explain"
+text = """
+You can compare text too. With `==`, two pieces of text are equal only when they are **exactly** the same.
+Capital letters matter, and so do spaces.
+
+With `<` and `>`, Python compares text in alphabet order, one letter at a time.
+But there is a catch: all capital letters come **before** all small letters.
+"""
+example = """print("cat" == "cat")
+print("cat" == "Cat")
+print("apple" < "banana")
+print("Zoo" < "apple")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare-strings/capital-matters"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare-strings/alphabet-order"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare-strings/capitals-first"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare-strings/same-text"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare-strings/is-it-python"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare-strings/which-comes-first"

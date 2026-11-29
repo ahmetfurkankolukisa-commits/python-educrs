@@ -1,0 +1,26 @@
+id = "ex:bool.compare-strings/which-comes-first"
+concept = "bool.compare-strings"
+type = "code"
+difficulty = "medium"
+title = "Which comes first?"
+prompt = """
+The variables `first` and `second` hold two words. Print `True` when `first` comes before `second` in Python's order. Print `False` when it does not.
+
+For example, when `first = "apple"` and `second = "banana"` the program shows:
+
+    True
+
+Your program must work for **any** two words.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["first", "second"]
+tests = [{ first = "apple", second = "banana" }, { first = "pear", second = "Pear" }, { first = "cat", second = "cat" }]
+random = { count = 6, types = { first = "str", second = "str" } }
+
+[[hints]]
+text = "Comes before means less than. Which sign is that?"
+
+[[hints]]
+text = "Print the comparison: `print(first < second)`."
