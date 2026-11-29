@@ -1,0 +1,26 @@
+id = "ex:cond.nested/sign-and-parity"
+concept = "cond.nested"
+type = "code"
+difficulty = "medium"
+title = "Positive and even?"
+prompt = """
+The variable `n` holds a whole number. When `n` is more than 0, check if it is even or odd. Print `positive and even` or `positive and odd`.
+
+When `n` is 0 or less, print `not positive`.
+
+For example, when `n = 7` the program shows:
+
+    positive and odd
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 7 }, { n = 4 }, { n = 0 }, { n = -3 }, { n = -4 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "Start with `if n > 0:`. Inside its block, put a second `if` that checks `n % 2 == 0`."
+
+[[hints]]
+text = "The inner `if` and its `else` need 4 spaces, and their `print` lines need 8. The outer `else:` has no spaces and prints `not positive`."

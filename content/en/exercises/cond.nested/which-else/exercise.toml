@@ -1,0 +1,11 @@
+id = "ex:cond.nested/which-else"
+concept = "cond.nested"
+type = "predict-output"
+difficulty = "hard"
+title = "Whose else is it?"
+prompt = "What does this program show? Look at where the `else` lines up."
+options = ["end", "not positive\nend", "big\nend"]
+explanation = "The `else` lines up with `if x > 0`, so it belongs to that `if`. `x > 0` is `True`, so the `else` is skipped. The inner `x > 10` is `False`, so only `end` shows."
+
+[option_misconceptions]
+"not positive\nend" = { id = "mc.indentation-cosmetic", message = "The spaces decide where the `else` belongs. It lines up with `if x > 0`, not with `if x > 10`. And `x > 0` is `True`, so this `else` is skipped." }

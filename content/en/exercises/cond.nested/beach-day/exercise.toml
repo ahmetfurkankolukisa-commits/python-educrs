@@ -1,0 +1,32 @@
+id = "ex:cond.nested/beach-day"
+concept = "cond.nested"
+type = "code"
+difficulty = "hard"
+title = "Beach day"
+prompt = """
+When it is warmer than 20 degrees, the program should say `Warm but wet.` if it rains, and `Beach day!` if it doesn't.
+When it is 20 or colder, it should show nothing.
+
+One line is in the wrong place. Fix it by changing the spaces only.
+
+For example, when `temperature = 25` and `raining = False` the program shows:
+
+    Beach day!
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["temperature", "raining"]
+tests = [{ temperature = 25, raining = false }, { temperature = 25, raining = true }, { temperature = 15, raining = false }, { temperature = 20, raining = true }]
+random = { count = 6, types = { temperature = "int", raining = "bool" } }
+
+[[hints]]
+text = "Look at the `else`. Which `if` does it line up with now? Which one should it belong to?"
+
+[[hints]]
+text = "Move the `else` 4 spaces to the right, so it lines up with `if raining:`. Its `print` line then needs 8 spaces."
+
+[[misconceptions]]
+id = "mc.indentation-cosmetic"
+program = "wrong/outer-else.py"
+message = "This `else` lines up with `if temperature > 20`, so it runs when it is cold. Move it 4 spaces to the right, so it belongs to `if raining:`."

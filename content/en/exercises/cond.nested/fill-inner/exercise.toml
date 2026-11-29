@@ -1,0 +1,18 @@
+id = "ex:cond.nested/fill-inner"
+concept = "cond.nested"
+type = "fill-gap"
+difficulty = "medium"
+title = "Under 18"
+prompt = "Fill the gap so a child who comes with an adult sees `You can come in.`"
+template = """age = 12
+with_adult = True
+if age < 18:
+    ____ with_adult:
+        print("You can come in.")
+    else:
+        print("Come back with an adult.")
+else:
+    print("Welcome!")"""
+tiles = ["if", "if not", "elif"]
+answer = "if"
+explanation = "The inner `if` checks `with_adult` only for people under 18. It is `True`, so the program shows `You can come in.`"
