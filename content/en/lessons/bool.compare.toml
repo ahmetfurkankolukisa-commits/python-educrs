@@ -1,0 +1,44 @@
+concept = "bool.compare"
+title = "Comparisons"
+
+[[steps]]
+kind = "explain"
+text = """
+A comparison asks a question about two values. The answer is `True` or `False`.
+
+`==` means equal to. `!=` means not equal to.
+
+`<` means less than. `>` means more than.
+
+`<=` means less than or equal to. `>=` means more than or equal to.
+
+Careful: one `=` gives a variable a value. Two, `==`, compare.
+"""
+example = """age = 15
+print(age > 12)
+print(age == 18)
+print(age != 18)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare/greater-than"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare/at-least"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare/number-or-text"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare/two-equals"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare/below-zero"
+
+[[steps]]
+kind = "exercise"
+id = "ex:bool.compare/fix-the-compare"

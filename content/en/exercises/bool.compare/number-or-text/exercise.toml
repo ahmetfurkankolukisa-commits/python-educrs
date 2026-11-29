@@ -1,0 +1,8 @@
+id = "ex:bool.compare/number-or-text"
+concept = "bool.compare"
+type = "predict-output"
+difficulty = "medium"
+title = "A number and some text"
+prompt = "What does this program show?"
+options = ["True", "False"]
+explanation = "`5` is a number and `\"5\"` is text. Values of different types are not equal, so `==` gives `False`."

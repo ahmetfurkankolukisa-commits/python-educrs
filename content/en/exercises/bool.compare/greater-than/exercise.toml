@@ -1,0 +1,8 @@
+id = "ex:bool.compare/greater-than"
+concept = "bool.compare"
+type = "predict-output"
+difficulty = "easy"
+title = "More or less"
+prompt = "What does this program show?"
+options = ["True\nFalse", "False\nTrue", "7\n3"]
+explanation = "7 is more than 3, so `7 > 3` is `True`. 7 is not less than 3, so `7 < 3` is `False`."

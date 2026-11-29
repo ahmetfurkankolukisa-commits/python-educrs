@@ -1,0 +1,31 @@
+id = "ex:bool.compare/below-zero"
+concept = "bool.compare"
+type = "code"
+difficulty = "easy"
+title = "Below zero?"
+prompt = """
+The variable `temperature` holds a whole number. Print `True` when it is below zero, and `False` when it is not.
+
+For example, when `temperature = -5` the program shows:
+
+    True
+
+Use a comparison. Your program must work for **any** temperature.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["temperature"]
+tests = [{ temperature = -5 }, { temperature = 0 }, { temperature = 12 }]
+random = { count = 6, types = { temperature = "int" } }
+
+[[hints]]
+text = "Below zero means less than `0`. Which sign means less than?"
+
+[[hints]]
+text = "Print the comparison itself: `print(temperature < 0)`."
+
+[[misconceptions]]
+id = "mc.quoted-name"
+program = "wrong/quoted.py"
+message = "With quotes, the comparison is just text, and Python prints it as it is. Remove the quotes so Python works out `True` or `False`."

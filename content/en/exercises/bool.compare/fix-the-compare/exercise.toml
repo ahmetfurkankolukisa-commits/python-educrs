@@ -1,0 +1,31 @@
+id = "ex:bool.compare/fix-the-compare"
+concept = "bool.compare"
+type = "code"
+difficulty = "medium"
+title = "Fix the comparison"
+prompt = """
+This program should show whether `a` and `b` are equal. Run it and read the error. Then fix it.
+
+For example, when `a = 3` and `b = 3` the program shows:
+
+    True
+
+Your program must work for **any** two numbers.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["a", "b"]
+tests = [{ a = 3, b = 3 }, { a = 3, b = 8 }, { a = 0, b = 0 }, { a = -2, b = 2 }]
+random = { count = 4, types = { a = "int", b = "int" } }
+
+[[hints]]
+text = "Inside `print`, `a = b` is not a question. It tries to give a value."
+
+[[hints]]
+text = "To compare, use two equals signs: `print(a == b)`."
+
+[[misconceptions]]
+id = "mc.assign-vs-equals"
+program = "wrong/one-equals.py"
+message = "One `=` gives a variable a value, so `print(a = b)` is an error. To ask if two values are equal, use two: `a == b`."
