@@ -340,6 +340,10 @@
     inset: 0;
     z-index: 40;
     display: grid;
+    /* minmax(0, …): an implicit column is as wide as its widest content, and the symbol bar's
+       keys (a row that scrolls sideways) made it 537 px on a 393 px phone — the end of the row
+       of buttons, "Start over" with it, was off the screen. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr) auto;
     gap: var(--space-3);
     box-sizing: border-box;

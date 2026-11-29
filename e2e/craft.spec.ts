@@ -552,6 +552,20 @@ test("Start over: the starting code comes back in the same editor, and Undo or C
   await expect(note).toHaveText("Your code is back.");
   await expect(button).toHaveAccessibleName("Start over");
 
+  // 2b. After a run: only the code goes back; what the program printed stays until the next Run.
+  await expect(page.getByTestId("runner-status")).toHaveAttribute("data-status", "ready", { timeout: 60_000 });
+  await page.getByRole("button", { name: "Run", exact: true }).click();
+  const output = page.getByTestId("runner-output");
+  await expect(output).toHaveText("Ada Lovelace\nMathematician\n");
+  await expect(page.getByTestId("runner-status")).toHaveAttribute("data-status", "ready");
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  expect(await editorText(page)).toBe(starter);
+  await expect(output).toHaveText("Ada Lovelace\nMathematician\n");
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "start");
+  expect(await editorText(page)).toBe(MINE);
+
   // 3. Typing after a reset ends the offer: Undo must never write the old code over new work.
   await button.click();
   await expect(button).toHaveAttribute("data-state", "undo");
@@ -561,12 +575,18 @@ test("Start over: the starting code comes back in the same editor, and Undo or C
   await expect(button).toBeEnabled();
   const typed = await editorText(page);
   expect(typed).not.toBe(starter);
-  expect(typed.replace("x", "")).toBe(starter);
+  expect([...typed].some((ch, i) => ch === "x" && typed.slice(0, i) + typed.slice(i + 1) === starter), typed).toBe(true);
 
   // 4. In full-screen mode too, and the mode stays open.
   const workspace = page.getByTestId("workspace");
   await page.getByTestId("full-screen").click();
   await expect(workspace).toHaveAttribute("data-expanded", "true");
+  // Nothing in the mode is wider than the window (on a phone the symbol bar's keys once made the
+  // column 537 px wide on a 393 px screen and pushed this button off it).
+  for (const part of [page.locator(".edit"), page.locator(".side")]) {
+    const box = (await part.boundingBox())!;
+    expect(box.x + box.width, "full-screen column wider than the window").toBeLessThanOrEqual(page.viewportSize()!.width);
+  }
   await expect(button).toBeInViewport({ ratio: 1 });
   await button.click();
   await expect(button).toHaveAttribute("data-state", "undo");
