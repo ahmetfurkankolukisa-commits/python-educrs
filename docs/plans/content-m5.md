@@ -75,7 +75,7 @@ Bu ders setinde bu durumlar yanılgı etiketi olmadan, açıklama metni ve çık
 
 ## 5. Bulgular (içerikten sonra eklendi)
 
-1. **Sayılar:** 11 ders, 62 alıştırma (P 27 · F 9 · C 26). `pnpm content` (Pyodide 3.14.2) 160 alıştırma, 160 golden dosya yazdı; M0–M2'nin hiçbir alıştırma ya da ders kaydı değişmedi (paket karşılaştırıldı), yolda M5 artık 11 dersle var. `pnpm test:content`, `pnpm test:concepts`, `pnpm test` yeşil.
+1. **Sayılar:** 11 ders, 62 alıştırma (P 29 · F 10 · C 23). `pnpm content` (Pyodide 3.14.2) 160 alıştırma, 160 golden dosya yazdı; M0–M2'nin hiçbir alıştırma ya da ders kaydı değişmedi (paket karşılaştırıldı), yolda M5 artık 11 dersle var. `pnpm test:content`, `pnpm test:concepts`, `pnpm test` yeşil.
 2. **Okunabilirlik:** bütün dersler 89–101 arası (en düşük `bool.compare-strings` 89,2), en uzun cümle 20 kelime.
 3. **Markdown listesi yok:** `packages/ui/src/markdown.ts` `- ` maddelerini ayrı satır yapmıyor, tek paragrafa birleştiriyor. `bool.compare` açıklamasındaki işleç listesi bu yüzden ayrı paragraflara bölündü. (Not: mevcut `vars.naming` açıklamasında madde listesi var ve tek paragraf olarak görünüyor; entegratöre.)
 4. **Geri bildirim okuması (§16.7):** her kutucuk, başlangıç ve yanılgı programının sonucu v1 ve v2 açıklayıcısıyla okundu.
