@@ -1,0 +1,26 @@
+id = "ex:cond.if/even-number"
+concept = "cond.if"
+type = "code"
+difficulty = "medium"
+title = "Even numbers"
+prompt = """
+The variable `n` holds a whole number. When `n` is even, print the number and `is even`. When it is odd, print nothing.
+
+For example, when `n = 8` the program shows:
+
+    8 is even
+
+A number is even when it leaves no remainder after dividing by 2.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 8 }, { n = 7 }, { n = 0 }, { n = -4 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "`n % 2` is the remainder after dividing `n` by 2. For an even number it is `0`."
+
+[[hints]]
+text = "Write `if n % 2 == 0:` and under it, with 4 spaces, `print(n, \"is even\")`."

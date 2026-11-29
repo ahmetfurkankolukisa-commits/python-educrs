@@ -1,0 +1,8 @@
+id = "ex:cond.if/skip-the-block"
+concept = "cond.if"
+type = "predict-output"
+difficulty = "easy"
+title = "Skip it"
+prompt = "What does this program show?"
+options = ["Game over", "You win!\nGame over", "You win!"]
+explanation = "`3 > 5` is `False`, so Python skips the line under the `if`. The last line has no spaces in front, so it always runs."

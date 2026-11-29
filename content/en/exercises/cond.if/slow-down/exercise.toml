@@ -1,0 +1,28 @@
+id = "ex:cond.if/slow-down"
+concept = "cond.if"
+type = "code"
+difficulty = "easy"
+title = "Slow down"
+prompt = """
+The variable `speed` holds a whole number. Add an `if`: when `speed` is more than 50, print `Slow down!`.
+The program always ends with `Drive safe.`
+
+For example, when `speed = 60` the program shows:
+
+    Slow down!
+    Drive safe.
+
+When `speed = 40`, it shows only `Drive safe.`
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["speed"]
+tests = [{ speed = 60 }, { speed = 40 }, { speed = 50 }, { speed = 51 }]
+random = { count = 6, types = { speed = "int" } }
+
+[[hints]]
+text = "Start with `if speed > 50:` and end the line with a colon."
+
+[[hints]]
+text = "The line under the `if` needs 4 spaces in front: `    print(\"Slow down!\")`. Keep `print(\"Drive safe.\")` at the end, with no spaces."

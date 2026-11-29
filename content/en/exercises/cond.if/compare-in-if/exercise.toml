@@ -1,0 +1,15 @@
+id = "ex:cond.if/compare-in-if"
+concept = "cond.if"
+type = "fill-gap"
+difficulty = "easy"
+title = "Welcome at 18"
+prompt = "Fill the gap so the program shows `Welcome!` when `age` is equal to 18."
+template = """age = 18
+if age ____ 18:
+    print("Welcome!")"""
+tiles = ["==", "=", "<"]
+answer = "=="
+explanation = "`age == 18` is `True`, so the line under the `if` runs."
+
+[tile_misconceptions]
+"=" = { id = "mc.assign-vs-equals", message = "One `=` gives a variable a value. In an `if`, it is an error. To compare, use two: `==`." }
