@@ -1,0 +1,43 @@
+concept = "numbers.float-precision"
+title = "Floats are not always exact"
+
+[[steps]]
+kind = "explain"
+text = """
+Inside the computer, a float is stored with only 0s and 1s. Most decimals, like `0.1`, can't be stored exactly that way. Python keeps a number that is very, very close.
+
+Most of the time you don't notice. But sometimes a tiny error shows up at the end of the answer.
+"""
+example = """print(0.1 + 0.2)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float-precision/tenths"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float-precision/times-three"
+
+[[steps]]
+kind = "explain"
+text = """
+To hide the tiny error, use `round`. `round(number, 2)` keeps 2 digits after the point. Python does not show extra zeros at the end.
+"""
+example = """print(round(0.1 + 0.2, 2))
+print(round(3.14159, 2))"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float-precision/two-digits"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float-precision/rounded-sum"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float-precision/pick-round"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.float-precision/add-prices"

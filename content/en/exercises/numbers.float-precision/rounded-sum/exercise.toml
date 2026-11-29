@@ -1,0 +1,8 @@
+id = "ex:numbers.float-precision/rounded-sum"
+concept = "numbers.float-precision"
+type = "predict-output"
+difficulty = "medium"
+title = "A rounded sum"
+prompt = "What does this program show?"
+options = ["0.8", "0.80", "0.7999999999999999"]
+explanation = "Without `round`, the sum would be `0.7999999999999999`. Rounded to 2 digits, it is 0.80. Python leaves off the extra zero and shows `0.8`."

@@ -1,0 +1,11 @@
+id = "ex:numbers.float-precision/tenths"
+concept = "numbers.float-precision"
+type = "predict-output"
+difficulty = "medium"
+title = "Two tenths"
+prompt = "What does this program show? You saw it a moment ago."
+options = ["0.3", "0.30000000000000004", "0.03"]
+explanation = "`0.1` and `0.2` are not stored exactly. Their sum is very close to 0.3, but not quite, so Python shows `0.30000000000000004`."
+
+[option_misconceptions]
+"0.3" = { id = "mc.float-exact", message = "Floats are not always exact. `0.1` and `0.2` are stored as numbers very close to them, so the sum is a tiny bit more than 0.3." }

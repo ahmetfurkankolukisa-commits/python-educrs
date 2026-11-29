@@ -1,0 +1,30 @@
+id = "ex:numbers.float-precision/add-prices"
+concept = "numbers.float-precision"
+type = "code"
+difficulty = "medium"
+title = "Add two prices"
+prompt = """
+This program adds two prices. But the answer can have a tiny error, like `0.30000000000000004`.
+
+Change the last line so it rounds the sum to 2 digits. For example, when `price = 0.1` and `extra = 0.2`, the program shows:
+
+    0.3
+
+Your program must work for **any** two prices.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["price", "extra"]
+tests = [{ price = 0.1, extra = 0.2 }, { price = 1.1, extra = 2.2 }, { price = 0.7, extra = 0.1 }, { price = 19.99, extra = 5.01 }, { price = 2.5, extra = 2.5 }]
+
+[[hints]]
+text = "`round` takes two values: the number, and how many digits to keep."
+
+[[hints]]
+text = "`print(round(price + extra, 2))`"
+
+[[misconceptions]]
+id = "mc.float-exact"
+program = "wrong/no-round.py"
+message = "Floats are not always exact, so the sum can have a tiny error at the end. Use `round(price + extra, 2)` to hide it."
