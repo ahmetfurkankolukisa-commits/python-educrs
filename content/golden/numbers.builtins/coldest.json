@@ -1,0 +1,28 @@
+{
+  "answer": "min",
+  "grader": 1,
+  "id": "ex:numbers.builtins/coldest",
+  "outcomes": {
+    "Min": {
+      "error": {
+        "lineno": 1,
+        "message": "name 'Min' is not defined",
+        "name": "Min",
+        "offset": null,
+        "text": null,
+        "traceback": "Traceback (most recent call last):\n  File \"/main.py\", line 1, in <module>\nNameError: name 'Min' is not defined. Did you mean: 'min'?\n",
+        "type": "NameError"
+      },
+      "stdout": ""
+    },
+    "max": {
+      "error": null,
+      "stdout": "12\n"
+    },
+    "min": {
+      "error": null,
+      "stdout": "-3\n"
+    }
+  },
+  "python": "3.14"
+}

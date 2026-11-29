@@ -1,0 +1,10 @@
+{
+  "answer": "55",
+  "grader": 1,
+  "id": "ex:strings.concat/digits-as-text",
+  "outcome": {
+    "error": null,
+    "stdout": "55\n"
+  },
+  "python": "3.14"
+}

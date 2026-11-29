@@ -1,0 +1,20 @@
+{
+  "answer": "4.5",
+  "grader": 1,
+  "id": "ex:types.type-fn/pick-a-float",
+  "outcomes": {
+    "\"4.5\"": {
+      "error": null,
+      "stdout": "<class 'str'>\n"
+    },
+    "4.5": {
+      "error": null,
+      "stdout": "<class 'float'>\n"
+    },
+    "45": {
+      "error": null,
+      "stdout": "<class 'int'>\n"
+    }
+  },
+  "python": "3.14"
+}

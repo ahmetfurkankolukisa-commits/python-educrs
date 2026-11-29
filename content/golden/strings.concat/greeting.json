@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:strings.concat/greeting",
+  "misconceptions": {
+    "mc.comma-vs-plus": {
+      "error": null,
+      "failed": {
+        "actual": "Hello, Ada !\n",
+        "error": null,
+        "expected": "Hello, Ada!\n",
+        "inputs": {
+          "name": "Ada"
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.comma-vs-plus",
+        "message": "Commas in `print` put a space between the values, so there is a space before the `!`. Use `+` to glue the strings with no space."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 0,
+      "tests_total": 8
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 8,
+    "tests_total": 8
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "Hello, Ada!\n",
+      "inputs": {
+        "name": "Ada"
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 8
+  }
+}

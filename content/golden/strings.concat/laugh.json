@@ -1,0 +1,10 @@
+{
+  "answer": "hahaha",
+  "grader": 1,
+  "id": "ex:strings.concat/laugh",
+  "outcome": {
+    "error": null,
+    "stdout": "hahaha\n"
+  },
+  "python": "3.14"
+}

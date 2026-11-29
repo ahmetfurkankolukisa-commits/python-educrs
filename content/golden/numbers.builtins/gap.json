@@ -1,0 +1,38 @@
+{
+  "grader": 1,
+  "id": "ex:numbers.builtins/gap",
+  "misconceptions": {},
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "-7\n",
+      "error": null,
+      "expected": "7\n",
+      "inputs": {
+        "a": 3,
+        "b": 10
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 4,
+    "tests_total": 9
+  }
+}

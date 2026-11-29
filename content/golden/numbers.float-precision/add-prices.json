@@ -1,0 +1,65 @@
+{
+  "grader": 1,
+  "id": "ex:numbers.float-precision/add-prices",
+  "misconceptions": {
+    "mc.float-exact": {
+      "error": null,
+      "failed": {
+        "actual": "0.30000000000000004\n",
+        "error": null,
+        "expected": "0.3\n",
+        "inputs": {
+          "extra": 0.2,
+          "price": 0.1
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.float-exact",
+        "message": "Floats are not always exact, so the sum can have a tiny error at the end. Use `round(price + extra, 2)` to hide it."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 2,
+      "tests_total": 5
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 5,
+    "tests_total": 5
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "0.30000000000000004\n",
+      "error": null,
+      "expected": "0.3\n",
+      "inputs": {
+        "extra": 0.2,
+        "price": 0.1
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.float-exact",
+      "message": "Floats are not always exact, so the sum can have a tiny error at the end. Use `round(price + extra, 2)` to hide it."
+    },
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 2,
+    "tests_total": 5
+  }
+}

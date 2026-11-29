@@ -1,0 +1,10 @@
+{
+  "answer": "Age: 30",
+  "grader": 1,
+  "id": "ex:types.type-error/comma-instead",
+  "outcome": {
+    "error": null,
+    "stdout": "Age: 30\n"
+  },
+  "python": "3.14"
+}

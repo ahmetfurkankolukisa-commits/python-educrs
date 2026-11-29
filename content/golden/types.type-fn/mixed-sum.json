@@ -1,0 +1,10 @@
+{
+  "answer": "<class 'float'>",
+  "grader": 1,
+  "id": "ex:types.type-fn/mixed-sum",
+  "outcome": {
+    "error": null,
+    "stdout": "<class 'float'>\n"
+  },
+  "python": "3.14"
+}

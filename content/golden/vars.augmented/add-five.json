@@ -1,0 +1,10 @@
+{
+  "answer": "15",
+  "grader": 1,
+  "id": "ex:vars.augmented/add-five",
+  "outcome": {
+    "error": null,
+    "stdout": "15\n"
+  },
+  "python": "3.14"
+}

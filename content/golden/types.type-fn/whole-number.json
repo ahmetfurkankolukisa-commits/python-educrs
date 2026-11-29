@@ -1,0 +1,10 @@
+{
+  "answer": "<class 'int'>",
+  "grader": 1,
+  "id": "ex:types.type-fn/whole-number",
+  "outcome": {
+    "error": null,
+    "stdout": "<class 'int'>\n"
+  },
+  "python": "3.14"
+}
