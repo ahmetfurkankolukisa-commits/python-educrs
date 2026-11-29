@@ -1,0 +1,8 @@
+id = "ex:numbers.builtins/halfway"
+concept = "numbers.builtins"
+type = "predict-output"
+difficulty = "hard"
+title = "Exactly halfway"
+prompt = "What does this program show?"
+options = ["4 6", "5 6", "4 5"]
+explanation = "Both numbers are exactly halfway, so `round` picks the even neighbour each time. For `4.5` that is `4`, and for `5.5` it is `6`."

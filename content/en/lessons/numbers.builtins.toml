@@ -1,0 +1,48 @@
+concept = "numbers.builtins"
+title = "abs, min, max and round"
+
+[[steps]]
+kind = "explain"
+text = """
+Python has some ready-made helpers for numbers. Like `print`, you write the name, then the values in brackets.
+
+`abs` gives the distance from zero, so it drops the minus sign: `abs(-5)` is `5`. `max` gives the biggest of its values, and `min` gives the smallest.
+"""
+example = """print(abs(-5))
+print(max(4, 10, 7))
+print(min(4, 10, 7))"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.builtins/distance-to-zero"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.builtins/biggest-smallest"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.builtins/coldest"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.builtins/gap"
+
+[[steps]]
+kind = "explain"
+text = """
+With one value, `round` gives the nearest whole number, as an `int`. So `round(3.7)` is `4`.
+
+When a number is exactly halfway, like `2.5`, `round` picks the **even** neighbour. So `round(2.5)` is `2`, but `round(3.5)` is `4`.
+"""
+example = """print(round(3.7))
+print(round(2.5))
+print(round(3.5))"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.builtins/halfway"
+
+[[steps]]
+kind = "exercise"
+id = "ex:numbers.builtins/best-and-worst"
