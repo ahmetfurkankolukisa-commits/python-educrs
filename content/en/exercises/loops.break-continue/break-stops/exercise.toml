@@ -1,0 +1,10 @@
+id = "ex:loops.break-continue/break-stops"
+concept = "loops.break-continue"
+type = "predict-output"
+difficulty = "easy"
+title = "Stop at h"
+prompt = "What will this program print?"
+options = ["p\ny\nt", "p\ny\nt\nh", "p\ny\nt\no\nn"]
+explanation = """
+The loop prints `p`, `y` and `t`. When `letter` is `h`, `break` ends the loop before the `print`. So `h`, `o` and `n` are never printed.
+"""

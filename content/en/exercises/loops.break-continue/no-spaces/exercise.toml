@@ -1,0 +1,26 @@
+id = "ex:loops.break-continue/no-spaces"
+concept = "loops.break-continue"
+type = "code"
+difficulty = "medium"
+title = "Leave out the spaces"
+prompt = """
+Print all the characters of `text` on one line, but leave out every space. Use `continue` to skip a space.
+
+For example, when `text = "hi there"` the program prints:
+
+    hithere
+
+Your program must work for **any** text.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["text"]
+tests = [{ text = "hi there" }, { text = "a b c" }, { text = "Ada" }]
+random = { count = 6, types = { text = "str" } }
+
+[[hints]]
+text = "In each round, first check if the character is a space. A space should not be printed, but the loop must go on."
+
+[[hints]]
+text = "Inside the loop, write `if ch == \" \":` with `continue` under it. The `print(ch, end=\"\")` comes after the `if`."

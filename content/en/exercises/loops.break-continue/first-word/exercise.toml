@@ -1,0 +1,30 @@
+id = "ex:loops.break-continue/first-word"
+concept = "loops.break-continue"
+type = "code"
+difficulty = "medium"
+title = "Stop at the first space"
+prompt = """
+Print the characters of `text` one on each line, but stop at the first space. If `text` has no space, print all of it.
+
+For example, when `text = "Grace Hopper"` the program prints:
+
+    G
+    r
+    a
+    c
+    e
+
+Your program must work for **any** text.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["text"]
+tests = [{ text = "Grace Hopper" }, { text = "hello" }, { text = "a b c" }]
+random = { count = 6, types = { text = "str" } }
+
+[[hints]]
+text = "Before you print a character, check if it is a space. If it is, the loop should end."
+
+[[hints]]
+text = "Inside the loop, write `if ch == \" \":` with `break` under it. Put `print(ch)` after the `if`, still inside the loop."

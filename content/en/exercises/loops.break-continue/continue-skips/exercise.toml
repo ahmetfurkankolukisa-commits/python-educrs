@@ -1,0 +1,10 @@
+id = "ex:loops.break-continue/continue-skips"
+concept = "loops.break-continue"
+type = "predict-output"
+difficulty = "easy"
+title = "Skip the 3"
+prompt = "What will this program print?"
+options = ["1 2", "1 2 4 5", "1 2 3 4 5"]
+explanation = """
+When `n` is 3, `continue` skips the `print` and goes on with the next round. So only 3 is missing. With `break`, the program would print only `1 2`.
+"""

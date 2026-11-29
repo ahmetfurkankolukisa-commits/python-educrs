@@ -1,0 +1,13 @@
+id = "ex:loops.break-continue/skip-or-stop"
+concept = "loops.break-continue"
+type = "fill-gap"
+difficulty = "medium"
+title = "Only the odd numbers"
+prompt = "Fill the gap so the program prints only the odd numbers: 1, 3 and 5."
+template = """for n in range(1, 7):
+    if n % 2 == 0:
+        ____
+    print(n)"""
+tiles = ["continue", "break", 'print("even")']
+answer = "continue"
+explanation = "For an even number, `continue` skips the `print` and goes on with the next number. `break` would end the whole loop at 2."
