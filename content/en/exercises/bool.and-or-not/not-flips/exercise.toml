@@ -1,0 +1,8 @@
+id = "ex:bool.and-or-not/not-flips"
+concept = "bool.and-or-not"
+type = "predict-output"
+difficulty = "easy"
+title = "not"
+prompt = "What does this program show?"
+options = ["True\nTrue", "False\nFalse", "False\nTrue"]
+explanation = "`door_locked` is `False`, so `not door_locked` is `True`. `3 > 5` is `False`, so `not (3 > 5)` is `True`."
