@@ -1,0 +1,74 @@
+# content-m5: M5 · Booleans and conditions (harita)
+
+> Paket: `content-m5` · Dal: `f4/content-m5` · Bu dosya içerikten önce yazıldı (dalın ilk commit'i).
+> `content/concepts.toml`, `docs/00`, `docs/05`, `packages/**`, `tools/**`, `e2e/**` entegratöre ya da başka paketlere ait; bu paket onlara dokunmaz.
+> Biçim: docs/05-f3-mvp0.md §13.2–13.4 ve §16. Kapılar §16.4: her kavramda ≥ 5 alıştırma, katalog yanılgıları öğretiliyor, Flesch ≥ 70, cümle ≤ 25 kelime.
+
+## 0. Sınırlar
+
+- **Öğrencinin bildiği:** M0–M3 (print, metin, değişken, sayılar ve işleçler, `type()`) ve M5'te kendinden önceki dersler (katalog sırası). `input()`, f-string, `int()/str()` dönüşümü, `len()` (M4) **kullanılmıyor**. `bool()` yalnız `bool.truthiness`'te, `type()` gibi "değerin neyi saydığını gösteren" bir araç olarak tanıtılıyor.
+- **Kod alıştırmaları** çoğunlukla `program-with-inputs`: rastgele `int` (−20…100), `str` (grader'ın kelime listesi) ve `bool`. Sınır değerleri (`0`, `50`, `90`…) `tests` içinde elle veriliyor; çıktı yine çözümden geliyor. Böylece ezbere yazılmış cevap geçmiyor.
+- **Tür dağılımı:** her derste ≥ 1 predict-output ve ≥ 1 kod yazma adımı; sıra tahmin → doldurma/düzeltme → yazma.
+- Kısaltmalar: P = predict-output, F = fill-gap, C = code (`inputs` = program-with-inputs, `stdout`).
+
+## 1. Ders planı
+
+| # | Kavram | Açıklama fikri | Alıştırmalar (tür: ne denetliyor) | Öğretilen yanılgı |
+|---|---|---|---|---|
+| 1 | `bool.values` True and False | İki özel değer: `True`, `False`. Tırnak yok, ilk harf büyük, türü `bool`. Örnek: `print(sunny)`, `print(type(sunny))` | P `print-a-bool` (değişkenin değeri mi adı mı) · P `type-of-bool` (`<class 'bool'>`) · F `capital-t` (`True` / `true` / `"True"`, `type()` ile ayırt edilir) · C inputs `door-open` (bool değeri ve türünü yazdır) · C stdout `not-text` (`"True"` → `True`) | `mc.case-insensitive` (`true`), `mc.quoted-name` |
+| 2 | `bool.compare` Comparisons | Karşılaştırma `True`/`False` verir. `==` `!=` `<` `>` `<=` `>=`. Tek `=` değer verir, `==` karşılaştırır | P `greater-than` · P `at-least` (`>=` sınırda) · P `number-or-text` (`5 == "5"` → False) · F `two-equals` (`==` / `=` / `!=`) · C inputs `below-zero` (`temperature < 0`) · C inputs `fix-the-compare` (başlangıç `print(a = b)`, TypeError) | `mc.assign-vs-equals`, `mc.quoted-name` |
+| 3 | `bool.compare-strings` Comparing strings | `==` metinde harfi harfine; büyük harf ve boşluk önemli. `<` alfabe sırası, harf harf; bütün büyük harfler küçüklerden önce | P `capital-matters` · P `alphabet-order` · P `capitals-first` (`"Zoo" < "apple"`) · F `same-text` (`"yes"` / `"Yes"` / `yes`) · C inputs `is-it-python` · C inputs `which-comes-first` (`first < second`) | `mc.case-insensitive`, `mc.missing-quotes`, `mc.quoted-name` |
+| 4 | `cond.if` if | `if koşul:` bloğu yalnız koşul True ise çalışır; `:` ve 4 boşluk; bloktan sonra program devam eder. Karşılaştırmada `==`, asla `=` | P `skip-the-block` · P `one-equals` (`if x = 5:` → Error) · F `compare-in-if` (`==` / `=` / `<`) · C inputs `slow-down` (`speed > 50`) · C inputs `even-number` (`n % 2 == 0`) | `mc.assign-vs-equals` (P + F) |
+| 5 | `blocks.indentation` Indentation and blocks | Satır başındaki boşluklar kodun parçası: 4 boşluklu satırlar bloğa ait, boşluksuz satır her zaman çalışır; bir bloktaki satırlar aynı girintide | P `inside-or-outside` · P `unexpected-indent` (→ Error) · P `same-spaces` (2 ve 4 boşluk → Error) · C inputs `pay-only-if` (girintisiz `coins = coins - 100`) · C inputs `always-show` (bloğun içinde kalmış satır) · C inputs `add-the-spaces` (girintisiz blok, IndentationError) | `mc.indentation-cosmetic` (P×2 + C×2) |
+| 6 | `cond.else` else | `else:` ikinci blok; koşul False iken çalışır; iki bloktan tam biri çalışır; `else`'in koşulu yok, `if` ile aynı hizada | P `which-block` · P `else-has-no-condition` (→ Error) · F `fill-else` (`else:` / `else` / `if:`) · C inputs `pass-or-fail` (sınır 50) · C inputs `odd-or-even` | — (katalogda yok) |
+| 7 | `cond.elif` elif chains | Koşullar yukarıdan aşağı denenir; **ilk** True blok çalışır, gerisi atlanır; sıra önemli; ayrı `if`'ler ayrı zincirdir | P `only-the-first` · P `order-matters` · P `two-ifs` (ayrı `if`'ler ikisi de çalışır) · F `fill-elif` (`elif` / `if` / `else`) · C inputs `grade-letters` · C inputs `weather-words` | `mc.elif-all-run` (P×2 + C) |
+| 8 | `bool.and-or-not` and, or, not | `and` iki taraf da True; `or` en az biri; `not` çevirir. `or`'un iki yanı da tam karşılaştırma olmalı | P `and-or` · P `or-english` (`colour == "red" or "blue"`) · P `not-flips` · F `fill-or` (`or` / `and` / `not`) · C inputs `can-ride` (`and`) · C inputs `special-roll` (başlangıç `dice == 1 or 6`) | `mc.or-english` (P + C) |
+| 9 | `bool.chained-compare` Chained comparisons | `1 <= x and x <= 10` = `1 <= x <= 10`; iki parça da True olmalı | P `in-range` · P `edge-of-range` (`<` ve `<=` sınırda) · P `tricky-chain` (`5 > 3 > 4`) · F `fill-between` (`<=` / `>=` / `=`) · C inputs `teen-check` · C inputs `water-state` | `mc.assign-vs-equals` (F, ek) |
+| 10 | `bool.truthiness` Truthiness | `if` her değerle çalışır: `0`, `0.0`, `""`, `False` yanlış sayılır; geri kalan her şey doğru (`" "`, `-1`, `"False"` bile). `bool()` ne sayıldığını gösterir | P `zero-is-false` · P `space-is-text` · P `bool-of-values` (`bool(-1)`, `bool("False")`) · F `fill-empty` (`""` / `" "` / `"0"`) · C inputs `any-money` (`if balance:`) · C inputs `name-or-guest` (`""` testi) | — |
+| 11 | `cond.nested` Nested conditions | Blok içinde `if`; iç `if` 4 boşluk daha içeride; dıştaki koşul True değilse içteki hiç denenmez; `else` hangi `if`'e ait, hizası söyler | P `inner-skipped` · P `which-else` · F `fill-inner` (`if` / `if not` / `elif`) · C inputs `sign-and-parity` · C inputs `beach-day` (yanlış hizalı `else`) | `mc.indentation-cosmetic` (P + C, ek) |
+
+Toplam 62 alıştırma (5–6 / ders). Zorunlu dört yanılgı: `mc.assign-vs-equals` (cond.if), `mc.indentation-cosmetic` (blocks.indentation), `mc.elif-all-run` (cond.elif), `mc.or-english` (bool.and-or-not).
+
+### Yanılgıların nasıl yakalandığı
+
+- **Söz dizimi hatası kod yanılgısıyla yakalanamaz:** grader öğrencinin kodu derlenmezse yanılgı programlarına bakmadan döner. Bu yüzden `if x = 5:` (`mc.assign-vs-equals`) predict seçeneği ve fill-gap kutucuğuyla öğretiliyor; kutucuk mesajı açıklayıcıdan önce gelir.
+- **Çalışan ama yanlış program** davranışla yakalanır: `dice == 1 or 6` (her zaman True), girintisi yanlış satır, ayrı `if`'ler. Bu "düzelt" alıştırmalarında başlangıç kodu yanılgı programının kendisidir, öğrenci ilk Check'te yanılgı mesajını görür.
+- `print(a = b)` TypeError verir; aynı hata türü + aynı çıktı = aynı sonuç olduğundan yanılgı programı olarak yakalanır.
+
+## 2. Öğrencinin karşılaşacağı hata sınıfları (açıklayıcı için)
+
+Yerelde v1 (`main`) ve v2 (`f4/grader-explainer-v2`) açıklayıcısıyla denendi:
+
+| Hata | Örnek | v1 | v2 | Not / gereken kural |
+|---|---|---|---|---|
+| SyntaxError: koşulda tek `=` | `if x = 5:` | `syntax.bad-name` ("if x can't be a variable name… Try if_x") | aynı | **Yanıltıcı.** Önerilen kural `syntax.assign-in-condition`: satır `if/elif/while` ile başlıyor ve `==` olmayan bir `=` içeriyor → "To compare, use `==`." Bu pakette kod başlangıcı olarak kullanılmadı, yalnız predict/fill ile (mesaj yazar metni). |
+| SyntaxError: `:` eksik | `if x > 3` / `else` | `syntax.generic` | aynı | Kabul edilebilir ("işaretli yerde eksik karakter"). Önerilen: `syntax.missing-colon` (satır `if/elif/else/while/for/def` ile başlıyor, `:` ile bitmiyor). |
+| SyntaxError: `else` koşullu | `else x < 5:` | `syntax.generic` | aynı | Önerilen: `syntax.else-condition` ("else has no condition; use elif"). |
+| SyntaxError: `elif`/`else` önünde `if` yok | `elif` en üstte | `syntax.generic` | aynı | Nadir; genel metin yeterli. |
+| IndentationError: blok yok | `if x:` altında girintisiz satır | `syntax.generic` | `indent.expected` | v2 yeterli. |
+| IndentationError: beklenmeyen girinti | `print` başında boşluk | `indent.unexpected` | aynı | İyi. |
+| IndentationError: girinti eşleşmiyor | blokta 4 ve 2 boşluk | `indent.unexpected` ("remove the spaces") | aynı | **Kısmen yanıltıcı**: çoğu zaman satır blokta kalmalı. Önerilen: `indent.mismatch` ("use the same number of spaces as the line above"). Bu pakette yalnız predict'te (yazar metni). |
+| TypeError: metin ile sayı karşılaştırma | `"10" < 5` | `runtime.generic` | aynı | Önerilen: `type.compare-text-number`. M5'te alıştırma yok, M4 girdisiyle sıklaşır. |
+| TypeError: `print(a = b)` | karşılaştırma yerine atama | `runtime.generic` | aynı | Alıştırmada yanılgı mesajı önce gelir. |
+| NameError: küçük harf | `true` | `name.case` → `True` | aynı | İyi. |
+| NameError: tırnaksız metin | `answer == yes` | `name.undefined` ("give it a value first") | aynı | Yanıltıcı olabilir; fill-gap'te `mc.missing-quotes` mesajıyla örtüldü. |
+
+## 3. İstenen yeni yanılgı kimlikleri (concepts.toml'a EKLENMEDİ)
+
+- `mc.true-is-text` — "`True` ile `\"True\"` aynı şeydir." (bool.values; tespit: predict/behavioral)
+- `mc.string-compare-numeric` — "`\"10\" < \"9\"` sayılar gibi karşılaştırılır." (bool.compare-strings; predict)
+- `mc.capitals-sort-mixed` — "Büyük ve küçük harfli kelimeler sözlükteki gibi sıralanır." (bool.compare-strings; predict)
+- `mc.else-needs-condition` — "`else` da bir koşul alır." (cond.else; exception)
+- `mc.separate-ifs-chain` — "Alt alta ayrı `if`'ler bir `elif` zinciri gibi yalnız birini çalıştırır." (cond.elif; behavioral)
+- `mc.and-or-swap` — "`and` en az birinin doğru olmasını yeter sayar." (bool.and-or-not; behavioral)
+- `mc.space-is-empty` — "`\" \"` boş metindir, `if` onu False sayar." (bool.truthiness; predict)
+
+Bu ders setinde bu durumlar yanılgı etiketi olmadan, açıklama metni ve çıktı karşılaştırmasıyla öğretiliyor.
+
+## 4. İş sırası
+
+1. Bu plan (ilk commit).
+2. Her ders: ders + alıştırmalar → `python3 tools/content/pipeline.py --check --readability` → düzelt → yalnız o dersi commit. Her 2–3 derste `git push`.
+3. Hepsi geçince `pnpm content` (Pyodide), üretilen dosyaları commit; `pnpm test:content`, `pnpm test:concepts`, `pnpm test`.
+4. Üretilen her kutucuk / başlangıç / yanılgı geri bildirimi okunur (§16.7); yanıltıcıysa alıştırma değişir.
+5. Push. PR açılmıyor (entegratör, #15 grader PR'ından sonra yeniden üretir).
