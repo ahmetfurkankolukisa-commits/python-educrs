@@ -11,13 +11,15 @@
     status: SandboxStatus;
     failReason?: string;
     code: string;
+    /** The code this box starts with. With it, "Start over" puts it back. */
+    starter?: string;
     id?: string;
     label?: string;
     /** Line to highlight from a Check result (a Run error highlights its own line). */
     errorLine?: number | null;
     check?: { label: string; onclick: () => void; busy: boolean } | null;
   }
-  let { client, status, failReason = "", code = $bindable(), id = "code", label = "Python code", errorLine = null, check = null }: Props = $props();
+  let { client, status, failReason = "", code = $bindable(), starter, id = "code", label = "Python code", errorLine = null, check = null }: Props = $props();
 
   // A runaway loop can print without end and freeze the tab: what a PROGRAM prints is capped.
   const MAX_OUTPUT_CHARS = 100_000;
@@ -101,6 +103,33 @@
       void setExpanded(false);
     }
   }
+
+  // "Start over" (docs/plans/editor-start-over.md §2.1): back to the starting code, in the same
+  // editor, as one step of its undo history. No "are you sure?": the button itself turns into
+  // "Undo" (a phone has no Ctrl+Z) until the learner types again.
+  let undo = $state<string | null>(null);
+  let resetNote = $state("");
+  function startOver() {
+    if (starter === undefined) return;
+    if (undo !== null) {
+      code = undo;
+      undo = null;
+      resetNote = t("runner.startOverUndone");
+    } else if (code !== starter) {
+      undo = code;
+      code = starter;
+      resetNote = t("runner.startedOver");
+    }
+  }
+  $effect(() => {
+    // Typing after a reset (or undoing it in the editor) ends the offer: "Undo" must never write
+    // old code over new work. The note goes with it: a status region speaks only when its text
+    // changes, and the next "Start over" has to be heard again.
+    if (undo !== null && code !== starter) {
+      undo = null;
+      resetNote = "";
+    }
+  });
 
   const shownStatus = $derived(status === "ready" && running ? "running" : status);
   const highlight = $derived(runExplanation?.lineno ?? errorLine);
@@ -186,13 +215,23 @@
       <span class="dot {shownStatus}" aria-hidden="true"></span>
       {#if status === "loading"}{t("runner.loading")}{:else if status === "failed"}{t("runner.failed", { reason: failReason })}{:else}{t("runner.ready")}{/if}
     </span>
-    {#if !expanded}
-      <button type="button" class="expand" bind:this={expandButton} onclick={() => setExpanded(true)} aria-label={t("runner.fullScreen")} title={t("runner.fullScreen")} data-testid="full-screen">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
-        <span class="expand-text">{t("runner.fullScreen")}</span>
-      </button>
-    {/if}
+    <span class="tools">
+      {#if starter !== undefined}
+        {@const name = t(undo !== null ? "runner.startOverUndo" : "runner.startOver")}
+        <button type="button" class="tool" onclick={startOver} disabled={undo === null && code === starter} aria-label={name} title={name} data-testid="start-over" data-state={undo !== null ? "undo" : "start"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.2 5.6v4.8H8M5.21 14.4a7.2 7.2 0 1 0 1.7-7.49L3.2 10.4" /></svg>
+          <span class="tool-text" class:always={undo !== null}>{name}</span>
+        </button>
+      {/if}
+      {#if !expanded}
+        <button type="button" class="tool" bind:this={expandButton} onclick={() => setExpanded(true)} aria-label={t("runner.fullScreen")} title={t("runner.fullScreen")} data-testid="full-screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+          <span class="tool-text">{t("runner.fullScreen")}</span>
+        </button>
+      {/if}
+    </span>
   </div>
+  <p class="sr-only" role="status" data-testid="start-over-status">{resetNote}</p>
 
   {#if status === "failed"}
     <p class="failed-help" data-testid="runner-failed">{t("runner.failedHelp")}</p>
@@ -238,15 +277,20 @@
   .controls {
     margin-top: var(--space-3);
   }
-  /* A quiet button at the end of the row: an icon everywhere, with its words where there is room. */
-  .expand {
+  /* Quiet buttons at the end of the row: an icon everywhere, with its words where there is room. */
+  .tools {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: auto;
+  }
+  .tool {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
     min-width: var(--target-min);
     min-height: var(--target-min);
-    margin-left: auto;
     padding: 0 var(--space-2);
     border: 0;
     border-radius: var(--radius-sm);
@@ -255,15 +299,19 @@
     font: 600 var(--text-sm) / 1 var(--font-sans);
     cursor: pointer;
   }
-  .expand:hover {
+  .tool:hover:not(:disabled) {
     background: var(--color-accent-soft);
     color: var(--color-accent);
   }
-  .expand:focus-visible {
+  .tool:focus-visible {
     outline: 3px solid var(--color-focus);
     outline-offset: 2px;
   }
-  .expand svg {
+  .tool:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .tool svg {
     width: 1.25rem;
     height: 1.25rem;
     fill: none;
@@ -272,11 +320,15 @@
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  .expand-text {
+  .tool-text {
     display: none;
   }
+  /* "Undo" is how the code comes back: its word shows on a phone too. */
+  .tool-text.always {
+    display: inline;
+  }
   @media (min-width: 640px) {
-    .expand-text {
+    .tool-text {
       display: inline;
     }
   }

@@ -501,3 +501,167 @@ test("settings: the cards are in the page itself, and nothing moves when the lea
   expect(await page.getByTestId("theme-picker").evaluate((el) => el.closest("[inert]") !== null)).toBe(false);
   await expect(settings).toHaveAttribute("aria-busy", "false");
 });
+
+// ------------------------------------------------------------------ Start over and the Run shortcut (docs/plans/editor-start-over.md)
+
+const PROJECT = "/learn/m1/proj-business-card/";
+/** A code step whose editor starts with code in it. Returns that code. */
+async function openStarterStep(page: Page) {
+  await openLesson(page, PROJECT);
+  await page.getByTestId("continue").click();
+  await editorReady(page);
+  const starter = await editorText(page);
+  expect(starter).toContain("Write your program");
+  return starter;
+}
+const MINE = 'print("Ada Lovelace")\nprint("Mathematician")';
+
+test("Start over: the starting code comes back in the same editor, and Undo or Ctrl+Z brings the learner's code back", async ({ page }) => {
+  test.setTimeout(180_000);
+  const starter = await openStarterStep(page);
+  const button = page.getByTestId("start-over");
+  const note = page.getByTestId("start-over-status");
+  await expect(button).toHaveAccessibleName("Start over");
+  await expect(button).toBeDisabled(); // nothing to go back to yet
+  // The editor must live through everything below (its undo history lives in it): mark the node.
+  await page.locator(".cm-editor").evaluate((el) => { (el as Element & { kept?: boolean }).kept = true; });
+
+  // 1. Straight after pasting: the reset must still be an undo step of its own. CodeMirror joins
+  //    changes that come within half a second of each other unless it is told not to, and one
+  //    Ctrl+Z would then skip the learner's code and land on the starting code again.
+  await setCode(page, MINE);
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  expect(await editorText(page)).toBe(starter);
+  await expect(button).toHaveAccessibleName("Undo");
+  await expect(button).toHaveText("Undo");
+  await expect(note).toHaveText("The code is back to how it started. Press Undo to get your code back.");
+  await page.locator(".cm-content").click();
+  await page.keyboard.press(`${await modKey(page)}+Z`);
+  await expect.poll(() => editorText(page)).toBe(MINE);
+  await expect(button).toHaveAttribute("data-state", "start"); // the code is the learner's again: nothing left to undo here
+  await expect(button).toBeEnabled();
+
+  // 2. The button's own Undo: the way back on a phone, which has no Ctrl+Z.
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  expect(await editorText(page)).toBe(starter);
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "start");
+  expect(await editorText(page)).toBe(MINE);
+  await expect(note).toHaveText("Your code is back.");
+  await expect(button).toHaveAccessibleName("Start over");
+
+  // 3. Typing after a reset ends the offer: Undo must never write the old code over new work.
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  await page.locator(".cm-content").click();
+  await page.keyboard.type("x");
+  await expect(button).toHaveAttribute("data-state", "start");
+  await expect(button).toBeEnabled();
+  const typed = await editorText(page);
+  expect(typed).not.toBe(starter);
+  expect(typed.replace("x", "")).toBe(starter);
+
+  // 4. In full-screen mode too, and the mode stays open.
+  const workspace = page.getByTestId("workspace");
+  await page.getByTestId("full-screen").click();
+  await expect(workspace).toHaveAttribute("data-expanded", "true");
+  await expect(button).toBeInViewport({ ratio: 1 });
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  expect(await editorText(page)).toBe(starter);
+  await expect(workspace).toHaveAttribute("data-expanded", "true");
+
+  // One editor from start to end — never a new one.
+  expect(await page.locator(".cm-editor").evaluate((el) => (el as Element & { kept?: boolean }).kept === true)).toBe(true);
+});
+
+test("home: Start over brings the sample program back", async ({ page }) => {
+  await page.goto("/");
+  // "Try it now" loads when it scrolls into view (client:visible); on a phone it is below the fold.
+  await page.getByTestId("workspace").scrollIntoViewIfNeeded();
+  await editorReady(page);
+  const sample = await editorText(page);
+  expect(sample).toContain('input("What is your name? ")');
+  const button = page.getByTestId("start-over");
+  await expect(button).toBeDisabled();
+  await setCode(page, 'print("mine")');
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  expect(await editorText(page)).toBe(sample);
+});
+
+// The line under the editor must name the keys of THIS keyboard, and those keys must run the code.
+// CodeMirror reads the keyboard from navigator.platform; so does the line. Both kinds are tried on
+// every engine, whatever machine the tests run on.
+for (const keyboard of [
+  { platform: "MacIntel", keys: ["⌘Command", "Return"], mod: "Meta" },
+  { platform: "Win32", keys: ["Ctrl", "Enter"], mod: "Control" },
+] as const) {
+  test(`the Run shortcut is written under the editor, and it is the one this keyboard has (${keyboard.platform})`, async ({ page }, info) => {
+    test.skip(!!info.project.use.hasTouch, "the line is for a keyboard; a touch device does not show it (next test)");
+    await page.addInitScript((platform) => {
+      Object.defineProperty(Navigator.prototype, "platform", { get: () => platform, configurable: true });
+    }, keyboard.platform);
+    await openCodeStep(page);
+    const hint = page.getByTestId("run-shortcut");
+    await expect(hint).toBeVisible();
+    await expect(hint).toContainText("While you type, you can run your code with");
+    await expect(hint.locator("kbd")).toHaveText([...keyboard.keys]);
+    // "⌘" is for the eye; a screen reader gets the key's name instead.
+    if (keyboard.mod === "Meta") await expect(hint.locator('kbd [aria-hidden="true"]')).toHaveText("⌘");
+    // The line sits right under the editor, in the muted text colour.
+    const [editor, line] = [(await page.locator(".cm-editor").boundingBox())!, (await hint.boundingBox())!];
+    expect(line.y).toBeGreaterThanOrEqual(editor.y + editor.height);
+    expect(line.y - (editor.y + editor.height)).toBeLessThan(24);
+    expect(await hint.evaluate((el) => getComputedStyle(el).color)).toBe(await token(page, "--color-text-muted"));
+
+    // It tells the truth: exactly these keys run the program.
+    expect(await modKey(page)).toBe(keyboard.mod);
+    await setCode(page, 'print("shortcut")');
+    await page.keyboard.press(`${keyboard.mod}+Enter`);
+    await expect(page.getByTestId("runner-output")).toHaveText("shortcut\n");
+  });
+}
+
+test("375 px: Start over is an icon with a name and a full-size target, 'Undo' is written out, and only a keyboard gets the shortcut line", async ({ page, isMobile }, info) => {
+  if (!isMobile) await page.setViewportSize({ width: 375, height: 740 });
+  await openStarterStep(page);
+  const button = page.getByTestId("start-over");
+  await setCode(page, 'print("mine")');
+  await expect(button).toBeEnabled();
+  await expect(button).toHaveAccessibleName("Start over");
+  await expect(button.locator(".tool-text")).toBeHidden(); // the icon alone: the row is short of room
+  await expect(button.locator("svg")).toBeVisible();
+  const target = (await button.boundingBox())!;
+  expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+
+  await button.click();
+  await expect(button).toHaveAttribute("data-state", "undo");
+  await expect(button.locator(".tool-text")).toBeVisible(); // the way back is spelled out
+  await expect(button).toHaveText("Undo");
+  const { scroll, client } = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+  expect(scroll).toBeLessThanOrEqual(client);
+
+  // The shortcut line: there with a mouse and keyboard, and not even an empty line on a touch device.
+  const hint = page.getByTestId("run-shortcut");
+  if (info.project.use.hasTouch) {
+    await expect(hint).toBeHidden();
+    expect(await hint.boundingBox()).toBeNull();
+  } else {
+    await expect(hint).toBeVisible();
+  }
+});
+
+for (const scheme of ["light", "dark"] as const) {
+  test(`Start over, its Undo and the shortcut line have no serious accessibility violations (${scheme})`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    await openStarterStep(page);
+    expect(await seriousViolations(page)).toEqual([]); // "Start over" waiting, nothing to reset yet
+    await setCode(page, 'print("mine")');
+    await page.getByTestId("start-over").click();
+    await expect(page.getByTestId("start-over")).toHaveAttribute("data-state", "undo");
+    expect(await seriousViolations(page)).toEqual([]);
+  });
+}

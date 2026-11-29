@@ -9,7 +9,7 @@
  * shadow trees, so the tokens still apply.
  */
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
-import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { defaultKeymap, history, historyKeymap, indentWithTab, isolateHistory } from "@codemirror/commands";
 import { python } from "@codemirror/lang-python";
 import { bracketMatching, HighlightStyle, indentOnInput, indentUnit, syntaxHighlighting } from "@codemirror/language";
 import { EditorState, StateEffect, StateField } from "@codemirror/state";
@@ -145,7 +145,10 @@ export function createEditor(o: EditorOptions): EditorHandle {
   return {
     getValue: () => view.state.doc.toString(),
     setValue(value) {
-      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value } });
+      // Its own undo step. Without the mark CodeMirror joins it to typing done less than 500 ms
+      // before (a change with no user event is "joinable"), and one Ctrl+Z after "Start over"
+      // would then also take back what the learner had just typed.
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: value }, annotations: isolateHistory.of("full") });
     },
     setErrorLine(line) {
       view.dispatch({ effects: setError.of(line) });

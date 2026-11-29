@@ -334,6 +334,7 @@
               status={sandbox}
               {failReason}
               bind:code
+              starter={ex.starter}
               id="code-{view.step}"
               label={t("lesson.program")}
               errorLine={view.phase === "feedback" ? (view.feedback?.errorLine ?? null) : null}

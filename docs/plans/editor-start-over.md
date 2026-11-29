@@ -29,6 +29,8 @@ görünür (tam ekran düğmesi orada gizli, bu düğme kalır).
 - `LessonFlow.svelte`: `starter={ex.starter}` (yalnız `code` ve `verbatim` adımları buraya düşer).
 - `Runner.svelte`: örnek program tek bir sabitte durur; hem ilk değer hem `starter` odur.
 - `starter` verilmezse düğme hiç çizilmez.
+- Başlangıç kodu boş olan adımda (`starter === ""`) düğme yine vardır: "başa dön" orada boş editör
+  demektir ve aynı şekilde geri alınır.
 
 İlk `code` değerini bileşenin içinde "hatırlamak" seçilmedi: dersin ilk kartı önizleme iken (§17.19)
 `code` daha sonra atanıyor; açık özellik kırılgan değil.
@@ -51,6 +53,8 @@ görünür (tam ekran düğmesi orada gizli, bu düğme kalır).
 - Çalışan program ve süren Check etkilenmez (kodlarını çoktan almışlardır); düğme o sırada da açık.
 - Ekran okuyucu: görünmeyen bir `role="status"` bölgesi "The code is back to how it started. Press
   Undo to get your code back." / "Your code is back." der. Düğmenin adı görünen yazısıyla aynıdır.
+  Öneri bittiğinde (öğrenci yazdı ya da editörde geri aldı) bölge boşaltılır: durum bölgesi yalnız
+  metni değişince okunur, bir sonraki "Start over" yeniden duyulmalı.
 - `{#key view.step}` her adımda `CodeWorkspace`'i yeniden kurduğu için `undo` adıma özeldir.
 
 **Editör yeniden yaratılmaz.** Sıfırlama, `bind:code` → `CodeEditor`'ın `value`'su → var olan
