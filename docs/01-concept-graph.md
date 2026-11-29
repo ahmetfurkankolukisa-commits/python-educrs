@@ -25,7 +25,7 @@
 | Önkoşul bağlantısı | 251 |
 | En uzun önkoşul zinciri (derinlik) | 18 adım |
 | En geniş katman | 20 kavram (aynı anda açık olabilecek seçenek sayısının üst sınırı) |
-| Yanılgı | 43 (bunlarla bağlantılı 40 kavram) |
+| Yanılgı | 44 (bunlarla bağlantılı 40 kavram) |
 | Proje | 17 |
 | Tahmini alıştırma sayısı | ~865 (kavram başına 5) |
 
@@ -162,7 +162,7 @@ flowchart TD
 | `cond.if` | if | `bool.compare` | 9 | `mc.assign-vs-equals` |
 | `bool.chained-compare` | Chained comparisons | `bool.and-or-not` | 10 |  |
 | `blocks.indentation` | Indentation and blocks | `cond.if` | 10 | `mc.indentation-cosmetic` |
-| `bool.truthiness` | Truthiness | `bool.and-or-not`, `cond.if` | 10 | `mc.space-is-empty` |
+| `bool.truthiness` | Truthiness | `bool.and-or-not`, `cond.if` | 10 | `mc.space-is-empty`, `mc.zero-text-is-false` |
 | `cond.else` | else | `cond.if` | 10 | `mc.else-needs-condition` |
 | `cond.elif` | elif chains | `cond.else` | 11 | `mc.elif-all-run`, `mc.separate-ifs-chain` |
 | `cond.nested` | Nested conditions | `cond.elif`, `blocks.indentation` | 12 |  |
@@ -383,6 +383,7 @@ flowchart TD
 | `mc.else-needs-condition` | else takes a condition too (else x > 5:). | `cond.else` | exception |
 | `mc.separate-ifs-chain` | Separate ifs one under another work like an elif chain: only one of them runs. | `cond.elif` | behavioral |
 | `mc.space-is-empty` | " " (a space) is empty text, so if treats it as False. | `bool.truthiness` | predict |
+| `mc.zero-text-is-false` | The text "0" counts as False, like the number 0. | `bool.truthiness` | predict |
 | `mc.indentation-cosmetic` | Indentation is only for looks; a line's block doesn't change behaviour. | `blocks.indentation` | behavioral |
 | `mc.loop-update-missing` | A while loop stops by itself eventually. | `loops.while`, `loops.infinite` | ast |
 | `mc.range-inclusive` | range(1, 5) includes 5. | `loops.range` | behavioral |

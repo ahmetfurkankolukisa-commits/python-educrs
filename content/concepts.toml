@@ -1393,6 +1393,12 @@ belief = "\" \" (a space) is empty text, so if treats it as False."
 detect = "predict"
 
 [[misconception]]
+id = "mc.zero-text-is-false"
+concepts = ["bool.truthiness"]
+belief = "The text \"0\" counts as False, like the number 0."
+detect = "predict"
+
+[[misconception]]
 id = "mc.indentation-cosmetic"
 concepts = ["blocks.indentation"]
 belief = "Indentation is only for looks; a line's block doesn't change behaviour."

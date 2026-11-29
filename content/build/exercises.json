@@ -1129,7 +1129,7 @@
     },
     {
       "concept": "bool.truthiness",
-      "contentHash": "8cd7bf1487089613",
+      "contentHash": "357a7fe94829e98c",
       "difficulty": "medium",
       "fill": {
         "answer": "\"\"",
@@ -1150,7 +1150,7 @@
             "message": "A space is still text, so `\" \"` is not empty and counts as `True`. Only `\"\"`, with nothing inside, counts as `False`."
           },
           "\"0\"": {
-            "id": "mc.space-is-empty",
+            "id": "mc.zero-text-is-false",
             "message": "`\"0\"` is text with one character in it, so it counts as `True`. Only empty text, `\"\"`, counts as `False`."
           }
         },

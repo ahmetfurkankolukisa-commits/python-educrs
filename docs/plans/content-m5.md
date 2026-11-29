@@ -59,7 +59,8 @@ Yerelde v1 (`main`) ve v2 (`f4/grader-explainer-v2`) açıklayıcısıyla denend
 
 - `mc.else-needs-condition` — "`else` da bir koşul alır (`else x > 5:`)." (cond.else; exception) → `cond.else/no-condition` "B" seçeneği.
 - `mc.separate-ifs-chain` — "Alt alta ayrı `if`'ler bir `elif` zinciri gibi yalnız birini çalıştırır." (cond.elif; behavioral) → `cond.elif/two-ifs` "big" seçeneği, `cond.elif/fill-elif` `if` kutucuğu, `cond.elif/grade-letters` yanılgı programı `wrong/separate-ifs.py` (önce `mc.elif-all-run` idi; ayrı `if` yazan öğrencinin inancı o değil). `mc.elif-all-run` derste `only-the-first` ve `order-matters` ile öğretilmeye devam ediyor.
-- `mc.space-is-empty` — "`\" \"` (bir boşluk) boş metindir, `if` onu False sayar." (bool.truthiness; predict) → `bool.truthiness/space-is-text` "No name" seçeneği, `bool.truthiness/fill-empty` `" "` ve `"0"` kutucukları. (`"0"` tam olarak "boşluk boştur" inancı değil, "boş görünen metin False'tur" inancı; ayrı kimlik açılana kadar bu kimlikle etiketli, mesajı `"0"`'a özgü.)
+- `mc.space-is-empty` — "`\" \"` (bir boşluk) boş metindir, `if` onu False sayar." (bool.truthiness; predict) → `bool.truthiness/space-is-text` "No name" seçeneği, `bool.truthiness/fill-empty` `" "` kutucuğu.
+- `mc.zero-text-is-false` — "`\"0\"` metni de `0` sayısı gibi False sayılır." (bool.truthiness; predict; entegratör ekledi, doğrulamanın bulgusu üzerine) → `bool.truthiness/fill-empty` `"0"` kutucuğu.
 
 Her etiketin mesajı doğruyu söylüyor (B1, cümle ≤ 25 kelime, işleçler backtick içinde); üretilen geri bildirim `content/build/exercises.json`'da okundu. `capitals-first` "False" değişmedi (`mc.case-insensitive`).
 

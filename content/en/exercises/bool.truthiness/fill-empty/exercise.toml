@@ -15,4 +15,4 @@ explanation = "`\"\"` is empty text, and empty text counts as `False`. So Python
 
 [tile_misconceptions]
 '" "' = { id = "mc.space-is-empty", message = "A space is still text, so `\" \"` is not empty and counts as `True`. Only `\"\"`, with nothing inside, counts as `False`." }
-'"0"' = { id = "mc.space-is-empty", message = "`\"0\"` is text with one character in it, so it counts as `True`. Only empty text, `\"\"`, counts as `False`." }
+'"0"' = { id = "mc.zero-text-is-false", message = "`\"0\"` is text with one character in it, so it counts as `True`. Only empty text, `\"\"`, counts as `False`." }
