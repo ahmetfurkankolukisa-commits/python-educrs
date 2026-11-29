@@ -1,0 +1,26 @@
+id = "ex:numbers.float/average"
+concept = "numbers.float"
+type = "code"
+difficulty = "medium"
+title = "The middle of two numbers"
+prompt = """
+Show the average of `a` and `b`. The average is the two numbers added together, then divided by 2.
+
+The program already adds them and keeps the sum in `total`. For example, when `a = 4` and `b = 7`, it shows:
+
+    5.5
+
+Your program must work for **any** two numbers.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["a", "b"]
+tests = [{ a = 4, b = 7 }, { a = 10, b = 20 }]
+random = { count = 6, types = { a = "int", b = "int" } }
+
+[[hints]]
+text = "`total` already holds the sum. What do you need to do with it?"
+
+[[hints]]
+text = "Divide it by two: `print(total / 2)`."

@@ -1,0 +1,11 @@
+id = "ex:numbers.float/whole-answer"
+concept = "numbers.float"
+type = "predict-output"
+difficulty = "medium"
+title = "A whole answer"
+prompt = "Six divided by two is three. But what does Python show?"
+options = ["3.0", "3", "3.00"]
+explanation = "`/` always gives a float. Even when the answer is whole, Python shows it with `.0` at the end."
+
+[option_misconceptions]
+"3" = { id = "mc.int-division", message = "`/` always gives a float, even for two whole numbers. That is why Python shows `3.0`." }
