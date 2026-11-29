@@ -1,0 +1,10 @@
+{
+  "answer": "a1\na2\nb1\nb2",
+  "grader": 1,
+  "id": "ex:loops.nested/pairs",
+  "outcome": {
+    "error": null,
+    "stdout": "a1\na2\nb1\nb2\n"
+  },
+  "python": "3.14"
+}

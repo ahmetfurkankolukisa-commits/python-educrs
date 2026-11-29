@@ -1,0 +1,10 @@
+{
+  "answer": "count is 1\ncount is 1\ncount is 1\ncount is 1\ncount is 1",
+  "grader": 1,
+  "id": "ex:loops.while/forgot-the-step",
+  "outcome": {
+    "error": null,
+    "stdout": "count is 1\ncount is 1\ncount is 1\ncount is 1\ncount is 1\n"
+  },
+  "python": "3.14"
+}

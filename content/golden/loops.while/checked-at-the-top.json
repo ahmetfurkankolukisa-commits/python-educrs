@@ -1,0 +1,10 @@
+{
+  "answer": "2\n3",
+  "grader": 1,
+  "id": "ex:loops.while/checked-at-the-top",
+  "outcome": {
+    "error": null,
+    "stdout": "2\n3\n"
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,10 @@
+{
+  "answer": "0 1 2 3 4",
+  "grader": 1,
+  "id": "ex:loops.range/range-five",
+  "outcome": {
+    "error": null,
+    "stdout": "0 1 2 3 4 "
+  },
+  "python": "3.14"
+}

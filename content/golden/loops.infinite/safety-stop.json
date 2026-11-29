@@ -1,0 +1,10 @@
+{
+  "answer": "count is 1 after 100 rounds",
+  "grader": 1,
+  "id": "ex:loops.infinite/safety-stop",
+  "outcome": {
+    "error": null,
+    "stdout": "count is 1 after 100 rounds\n"
+  },
+  "python": "3.14"
+}

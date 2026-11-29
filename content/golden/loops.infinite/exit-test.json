@@ -1,0 +1,20 @@
+{
+  "answer": "==",
+  "grader": 1,
+  "id": "ex:loops.infinite/exit-test",
+  "outcomes": {
+    "<": {
+      "error": null,
+      "stdout": "1\n"
+    },
+    "==": {
+      "error": null,
+      "stdout": "1\n2\n3\n"
+    },
+    ">": {
+      "error": null,
+      "stdout": "1\n2\n3\n4\n"
+    }
+  },
+  "python": "3.14"
+}

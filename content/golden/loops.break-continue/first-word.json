@@ -1,0 +1,37 @@
+{
+  "grader": 1,
+  "id": "ex:loops.break-continue/first-word",
+  "misconceptions": {},
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "G\nr\na\nc\ne\n \nH\no\np\np\ne\nr\n",
+      "error": null,
+      "expected": "G\nr\na\nc\ne\n",
+      "inputs": {
+        "text": "Grace Hopper"
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 6,
+    "tests_total": 9
+  }
+}

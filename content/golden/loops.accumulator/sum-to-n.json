@@ -1,0 +1,82 @@
+{
+  "grader": 1,
+  "id": "ex:loops.accumulator/sum-to-n",
+  "misconceptions": {
+    "mc.accumulator-reset": {
+      "error": null,
+      "failed": {
+        "actual": "4\n",
+        "error": null,
+        "expected": "10\n",
+        "inputs": {
+          "n": 4
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.accumulator-reset",
+        "message": "Your total starts again in every round, because `total = 0` is inside the loop. Keep `total = 0` above the `for` line."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 1,
+      "tests_total": 9
+    },
+    "mc.range-inclusive": {
+      "error": null,
+      "failed": {
+        "actual": "6\n",
+        "error": null,
+        "expected": "10\n",
+        "inputs": {
+          "n": 4
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.range-inclusive",
+        "message": "Your total misses the last number. `range(1, n)` stops before `n`, so use `range(1, n + 1)`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 3,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "0\n",
+      "error": null,
+      "expected": "10\n",
+      "inputs": {
+        "n": 4
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 3,
+    "tests_total": 9
+  }
+}

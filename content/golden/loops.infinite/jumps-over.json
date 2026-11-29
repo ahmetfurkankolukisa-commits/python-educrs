@@ -1,0 +1,10 @@
+{
+  "answer": "n is 15",
+  "grader": 1,
+  "id": "ex:loops.infinite/jumps-over",
+  "outcome": {
+    "error": null,
+    "stdout": "n is 15\n"
+  },
+  "python": "3.14"
+}

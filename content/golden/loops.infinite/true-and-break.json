@@ -1,0 +1,10 @@
+{
+  "answer": "1\n2\n3\nDone",
+  "grader": 1,
+  "id": "ex:loops.infinite/true-and-break",
+  "outcome": {
+    "error": null,
+    "stdout": "1\n2\n3\nDone\n"
+  },
+  "python": "3.14"
+}

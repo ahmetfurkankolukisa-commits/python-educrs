@@ -1,0 +1,10 @@
+{
+  "answer": "h\ni\n!",
+  "grader": 1,
+  "id": "ex:loops.for-string/letters",
+  "outcome": {
+    "error": null,
+    "stdout": "h\ni\n!\n"
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,10 @@
+{
+  "answer": "[a]\n[ ]\n[b]",
+  "grader": 1,
+  "id": "ex:loops.for-string/space-counts",
+  "outcome": {
+    "error": null,
+    "stdout": "[a]\n[ ]\n[b]\n"
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,10 @@
+{
+  "answer": "6",
+  "grader": 1,
+  "id": "ex:loops.nested/how-many-times",
+  "outcome": {
+    "error": null,
+    "stdout": "6\n"
+  },
+  "python": "3.14"
+}

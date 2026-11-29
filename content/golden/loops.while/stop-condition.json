@@ -1,0 +1,20 @@
+{
+  "answer": "lives > 0",
+  "grader": 1,
+  "id": "ex:loops.while/stop-condition",
+  "outcomes": {
+    "lives > 0": {
+      "error": null,
+      "stdout": "lives: 3\nlives: 2\nlives: 1\nGame over\n"
+    },
+    "lives > 3": {
+      "error": null,
+      "stdout": "Game over\n"
+    },
+    "lives >= 0": {
+      "error": null,
+      "stdout": "lives: 3\nlives: 2\nlives: 1\nlives: 0\nGame over\n"
+    }
+  },
+  "python": "3.14"
+}

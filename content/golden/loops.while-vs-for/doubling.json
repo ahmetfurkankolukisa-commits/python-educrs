@@ -1,0 +1,10 @@
+{
+  "answer": "7 128",
+  "grader": 1,
+  "id": "ex:loops.while-vs-for/doubling",
+  "outcome": {
+    "error": null,
+    "stdout": "7 128\n"
+  },
+  "python": "3.14"
+}

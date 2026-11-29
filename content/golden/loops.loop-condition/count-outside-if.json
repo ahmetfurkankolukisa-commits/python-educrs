@@ -1,0 +1,10 @@
+{
+  "answer": "found n\nfound n\n6",
+  "grader": 1,
+  "id": "ex:loops.loop-condition/count-outside-if",
+  "outcome": {
+    "error": null,
+    "stdout": "found n\nfound n\n6\n"
+  },
+  "python": "3.14"
+}

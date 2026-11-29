@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:loops.range/count-to-n",
+  "misconceptions": {
+    "mc.range-inclusive": {
+      "error": null,
+      "failed": {
+        "actual": "1\n2\n",
+        "error": null,
+        "expected": "1\n2\n3\n",
+        "inputs": {
+          "n": 3
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.range-inclusive",
+        "message": "Your program stops one number too early. `range(1, n)` never includes `n`. Use `range(1, n + 1)`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 3,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "1\n2\n3\n",
+      "inputs": {
+        "n": 3
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 3,
+    "tests_total": 9
+  }
+}

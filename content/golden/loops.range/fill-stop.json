@@ -1,0 +1,20 @@
+{
+  "answer": "11",
+  "grader": 1,
+  "id": "ex:loops.range/fill-stop",
+  "outcomes": {
+    "10": {
+      "error": null,
+      "stdout": "1\n2\n3\n4\n5\n6\n7\n8\n9\n"
+    },
+    "11": {
+      "error": null,
+      "stdout": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n"
+    },
+    "9": {
+      "error": null,
+      "stdout": "1\n2\n3\n4\n5\n6\n7\n8\n"
+    }
+  },
+  "python": "3.14"
+}

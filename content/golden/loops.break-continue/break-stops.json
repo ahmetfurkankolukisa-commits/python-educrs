@@ -1,0 +1,10 @@
+{
+  "answer": "p\ny\nt",
+  "grader": 1,
+  "id": "ex:loops.break-continue/break-stops",
+  "outcome": {
+    "error": null,
+    "stdout": "p\ny\nt\n"
+  },
+  "python": "3.14"
+}

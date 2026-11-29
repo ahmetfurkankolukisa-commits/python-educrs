@@ -652,6 +652,1817 @@
       "type": "predict-output"
     },
     {
+      "concept": "loops.accumulator",
+      "contentHash": "113535a4e65375a2",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "total += n",
+        "expected_output": "15\n",
+        "explanation": "`total += n` adds the number of this round to the total and keeps the result in `total`.",
+        "template": "total = 0\nfor n in range(1, 6):\n    ____\nprint(total)",
+        "tile_feedback": {
+          "total + n": {
+            "output": "0\n"
+          },
+          "total = n": {
+            "output": "5\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "total += n",
+          "total = n",
+          "total + n"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.accumulator/add-each",
+      "prompt": "Fill the gap so the program adds up 1, 2, 3, 4 and 5, and prints `15`.",
+      "source": "original",
+      "title": "Add each number",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "word": "Ada"
+          },
+          {
+            "word": "hi there"
+          }
+        ]
+      },
+      "concept": "loops.accumulator",
+      "contentHash": "79f18716e5610c51",
+      "difficulty": "easy",
+      "hints": [
+        "Start a counter at 0 before the loop. Each character gives one round, so add 1 in each round.",
+        "`count = 0`, then `for letter in word:` with `count += 1` inside. Print `count` after the loop."
+      ],
+      "id": "ex:loops.accumulator/count-the-letters",
+      "misconceptions": [
+        {
+          "id": "mc.accumulator-reset",
+          "message": "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line.",
+          "program": "word = \"Ada\"\nfor letter in word:\n    count = 0\n    count += 1\nprint(count)\n"
+        }
+      ],
+      "prompt": "Count how many characters `word` has, with a loop. Print the count once, at the end. Spaces count too.\n\nFor example, when `word = \"Ada\"` the program prints `3`.\n\nYour program must work for **any** word.\n",
+      "solution": "word = \"Ada\"\ncount = 0\nfor letter in word:\n    count += 1\nprint(count)\n",
+      "source": "original",
+      "starter": "word = \"Ada\"\n# Count the characters here\n",
+      "title": "Count the characters",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "word": "Ada"
+          },
+          {
+            "word": "hi there"
+          }
+        ]
+      },
+      "concept": "loops.accumulator",
+      "contentHash": "5b2f1c7e5c94cfe9",
+      "difficulty": "medium",
+      "hints": [
+        "`result` starts as the empty string `\"\"`, before the loop. In each round, add the letter two times.",
+        "Inside `for letter in word:` write `result += letter + letter`. Print `result` after the loop."
+      ],
+      "id": "ex:loops.accumulator/double-letters",
+      "misconceptions": [
+        {
+          "id": "mc.accumulator-reset",
+          "message": "Only the last letter is left, because `result = \"\"` is inside the loop and empties it in every round. Put `result = \"\"` above the `for` line.",
+          "program": "word = \"Ada\"\nfor letter in word:\n    result = \"\"\n    result += letter + letter\nprint(result)\n"
+        }
+      ],
+      "prompt": "Build a new string in `result` where every character of `word` comes twice. Print `result` once, at the end.\n\nFor example, when `word = \"Ada\"` the program prints:\n\n    AAddaa\n\nYour program must work for **any** word.\n",
+      "solution": "word = \"Ada\"\nresult = \"\"\nfor letter in word:\n    result += letter + letter\nprint(result)\n",
+      "source": "original",
+      "starter": "word = \"Ada\"\nresult = \"\"\n# Build result here\n\nprint(result)\n",
+      "title": "Double every letter",
+      "type": "code"
+    },
+    {
+      "concept": "loops.accumulator",
+      "contentHash": "14013baf851f648a",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.accumulator/reset-inside",
+      "predict": {
+        "answer": "3",
+        "explanation": "`total = 0` is inside the loop, so it runs in every round. In the last round, `total` goes back to 0 and then gets 3. So the program prints 3, not 6.\n",
+        "option_misconceptions": {
+          "6": {
+            "id": "mc.accumulator-reset",
+            "message": "`total = 0` is inside the loop, so the total starts again in every round. Only the last number is kept. Put `total = 0` above the `for` line."
+          }
+        },
+        "options": [
+          "6",
+          "3",
+          "0",
+          "Error"
+        ],
+        "program": "for n in range(1, 4):\n    total = 0\n    total += n\nprint(total)\n"
+      },
+      "prompt": "Look at where `total = 0` is. What will this program print?",
+      "source": "original",
+      "title": "A total that starts again",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.accumulator",
+      "contentHash": "6313f3a75d488c73",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.accumulator/running-total",
+      "predict": {
+        "answer": "1\n3\n6",
+        "explanation": "The total grows in each round: 0 + 1 is 1, then 1 + 2 is 3, then 3 + 3 is 6. The `print` is in the block, so it shows the total after every round.\n",
+        "option_misconceptions": {},
+        "options": [
+          "1\n3\n6",
+          "6",
+          "1\n2\n3",
+          "Error"
+        ],
+        "program": "total = 0\nfor n in range(1, 4):\n    total += n\n    print(total)\n"
+      },
+      "prompt": "Here the `print` is inside the loop. What will this program print?",
+      "source": "original",
+      "title": "Watch the total grow",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 4
+          },
+          {
+            "n": 1
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "concept": "loops.accumulator",
+      "contentHash": "d62cb5b4d82e5fb1",
+      "difficulty": "medium",
+      "hints": [
+        "`total` starts at 0 before the loop. In each round, add the number of that round to it.",
+        "Write `for i in range(1, n + 1):` and, inside it, `total += i`. Keep `print(total)` after the loop."
+      ],
+      "id": "ex:loops.accumulator/sum-to-n",
+      "misconceptions": [
+        {
+          "id": "mc.accumulator-reset",
+          "message": "Your total starts again in every round, because `total = 0` is inside the loop. Keep `total = 0` above the `for` line.",
+          "program": "n = 4\nfor i in range(1, n + 1):\n    total = 0\n    total += i\nprint(total)\n"
+        },
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your total misses the last number. `range(1, n)` stops before `n`, so use `range(1, n + 1)`.",
+          "program": "n = 4\ntotal = 0\nfor i in range(1, n):\n    total += i\nprint(total)\n"
+        }
+      ],
+      "prompt": "Add up all the whole numbers from 1 to `n`, and print the total once, at the end.\n\nFor example, when `n = 4` the program prints `10`, because 1 + 2 + 3 + 4 is 10. When `n` is 0 or less, it prints `0`.\n\nYour program must work for **any** whole number.\n",
+      "solution": "n = 4\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(total)\n",
+      "source": "original",
+      "starter": "n = 4\ntotal = 0\n# Add up the numbers here\n\nprint(total)\n",
+      "title": "Add up to n",
+      "type": "code"
+    },
+    {
+      "concept": "loops.break-continue",
+      "contentHash": "c90964dd2613e7ff",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.break-continue/break-stops",
+      "predict": {
+        "answer": "p\ny\nt",
+        "explanation": "The loop prints `p`, `y` and `t`. When `letter` is `h`, `break` ends the loop before the `print`. So `h`, `o` and `n` are never printed.\n",
+        "option_misconceptions": {},
+        "options": [
+          "p\ny\nt",
+          "p\ny\nt\nh",
+          "p\ny\nt\no\nn",
+          "Error"
+        ],
+        "program": "for letter in \"python\":\n    if letter == \"h\":\n        break\n    print(letter)\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "Stop at h",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.break-continue",
+      "contentHash": "da4a6cf29b855524",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.break-continue/continue-skips",
+      "predict": {
+        "answer": "1 2 4 5",
+        "explanation": "When `n` is 3, `continue` skips the `print` and goes on with the next round. So only 3 is missing. With `break`, the program would print only `1 2`.\n",
+        "option_misconceptions": {},
+        "options": [
+          "1 2",
+          "1 2 4 5",
+          "1 2 3 4 5",
+          "Error"
+        ],
+        "program": "for n in range(1, 6):\n    if n == 3:\n        continue\n    print(n, end=\" \")\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "Skip the 3",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "text"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "text": "str"
+          }
+        },
+        "tests": [
+          {
+            "text": "Grace Hopper"
+          },
+          {
+            "text": "hello"
+          },
+          {
+            "text": "a b c"
+          }
+        ]
+      },
+      "concept": "loops.break-continue",
+      "contentHash": "3d01fe9fbb64b754",
+      "difficulty": "medium",
+      "hints": [
+        "Before you print a character, check if it is a space. If it is, the loop should end.",
+        "Inside the loop, write `if ch == \" \":` with `break` under it. Put `print(ch)` after the `if`, still inside the loop."
+      ],
+      "id": "ex:loops.break-continue/first-word",
+      "misconceptions": [],
+      "prompt": "Print the characters of `text` one on each line, but stop at the first space. If `text` has no space, print all of it.\n\nFor example, when `text = \"Grace Hopper\"` the program prints:\n\n    G\n    r\n    a\n    c\n    e\n\nYour program must work for **any** text.\n",
+      "solution": "text = \"Grace Hopper\"\nfor ch in text:\n    if ch == \" \":\n        break\n    print(ch)\n",
+      "source": "original",
+      "starter": "text = \"Grace Hopper\"\nfor ch in text:\n    print(ch)\n",
+      "title": "Stop at the first space",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "text"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "text": "str"
+          }
+        },
+        "tests": [
+          {
+            "text": "hi there"
+          },
+          {
+            "text": "a b c"
+          },
+          {
+            "text": "Ada"
+          }
+        ]
+      },
+      "concept": "loops.break-continue",
+      "contentHash": "426852e7ec921c2a",
+      "difficulty": "medium",
+      "hints": [
+        "In each round, first check if the character is a space. A space should not be printed, but the loop must go on.",
+        "Inside the loop, write `if ch == \" \":` with `continue` under it. The `print(ch, end=\"\")` comes after the `if`."
+      ],
+      "id": "ex:loops.break-continue/no-spaces",
+      "misconceptions": [],
+      "prompt": "Print all the characters of `text` on one line, but leave out every space. Use `continue` to skip a space.\n\nFor example, when `text = \"hi there\"` the program prints:\n\n    hithere\n\nYour program must work for **any** text.\n",
+      "solution": "text = \"hi there\"\nfor ch in text:\n    if ch == \" \":\n        continue\n    print(ch, end=\"\")\n",
+      "source": "original",
+      "starter": "text = \"hi there\"\nfor ch in text:\n    print(ch, end=\"\")\n",
+      "title": "Leave out the spaces",
+      "type": "code"
+    },
+    {
+      "concept": "loops.break-continue",
+      "contentHash": "bb3f061d220d6162",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "continue",
+        "expected_output": "1\n3\n5\n",
+        "explanation": "For an even number, `continue` skips the `print` and goes on with the next number. `break` would end the whole loop at 2.",
+        "template": "for n in range(1, 7):\n    if n % 2 == 0:\n        ____\n    print(n)",
+        "tile_feedback": {
+          "break": {
+            "output": "1\n"
+          },
+          "print(\"even\")": {
+            "output": "1\neven\n2\n3\neven\n4\n5\neven\n6\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "continue",
+          "break",
+          "print(\"even\")"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.break-continue/skip-or-stop",
+      "prompt": "Fill the gap so the program prints only the odd numbers: 1, 3 and 5.",
+      "source": "original",
+      "title": "Only the odd numbers",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "word": "Ada"
+          },
+          {
+            "word": "hi there"
+          }
+        ]
+      },
+      "concept": "loops.for-string",
+      "contentHash": "8719219b3d349496",
+      "difficulty": "medium",
+      "hints": [
+        "Loop over `word` as before. `print` normally starts a new line after each value. Do you remember how to change what comes at the end?",
+        "Inside the loop, use `print(letter, end=\".\")`. Then each dot is printed instead of a new line."
+      ],
+      "id": "ex:loops.for-string/dotted",
+      "misconceptions": [],
+      "prompt": "Print every character of `word` with a dot after it, all on **one** line.\n\nFor example, when `word = \"Ada\"` the program prints:\n\n    A.d.a.\n\nYour program must work for **any** word.\n",
+      "solution": "word = \"Ada\"\nfor letter in word:\n    print(letter, end=\".\")\n",
+      "source": "original",
+      "starter": "word = \"Ada\"\nfor letter in word:\n    print(letter)\n",
+      "title": "Dots between letters",
+      "type": "code"
+    },
+    {
+      "concept": "loops.for-string",
+      "contentHash": "31ad06eac119659c",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.for-string/inside-or-after",
+      "predict": {
+        "answer": "o\n-\nk\n-\nend",
+        "explanation": "Both lines with 4 spaces in front belong to the loop's block. So each round prints a letter and then `-`. The last line has no spaces, so it runs once, after the loop.\n",
+        "option_misconceptions": {
+          "o\nk\n-\nend": {
+            "id": "mc.indentation-cosmetic",
+            "message": "The spaces decide where a line belongs. `print(\"-\")` has 4 spaces in front, so it is in the loop's block and runs in every round."
+          }
+        },
+        "options": [
+          "o\n-\nk\n-\nend",
+          "o\nk\n-\nend",
+          "o\nk\nend",
+          "Error"
+        ],
+        "program": "for letter in \"ok\":\n    print(letter)\n    print(\"-\")\nprint(\"end\")\n"
+      },
+      "prompt": "Look closely at the spaces in front of each line. What will this program print?",
+      "source": "original",
+      "title": "Inside or after the loop?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.for-string",
+      "contentHash": "f8f0c4a5e73631e4",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.for-string/letters",
+      "predict": {
+        "answer": "h\ni\n!",
+        "explanation": "The string `\"hi!\"` has three characters: `h`, `i` and `!`. The loop prints each one on its own line. The `!` is a character too.\n",
+        "option_misconceptions": {},
+        "options": [
+          "h\ni\n!",
+          "hi!",
+          "h\ni",
+          "Error"
+        ],
+        "program": "for ch in \"hi!\":\n    print(ch)\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "One character at a time",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.for-string",
+      "contentHash": "f7c0071fb35dde60",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "name",
+        "expected_output": "A\nd\na\n",
+        "explanation": "Without quotes, `name` is the variable, so the loop visits the letters of `\"Ada\"`.",
+        "template": "name = \"Ada\"\nfor letter in ____:\n    print(letter)",
+        "tile_feedback": {
+          "\"name\"": {
+            "output": "n\na\nm\ne\n"
+          },
+          "Name": {
+            "error": "NameError",
+            "explanation": {
+              "id": "name.case",
+              "lineno": 2,
+              "params": {
+                "name": "Name",
+                "suggestion": "name"
+              }
+            }
+          }
+        },
+        "tile_misconceptions": {
+          "\"name\"": {
+            "id": "mc.quoted-name",
+            "message": "With quotes, `\"name\"` is just the word name, so the loop visits n, a, m and e. Without quotes, it visits the letters stored in the variable."
+          }
+        },
+        "tiles": [
+          "name",
+          "\"name\"",
+          "Name"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.for-string/loop-over-name",
+      "prompt": "Fill the gap so the program prints `A`, `d` and `a`, each on its own line.",
+      "source": "original",
+      "title": "Loop over a name",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "loops.for-string",
+      "contentHash": "2751119e064bda85",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.for-string/space-counts",
+      "predict": {
+        "answer": "[a]\n[ ]\n[b]",
+        "explanation": "`\"a b\"` has three characters: `a`, a space, and `b`. The loop does not skip the space, so one line shows `[ ]`.\n",
+        "option_misconceptions": {},
+        "options": [
+          "[a]\n[b]",
+          "[a]\n[ ]\n[b]",
+          "[a b]",
+          "Error"
+        ],
+        "program": "for c in \"a b\":\n    print(\"[\" + c + \"]\")\n"
+      },
+      "prompt": "Each character is shown between `[` and `]`. What will this program print?",
+      "source": "original",
+      "title": "Does a space count?",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "word": "Ada"
+          },
+          {
+            "word": "hi there"
+          }
+        ]
+      },
+      "concept": "loops.for-string",
+      "contentHash": "7480bf250659c817",
+      "difficulty": "easy",
+      "hints": [
+        "A `for` loop gives you one character in each round. Pick a name for it, such as `letter`.",
+        "Write `for letter in word:` and, on the next line with 4 spaces in front, `print(letter)`."
+      ],
+      "id": "ex:loops.for-string/spell-it",
+      "misconceptions": [],
+      "prompt": "Write a `for` loop that prints each character of `word` on its own line.\n\nFor example, when `word = \"Ada\"` the program prints:\n\n    A\n    d\n    a\n\nYour program must work for **any** word.\n",
+      "solution": "word = \"Ada\"\nfor letter in word:\n    print(letter)\n",
+      "source": "original",
+      "starter": "word = \"Ada\"\n# Write your for loop here\n",
+      "title": "Spell it out",
+      "type": "code"
+    },
+    {
+      "concept": "loops.infinite",
+      "contentHash": "3278ea37f7554071",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "==",
+        "expected_output": "1\n2\n3\n",
+        "explanation": "The loop prints `count` first. When `count == 3` is `True`, `break` ends the loop, so 3 is the last number.",
+        "template": "count = 1\nwhile True:\n    print(count)\n    if count ____ 3:\n        break\n    count += 1",
+        "tile_feedback": {
+          "<": {
+            "output": "1\n"
+          },
+          ">": {
+            "output": "1\n2\n3\n4\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "==",
+          "<",
+          ">"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.infinite/exit-test",
+      "prompt": "Fill the gap so the program prints 1, 2 and 3, each on its own line.",
+      "source": "original",
+      "title": "When to break",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 3
+          },
+          {
+            "n": 1
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "concept": "loops.infinite",
+      "contentHash": "e780cf414720aa9f",
+      "difficulty": "medium",
+      "hints": [
+        "Press **Run** and look at the numbers. Does `n` ever change inside the loop?",
+        "Each round, `n` must get smaller by 1. Add `n -= 1` inside the loop, under `print(n)`."
+      ],
+      "id": "ex:loops.infinite/fix-the-countdown",
+      "misconceptions": [
+        {
+          "id": "mc.loop-update-missing",
+          "message": "Your loop does not stop by itself: `n` never changes, so `n > 0` stays `True`. Add `n -= 1` inside the loop.",
+          "program": "n = 3\nrounds = 0\nwhile n > 0:\n    print(n)\n    rounds += 1\n    if rounds == 100:\n        break\nprint(\"Liftoff!\")\n"
+        }
+      ],
+      "prompt": "This countdown should print `n`, then each number below it down to 1, and then `Liftoff!`. But the loop never ends. Only the safety stop ends it after 100 rounds.\n\nFind the missing line and add it. You can keep the safety stop or remove it.\n\nFor example, when `n = 3` the program should print:\n\n    3\n    2\n    1\n    Liftoff!\n",
+      "solution": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Liftoff!\")\n",
+      "source": "original",
+      "starter": "n = 3\nrounds = 0\nwhile n > 0:\n    print(n)\n    rounds += 1\n    if rounds == 100:\n        break\nprint(\"Liftoff!\")\n",
+      "title": "Fix the countdown",
+      "type": "code"
+    },
+    {
+      "concept": "loops.infinite",
+      "contentHash": "7e50213ffd74979a",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:loops.infinite/jumps-over",
+      "predict": {
+        "answer": "n is 15",
+        "explanation": "`n` goes 3, 6, 9, 12, 15. It jumps over 10, so `n != 10` never becomes `False`. Only the safety stop ends the loop. With `n < 10` as the condition, the loop would stop at 12 by itself.\n",
+        "option_misconceptions": {},
+        "options": [
+          "n is 10",
+          "n is 15",
+          "n is 9",
+          "Error"
+        ],
+        "program": "n = 0\nrounds = 0\nwhile n != 10:\n    n += 3\n    rounds += 1\n    if rounds == 5:\n        break\nprint(\"n is\", n)\n"
+      },
+      "prompt": "The loop should stop when `n` is 10. It has a safety stop after 5 rounds. What does it print?\n",
+      "source": "original",
+      "title": "Jumping over the target",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.infinite",
+      "contentHash": "0a2ddc8191e03eb2",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.infinite/safety-stop",
+      "predict": {
+        "answer": "count is 1 after 100 rounds",
+        "explanation": "Nothing in the loop changes `count`. It stays 1, so `count <= 3` stays `True` forever. Only `rounds` grows, and the safety stop ends the loop after 100 rounds. The fix is `count += 1` inside the loop.\n",
+        "option_misconceptions": {
+          "count is 4 after 3 rounds": {
+            "id": "mc.loop-update-missing",
+            "message": "A loop does not stop by itself. Nothing in this loop changes `count`, so `count <= 3` stays `True`. Without the safety stop, the loop would never end."
+          }
+        },
+        "options": [
+          "count is 4 after 3 rounds",
+          "count is 1 after 100 rounds",
+          "count is 3 after 3 rounds",
+          "Error"
+        ],
+        "program": "count = 1\nrounds = 0\nwhile count <= 3:\n    rounds += 1\n    if rounds == 100:\n        break\nprint(\"count is\", count, \"after\", rounds, \"rounds\")\n"
+      },
+      "prompt": "This loop has a bug. The last two lines in the loop are a safety stop: they end the loop after 100 rounds. What does the program print?\n",
+      "source": "original",
+      "title": "Saved by the safety stop",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.infinite",
+      "contentHash": "88b33ada55ea4a7c",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.infinite/true-and-break",
+      "predict": {
+        "answer": "1\n2\n3\nDone",
+        "explanation": "`while True` would go on forever, but `break` ends the loop. When `count` is 3, the program prints 3 and then reaches `break`. Then `Done` is printed.\n",
+        "option_misconceptions": {},
+        "options": [
+          "1\n2\n3\nDone",
+          "1\n2\nDone",
+          "Nothing: it never stops.",
+          "Error"
+        ],
+        "program": "count = 1\nwhile True:\n    print(count)\n    if count == 3:\n        break\n    count += 1\nprint(\"Done\")\n"
+      },
+      "prompt": "The condition is always `True`. What does this program print?",
+      "source": "original",
+      "title": "while True",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 7
+          },
+          {
+            "n": 6
+          },
+          {
+            "n": 0
+          },
+          {
+            "n": -3
+          }
+        ]
+      },
+      "concept": "loops.infinite",
+      "contentHash": "ea671ff665bce882",
+      "difficulty": "hard",
+      "hints": [
+        "With an odd number, `n` jumps from 1 to -1. It is never exactly 0, so `n != 0` stays `True`.",
+        "Let the loop go on only while `n` is more than 0: `while n > 0:`."
+      ],
+      "id": "ex:loops.infinite/wrong-way",
+      "misconceptions": [],
+      "prompt": "This loop counts down in twos and stops at 0. With `n = 6` it works: it prints 6, 4 and 2. But with `n = 7` it prints 7, 5, 3, 1, -1 ... and only the safety stop ends it.\n\nChange the condition so the loop stops for **every** number. It should print only numbers above 0, and then `Done`.\n\nFor example, when `n = 7` the program should print:\n\n    7\n    5\n    3\n    1\n    Done\n",
+      "solution": "n = 7\nwhile n > 0:\n    print(n)\n    n -= 2\nprint(\"Done\")\n",
+      "source": "original",
+      "starter": "n = 7\nrounds = 0\nwhile n != 0:\n    print(n)\n    n -= 2\n    rounds += 1\n    if rounds == 100:\n        break\nprint(\"Done\")\n",
+      "title": "Counting down in twos",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 10
+          },
+          {
+            "n": 9
+          },
+          {
+            "n": 2
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "concept": "loops.loop-condition",
+      "contentHash": "c445d5a5db01b808",
+      "difficulty": "hard",
+      "hints": [
+        "You need three things: a total that starts at 0, a loop over 1 to `n`, and an `if` that lets only some numbers in.",
+        "`total = 0`, then `for i in range(1, n + 1):`, then `if i % 3 == 0:` with `total += i` under it. Print `total` after the loop."
+      ],
+      "id": "ex:loops.loop-condition/add-multiples",
+      "misconceptions": [
+        {
+          "id": "mc.accumulator-reset",
+          "message": "Your total starts again in every round, because `total = 0` is inside the loop. Put `total = 0` above the `for` line.",
+          "program": "n = 10\nfor i in range(1, n + 1):\n    total = 0\n    if i % 3 == 0:\n        total += i\nprint(total)\n"
+        },
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your loop stops before `n`, so `n` itself is never added. Use `range(1, n + 1)`.",
+          "program": "n = 10\ntotal = 0\nfor i in range(1, n):\n    if i % 3 == 0:\n        total += i\nprint(total)\n"
+        }
+      ],
+      "prompt": "Add up the numbers from 1 to `n` that can be divided by 3, and print the total at the end.\n\nFor example, when `n = 10` the program prints `18`, because 3 + 6 + 9 is 18. When there is no such number, it prints `0`.\n\nYour program must work for **any** whole number.\n",
+      "solution": "n = 10\ntotal = 0\nfor i in range(1, n + 1):\n    if i % 3 == 0:\n        total += i\nprint(total)\n",
+      "source": "original",
+      "starter": "n = 10\n# Add up the numbers that can be divided by 3\n",
+      "title": "Add the threes",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "word": "Margaret"
+          },
+          {
+            "word": "Ada"
+          },
+          {
+            "word": "banana"
+          },
+          {
+            "word": "hello"
+          }
+        ]
+      },
+      "concept": "loops.loop-condition",
+      "contentHash": "6a43922529810a26",
+      "difficulty": "medium",
+      "hints": [
+        "Start a counter at 0 before the loop. In each round, check if the letter is `\"a\"`, and only then add 1.",
+        "Inside `for letter in word:` write `if letter == \"a\":`, and under it, with 8 spaces in front, `count += 1`."
+      ],
+      "id": "ex:loops.loop-condition/count-a",
+      "misconceptions": [
+        {
+          "id": "mc.indentation-cosmetic",
+          "message": "Your program counts every character. `count += 1` must be inside the `if`, with 4 more spaces in front than the `if` line.",
+          "program": "word = \"Margaret\"\ncount = 0\nfor letter in word:\n    if letter == \"a\":\n        pass\n    count += 1\nprint(count)\n"
+        },
+        {
+          "id": "mc.accumulator-reset",
+          "message": "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line.",
+          "program": "word = \"Margaret\"\nfor letter in word:\n    count = 0\n    if letter == \"a\":\n        count += 1\nprint(count)\n"
+        }
+      ],
+      "prompt": "Count how many times the small letter `a` appears in `word`, and print the count at the end. A capital `A` does not count.\n\nFor example, when `word = \"Margaret\"` the program prints `2`. When `word = \"Ada\"` it prints `1`.\n\nYour program must work for **any** word.\n",
+      "solution": "word = \"Margaret\"\ncount = 0\nfor letter in word:\n    if letter == \"a\":\n        count += 1\nprint(count)\n",
+      "source": "original",
+      "starter": "word = \"Margaret\"\ncount = 0\n# Count the small a's here\n\nprint(count)\n",
+      "title": "Count the small a's",
+      "type": "code"
+    },
+    {
+      "concept": "loops.loop-condition",
+      "contentHash": "f4c43cd8cb8540cb",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.loop-condition/count-outside-if",
+      "predict": {
+        "answer": "found n\nfound n\n6",
+        "explanation": "`print(\"found n\")` is inside the `if`, so it runs only for the two `n` letters. But `count += 1` has only 4 spaces in front. It is in the loop, not in the `if`, so it runs in all 6 rounds.\n",
+        "option_misconceptions": {
+          "found n\nfound n\n2": {
+            "id": "mc.indentation-cosmetic",
+            "message": "The spaces decide which block a line is in. `count += 1` lines up with the `if`, not with the `print` under it. So it runs in every round of the loop."
+          }
+        },
+        "options": [
+          "found n\nfound n\n6",
+          "found n\nfound n\n2",
+          "found n\n6",
+          "Error"
+        ],
+        "program": "count = 0\nfor letter in \"banana\":\n    if letter == \"n\":\n        print(\"found n\")\n    count += 1\nprint(count)\n"
+      },
+      "prompt": "Look at the spaces in front of `count += 1`. What will this program print?",
+      "source": "original",
+      "title": "Inside the if, or not?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.loop-condition",
+      "contentHash": "a7ce9e170e4319b2",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.loop-condition/count-the-as",
+      "predict": {
+        "answer": "3",
+        "explanation": "`count += 1` is inside the `if`, so it only runs when the letter is `a`. `\"banana\"` has three of them.\n",
+        "option_misconceptions": {},
+        "options": [
+          "3",
+          "6",
+          "1",
+          "Error"
+        ],
+        "program": "count = 0\nfor letter in \"banana\":\n    if letter == \"a\":\n        count += 1\nprint(count)\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "How many a's?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.loop-condition",
+      "contentHash": "628a57134f72bcf5",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "n % 2 == 0",
+        "expected_output": "30\n",
+        "explanation": "An even number leaves nothing over when you divide it by 2, so `n % 2 == 0` is `True` for 2, 4, 6, 8 and 10.",
+        "template": "total = 0\nfor n in range(1, 11):\n    if ____:\n        total += n\nprint(total)",
+        "tile_feedback": {
+          "n % 2 == 1": {
+            "output": "25\n"
+          },
+          "n == 2": {
+            "output": "2\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "n % 2 == 0",
+          "n % 2 == 1",
+          "n == 2"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.loop-condition/even-only",
+      "prompt": "Fill the gap so the program adds up only the even numbers from 1 to 10: 2 + 4 + 6 + 8 + 10. It should print `30`.",
+      "source": "original",
+      "title": "Add only the even numbers",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "limit"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "limit": "int"
+          }
+        },
+        "tests": [
+          {
+            "limit": 7
+          },
+          {
+            "limit": 3
+          },
+          {
+            "limit": 0
+          }
+        ]
+      },
+      "concept": "loops.loop-condition",
+      "contentHash": "76961ee02ed71904",
+      "difficulty": "medium",
+      "hints": [
+        "Loop from 1 to `limit` with `range`, and remember that the stop is not included. A number can be divided by 3 when `n % 3 == 0`.",
+        "Inside `for n in range(1, limit + 1):` use `if n % 3 == 0:` to print `\"Fizz\"`, and `else:` to print `n`."
+      ],
+      "id": "ex:loops.loop-condition/fizz",
+      "misconceptions": [
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your program stops one number too early. `range(1, limit)` never includes `limit`, so use `range(1, limit + 1)`.",
+          "program": "limit = 7\nfor n in range(1, limit):\n    if n % 3 == 0:\n        print(\"Fizz\")\n    else:\n        print(n)\n"
+        }
+      ],
+      "prompt": "Go through the numbers from 1 to `limit`. Print `Fizz` instead of the number when it can be divided by 3. Print the number itself in all other rounds.\n\nFor example, when `limit = 7` the program prints:\n\n    1\n    2\n    Fizz\n    4\n    5\n    Fizz\n    7\n\nYour program must work for **any** whole number.\n",
+      "solution": "limit = 7\nfor n in range(1, limit + 1):\n    if n % 3 == 0:\n        print(\"Fizz\")\n    else:\n        print(n)\n",
+      "source": "original",
+      "starter": "limit = 7\nfor n in range(1, limit + 1):\n    print(n)\n",
+      "title": "Fizz",
+      "type": "code"
+    },
+    {
+      "concept": "loops.nested",
+      "contentHash": "2ee51dd89f8996dc",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:loops.nested/break-inner",
+      "predict": {
+        "answer": "0 0\n1 0\n2 0\nend",
+        "explanation": "When `col` is 1, `break` ends the **inner** loop only. The outer loop goes on with the next `row`. So each row prints only `col` 0.\n",
+        "option_misconceptions": {},
+        "options": [
+          "0 0\nend",
+          "0 0\n1 0\n2 0\nend",
+          "0 0\n0 2\n1 0\n1 2\n2 0\n2 2\nend",
+          "Error"
+        ],
+        "program": "for row in range(3):\n    for col in range(3):\n        if col == 1:\n            break\n        print(row, col)\nprint(\"end\")\n"
+      },
+      "prompt": "The `break` is in the inner loop. What will this program print?",
+      "source": "original",
+      "title": "Which loop does break end?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.nested",
+      "contentHash": "e83ac7997dd4fe95",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "print()",
+        "expected_output": "****\n****\n****\n",
+        "explanation": "The inner loop prints 4 stars on one line. Then `print()` prints nothing but a new line, so the next row starts below.",
+        "template": "for row in range(3):\n    for col in range(4):\n        print(\"*\", end=\"\")\n    ____",
+        "tile_feedback": {
+          "print(\"*\")": {
+            "output": "*****\n*****\n*****\n"
+          },
+          "print(end=\"\")": {
+            "output": "************"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "print()",
+          "print(\"*\")",
+          "print(end=\"\")"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.nested/end-the-row",
+      "prompt": "Fill the gap so the program draws 3 rows with 4 stars in each row.",
+      "source": "original",
+      "title": "End the row",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "loops.nested",
+      "contentHash": "d76b0e7710e28267",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.nested/how-many-times",
+      "predict": {
+        "answer": "6",
+        "explanation": "The outer loop has 2 rounds. In each of them, the inner loop has 3 rounds. So `count += 1` runs 2 × 3 = 6 times.\n",
+        "option_misconceptions": {},
+        "options": [
+          "6",
+          "5",
+          "3",
+          "Error"
+        ],
+        "program": "count = 0\nfor i in range(2):\n    for j in range(3):\n        count += 1\nprint(count)\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "How many rounds?",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.nested",
+      "contentHash": "a412bf77b8c8a8af",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.nested/pairs",
+      "predict": {
+        "answer": "a1\na2\nb1\nb2",
+        "explanation": "First `a` is `\"a\"`, and the inner loop runs fully: `a1`, `a2`. Then `a` is `\"b\"`, and the inner loop runs again: `b1`, `b2`.\n",
+        "option_misconceptions": {},
+        "options": [
+          "a1\na2\nb1\nb2",
+          "a1\nb2",
+          "a1\nb1\na2\nb2",
+          "Error"
+        ],
+        "program": "for a in \"ab\":\n    for b in \"12\":\n        print(a + b)\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "Letters and digits",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "width",
+          "height"
+        ],
+        "kind": "program-with-inputs",
+        "tests": [
+          {
+            "height": 3,
+            "width": 4
+          },
+          {
+            "height": 1,
+            "width": 1
+          },
+          {
+            "height": 2,
+            "width": 6
+          },
+          {
+            "height": 5,
+            "width": 2
+          },
+          {
+            "height": 0,
+            "width": 3
+          }
+        ]
+      },
+      "concept": "loops.nested",
+      "contentHash": "afb57422bf8e5094",
+      "difficulty": "medium",
+      "hints": [
+        "The outer loop goes over the rows, `height` times. The inner loop prints the signs of one row, `width` times.",
+        "Inside `for row in range(height):` put `for col in range(width):` with `print(\"#\", end=\"\")`. After the inner loop, add `print()`."
+      ],
+      "id": "ex:loops.nested/rectangle",
+      "misconceptions": [
+        {
+          "id": "mc.indentation-cosmetic",
+          "message": "Every `#` is on its own line, because `print()` is inside the inner loop. Move `print()` 4 spaces to the left, so it lines up with the inner `for`.",
+          "program": "width = 4\nheight = 3\nfor row in range(height):\n    for col in range(width):\n        print(\"#\", end=\"\")\n        print()\n"
+        }
+      ],
+      "prompt": "Draw a rectangle of `#` signs. It has `height` rows, and each row has `width` signs.\n\nFor example, when `width = 4` and `height = 3` the program prints:\n\n    ####\n    ####\n    ####\n\nYour program must work for **any** width and height.\n",
+      "solution": "width = 4\nheight = 3\nfor row in range(height):\n    for col in range(width):\n        print(\"#\", end=\"\")\n    print()\n",
+      "source": "original",
+      "starter": "width = 4\nheight = 3\n# Draw the rectangle here\n",
+      "title": "Draw a rectangle",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "steps"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "steps": "int"
+          }
+        },
+        "tests": [
+          {
+            "steps": 4
+          },
+          {
+            "steps": 1
+          },
+          {
+            "steps": 0
+          }
+        ]
+      },
+      "concept": "loops.nested",
+      "contentHash": "18b58a33c342e804",
+      "difficulty": "hard",
+      "hints": [
+        "The outer loop counts the rows from 1 to `steps`. In row number `i`, the inner loop prints `i` stars.",
+        "Write `for i in range(1, steps + 1):`, and inside it `for j in range(i):` with `print(\"*\", end=\"\")`. End each row with `print()`."
+      ],
+      "id": "ex:loops.nested/staircase",
+      "misconceptions": [
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your staircase is one row short. `range(1, steps)` stops before `steps`, so use `range(1, steps + 1)`.",
+          "program": "steps = 4\nfor i in range(1, steps):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()\n"
+        }
+      ],
+      "prompt": "Draw a staircase of stars with `steps` rows. The first row has 1 star, the second row has 2 stars, and so on.\n\nFor example, when `steps = 4` the program prints:\n\n    *\n    **\n    ***\n    ****\n\nYour program must work for **any** whole number. When `steps` is 0 or less, it prints nothing.\n",
+      "solution": "steps = 4\nfor i in range(1, steps + 1):\n    for j in range(i):\n        print(\"*\", end=\"\")\n    print()\n",
+      "source": "original",
+      "starter": "steps = 4\n# Draw the staircase here\n",
+      "title": "Staircase",
+      "type": "code"
+    },
+    {
+      "concept": "loops.range",
+      "contentHash": "2fe759d91afe0ba8",
+      "difficulty": "hard",
+      "hints": [],
+      "id": "ex:loops.range/change-the-loop-var",
+      "predict": {
+        "answer": "1 2 3 4 5",
+        "explanation": "Each round, `n` gets the next number from `range`: 1, 2, 3, 4, 5. The `n += 2` changes `n` only until the end of the round. It does not change which numbers come next.\n",
+        "option_misconceptions": {
+          "1 3 5": {
+            "id": "mc.loop-var-control",
+            "message": "Changing `n` in the block does not skip any numbers. Each round, `n` simply gets the next number from `range`."
+          },
+          "1 4": {
+            "id": "mc.loop-var-control",
+            "message": "Changing `n` in the block does not change the next round. Each round, `n` simply gets the next number from `range`."
+          }
+        },
+        "options": [
+          "1 2 3 4 5",
+          "1 4",
+          "1 3 5",
+          "Error"
+        ],
+        "program": "for n in range(1, 6):\n    print(n, end=\" \")\n    n += 2\n"
+      },
+      "prompt": "The block adds 2 to `n` after printing it. What will this program print?",
+      "source": "original",
+      "title": "Changing n in the loop",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.range",
+      "contentHash": "2d0f0c212290d2cd",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "2",
+        "expected_output": "2 4 6 8 10 ",
+        "explanation": "The third number is the step. Starting at 2 and adding 2 each time gives 2, 4, 6, 8 and 10. The next one, 12, is past the stop.",
+        "template": "for n in range(2, 11, ____):\n    print(n, end=\" \")",
+        "tile_feedback": {
+          "1": {
+            "output": "2 3 4 5 6 7 8 9 10 "
+          },
+          "3": {
+            "output": "2 5 8 "
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "2",
+          "1",
+          "3"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.range/count-by-twos",
+      "prompt": "Fill the gap so the program prints `2 4 6 8 10`.",
+      "source": "original",
+      "title": "Count in twos",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 3
+          },
+          {
+            "n": 1
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "concept": "loops.range",
+      "contentHash": "406d6cf584ff2e56",
+      "difficulty": "easy",
+      "hints": [
+        "The numbers start at 1, so `range` needs a start. Remember that the stop number is not included.",
+        "Write `for i in range(1, n + 1):` and print `i` inside the loop."
+      ],
+      "id": "ex:loops.range/count-to-n",
+      "misconceptions": [
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your program stops one number too early. `range(1, n)` never includes `n`. Use `range(1, n + 1)`.",
+          "program": "n = 3\nfor i in range(1, n):\n    print(i)\n"
+        }
+      ],
+      "prompt": "Use a `for` loop with `range` to print the numbers from 1 to `n`, one on each line.\n\nFor example, when `n = 3` the program prints:\n\n    1\n    2\n    3\n\nYour program must work for **any** whole number. When `n` is 0 or less, it prints nothing.\n",
+      "solution": "n = 3\nfor i in range(1, n + 1):\n    print(i)\n",
+      "source": "original",
+      "starter": "n = 3\n# Write a for loop with range here\n",
+      "title": "From 1 to n",
+      "type": "code"
+    },
+    {
+      "concept": "loops.range",
+      "contentHash": "c96e27120d5258ae",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "11",
+        "expected_output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n",
+        "explanation": "The stop number is not included. To get 10 as the last number, the stop must be 11.",
+        "template": "for n in range(1, ____):\n    print(n)",
+        "tile_feedback": {
+          "10": {
+            "output": "1\n2\n3\n4\n5\n6\n7\n8\n9\n"
+          },
+          "9": {
+            "output": "1\n2\n3\n4\n5\n6\n7\n8\n"
+          }
+        },
+        "tile_misconceptions": {
+          "10": {
+            "id": "mc.range-inclusive",
+            "message": "`range(1, 10)` stops before 10, so the last number is 9. The stop is never included: use 11."
+          }
+        },
+        "tiles": [
+          "11",
+          "10",
+          "9"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.range/fill-stop",
+      "prompt": "Fill the gap so the program prints the numbers from 1 to 10.",
+      "source": "original",
+      "title": "From 1 to 10",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "loops.range",
+      "contentHash": "47614796361175c1",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.range/range-five",
+      "predict": {
+        "answer": "0 1 2 3 4",
+        "explanation": "`range(5)` starts at 0 and stops **before** 5. So the loop prints five numbers: 0, 1, 2, 3 and 4.\n",
+        "option_misconceptions": {
+          "0 1 2 3 4 5": {
+            "id": "mc.range-inclusive",
+            "message": "`range` never includes its stop number. `range(5)` stops before 5, so the last number is 4."
+          }
+        },
+        "options": [
+          "0 1 2 3 4",
+          "0 1 2 3 4 5",
+          "1 2 3 4 5",
+          "Error"
+        ],
+        "program": "for i in range(5):\n    print(i, end=\" \")\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "range(5)",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "number"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "number": "int"
+          }
+        },
+        "tests": [
+          {
+            "number": 3
+          },
+          {
+            "number": 7
+          }
+        ]
+      },
+      "concept": "loops.range",
+      "contentHash": "5c227eb61dcc35ca",
+      "difficulty": "medium",
+      "hints": [
+        "Loop over the numbers from 1 to 10 with `range`. The stop number is not included.",
+        "Write `for i in range(1, 11):`. Inside the loop, print with commas: `print(number, \"x\", i, \"=\", number * i)`."
+      ],
+      "id": "ex:loops.range/times-table",
+      "misconceptions": [
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your table ends at 9. `range(1, 10)` stops before 10, so use `range(1, 11)`.",
+          "program": "number = 3\nfor i in range(1, 10):\n    print(number, \"x\", i, \"=\", number * i)\n"
+        }
+      ],
+      "prompt": "Print the times table of `number`, from 1 to 10. Each line shows one multiplication and its answer, with spaces between the parts.\n\nFor example, when `number = 3` the program starts like this, and its last line is `3 x 10 = 30`:\n\n    3 x 1 = 3\n    3 x 2 = 6\n    3 x 3 = 9\n\nYour program must work for **any** whole number.\n",
+      "solution": "number = 3\nfor i in range(1, 11):\n    print(number, \"x\", i, \"=\", number * i)\n",
+      "source": "original",
+      "starter": "number = 3\n# Print the times table here\n",
+      "title": "Times table",
+      "type": "code"
+    },
+    {
+      "concept": "loops.while-vs-for",
+      "contentHash": "1e1d3b8e14ef47e1",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.while-vs-for/doubling",
+      "predict": {
+        "answer": "7 128",
+        "explanation": "`money` goes 2, 4, 8, 16, 32, 64, 128. After 6 years it is 64, which is still less than 100, so there is one more round. After 7 years it is 128 and the loop ends.\n",
+        "option_misconceptions": {},
+        "options": [
+          "7 128",
+          "6 64",
+          "100 100",
+          "Error"
+        ],
+        "program": "money = 1\nyears = 0\nwhile money < 100:\n    money *= 2\n    years += 1\nprint(years, money)\n"
+      },
+      "prompt": "The money doubles every year. We don't know how many years it takes to reach 100, so the program uses `while`. What does it print?\n",
+      "source": "original",
+      "title": "Double it until it is 100",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 100
+          },
+          {
+            "n": 1
+          },
+          {
+            "n": 2
+          },
+          {
+            "n": -4
+          }
+        ]
+      },
+      "concept": "loops.while-vs-for",
+      "contentHash": "b88f78b92c97d444",
+      "difficulty": "medium",
+      "hints": [
+        "The loop goes on while `n` is more than 1. In each round, print `n` and then make it half as big.",
+        "Inside `while n > 1:` write `print(n)` and `n //= 2`. After the loop, `print(n)` shows the last value."
+      ],
+      "id": "ex:loops.while-vs-for/halve",
+      "misconceptions": [],
+      "prompt": "Print `n`, then halve it with `//` and print it again. Go on until `n` is 1, and print that 1 too.\n\nFor example, when `n = 100` the program prints:\n\n    100\n    50\n    25\n    12\n    6\n    3\n    1\n\nYou don't know how many rounds this takes, so use `while`. When `n` is 1 or less, the program just prints `n` once.\n",
+      "solution": "n = 100\nwhile n > 1:\n    print(n)\n    n //= 2\nprint(n)\n",
+      "source": "original",
+      "starter": "n = 100\n# Use a while loop here\n",
+      "title": "Halve it until it is 1",
+      "type": "code"
+    },
+    {
+      "concept": "loops.while-vs-for",
+      "contentHash": "ad933881b266248b",
+      "difficulty": "medium",
+      "fill": {
+        "answer": "while",
+        "expected_output": "81\n",
+        "explanation": "We know when to stop, but not how many rounds it takes. That is a job for `while`. `n` goes 3, 9, 27, 81, and then `n < 50` is `False`.",
+        "template": "n = 1\n____ n < 50:\n    n *= 3\nprint(n)",
+        "tile_feedback": {
+          "for": {
+            "error": "SyntaxError",
+            "explanation": {
+              "id": "syntax.generic",
+              "lineno": 2,
+              "params": {
+                "offset": 7
+              }
+            }
+          },
+          "if": {
+            "output": "3\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "while",
+          "if",
+          "for"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.while-vs-for/repeat-until",
+      "prompt": "Fill the gap so `n` is multiplied by 3 again and again, until it is 50 or more. The program should print `81`.",
+      "source": "original",
+      "title": "Repeat until it is big enough",
+      "type": "fill-gap"
+    },
+    {
+      "check": {
+        "inputs": [
+          "word",
+          "times"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "times": "int",
+            "word": "str"
+          }
+        },
+        "tests": [
+          {
+            "times": 3,
+            "word": "Ada"
+          },
+          {
+            "times": 1,
+            "word": "hi there"
+          },
+          {
+            "times": 0,
+            "word": "x"
+          }
+        ]
+      },
+      "concept": "loops.while-vs-for",
+      "contentHash": "741ebbe1d686d1e6",
+      "difficulty": "easy",
+      "hints": [
+        "Loop over the numbers from 1 to `times` with `range`. The stop number is not included.",
+        "Write `for i in range(1, times + 1):` and, inside it, `print(i, word)`."
+      ],
+      "id": "ex:loops.while-vs-for/repeat-word",
+      "misconceptions": [
+        {
+          "id": "mc.range-inclusive",
+          "message": "Your program prints one line too few. `range(1, times)` stops before `times`, so use `range(1, times + 1)`.",
+          "program": "word = \"Ada\"\ntimes = 3\nfor i in range(1, times):\n    print(i, word)\n"
+        }
+      ],
+      "prompt": "Print `word` `times` times, one line each, with the number of the line in front. You know how many rounds you need, so use `for`.\n\nFor example, when `word = \"Ada\"` and `times = 3` the program prints:\n\n    1 Ada\n    2 Ada\n    3 Ada\n\nYour program must work for **any** word and any whole number. When `times` is 0 or less, it prints nothing.\n",
+      "solution": "word = \"Ada\"\ntimes = 3\nfor i in range(1, times + 1):\n    print(i, word)\n",
+      "source": "original",
+      "starter": "word = \"Ada\"\ntimes = 3\n# Use a for loop here\n",
+      "title": "Say it again",
+      "type": "code"
+    },
+    {
+      "concept": "loops.while-vs-for",
+      "contentHash": "5d00f93eaf85640c",
+      "difficulty": "hard",
+      "fill": {
+        "answer": "range(1, 8, 2)",
+        "expected_output": "1\n3\n5\n7\n",
+        "explanation": "The `while` loop starts at 1, adds 2 each round and stops before 8. `range(1, 8, 2)` says the same thing: start 1, stop 8, step 2.",
+        "template": "for n in ____:\n    print(n)",
+        "tile_feedback": {
+          "range(1, 7, 2)": {
+            "output": "1\n3\n5\n"
+          },
+          "range(7)": {
+            "output": "0\n1\n2\n3\n4\n5\n6\n"
+          }
+        },
+        "tile_misconceptions": {
+          "range(1, 7, 2)": {
+            "id": "mc.range-inclusive",
+            "message": "`range` never includes its stop number. `range(1, 7, 2)` gives 1, 3 and 5, and stops before 7. Use 8 as the stop."
+          }
+        },
+        "tiles": [
+          "range(1, 8, 2)",
+          "range(1, 7, 2)",
+          "range(7)"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.while-vs-for/same-numbers",
+      "prompt": "This `while` loop prints 1, 3, 5 and 7:\n\n```python\nn = 1\nwhile n < 8:\n    print(n)\n    n += 2\n```\n\nFill the gap so the `for` loop prints the same numbers.\n",
+      "source": "original",
+      "title": "The same numbers with for",
+      "type": "fill-gap"
+    },
+    {
+      "concept": "loops.while",
+      "contentHash": "e484403bab760d9c",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.while/checked-at-the-top",
+      "predict": {
+        "answer": "2\n3",
+        "explanation": "In round one, `n` becomes 2 and the program prints 2. Python checks `n < 3` only at the top of each round. So in round two, `n` becomes 3 and 3 is printed, too. Then `3 < 3` is `False` and the loop ends.\n",
+        "option_misconceptions": {},
+        "options": [
+          "2\n3",
+          "2",
+          "1\n2",
+          "Error"
+        ],
+        "program": "n = 1\nwhile n < 3:\n    n += 1\n    print(n)\n"
+      },
+      "prompt": "Here the change comes **before** the `print`. What will the program print?",
+      "source": "original",
+      "title": "Checked at the top",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.while",
+      "contentHash": "996321a92f1b690a",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.while/count-to-three",
+      "predict": {
+        "answer": "1\n2\n3",
+        "explanation": "`n` goes 1, 2, 3. Then `n` is 4, so `n < 4` is `False` and the loop ends. The block runs three times.\n",
+        "option_misconceptions": {},
+        "options": [
+          "1\n2\n3",
+          "1\n2\n3\n4",
+          "1",
+          "Error"
+        ],
+        "program": "n = 1\nwhile n < 4:\n    print(n)\n    n += 1\n"
+      },
+      "prompt": "What will this program print?",
+      "source": "original",
+      "title": "Count to three",
+      "type": "predict-output"
+    },
+    {
+      "check": {
+        "inputs": [
+          "n"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "n": "int"
+          }
+        },
+        "tests": [
+          {
+            "n": 4
+          },
+          {
+            "n": 1
+          },
+          {
+            "n": 0
+          }
+        ]
+      },
+      "concept": "loops.while",
+      "contentHash": "10f19c12f671a39d",
+      "difficulty": "easy",
+      "hints": [
+        "The loop should go on while `count` is not bigger than `n`. Which comparison says that?",
+        "Start with `while count <= n:`. Inside the loop, print `count` and then add 1 to it with `count += 1`."
+      ],
+      "id": "ex:loops.while/count-up",
+      "misconceptions": [],
+      "prompt": "Write a `while` loop that prints the numbers from 1 up to `n`, one on each line. Use the variable `count`, which starts at 1.\n\nFor example, when `n = 4` the program prints:\n\n    1\n    2\n    3\n    4\n\nYour program must work for **any** whole number `n`. When `n` is 0 or less, it prints nothing.\n",
+      "solution": "n = 4\ncount = 1\nwhile count <= n:\n    print(count)\n    count += 1\n",
+      "source": "original",
+      "starter": "n = 4\ncount = 1\n# Write your while loop here\n",
+      "title": "Count up to n",
+      "type": "code"
+    },
+    {
+      "check": {
+        "inputs": [
+          "start"
+        ],
+        "kind": "program-with-inputs",
+        "random": {
+          "count": 6,
+          "types": {
+            "start": "int"
+          }
+        },
+        "tests": [
+          {
+            "start": 3
+          },
+          {
+            "start": 1
+          },
+          {
+            "start": 0
+          }
+        ]
+      },
+      "concept": "loops.while",
+      "contentHash": "bd056b41ccc55aa1",
+      "difficulty": "medium",
+      "hints": [
+        "The loop goes on while `start` is more than 0. Each round, show `start` and then make it smaller by 1.",
+        "Inside `while start > 0:` write `print(start)` and `start -= 1`. Put `print(\"Liftoff!\")` after the loop, with no spaces in front."
+      ],
+      "id": "ex:loops.while/countdown",
+      "misconceptions": [],
+      "prompt": "A rocket is about to start. Count down from `start` to 1, one number on each line. Then print `Liftoff!`.\n\nFor example, when `start = 3` the program prints:\n\n    3\n    2\n    1\n    Liftoff!\n\nYour program must work for **any** whole number. When `start` is 0 or less, it only prints `Liftoff!`.\n",
+      "solution": "start = 3\nwhile start > 0:\n    print(start)\n    start -= 1\nprint(\"Liftoff!\")\n",
+      "source": "original",
+      "starter": "start = 3\n# Count down here\n\nprint(\"Liftoff!\")\n",
+      "title": "Countdown",
+      "type": "code"
+    },
+    {
+      "concept": "loops.while",
+      "contentHash": "e09f78941e53050a",
+      "difficulty": "medium",
+      "hints": [],
+      "id": "ex:loops.while/forgot-the-step",
+      "predict": {
+        "answer": "count is 1\ncount is 1\ncount is 1\ncount is 1\ncount is 1",
+        "explanation": "Nothing in the loop changes `count`, so it stays 1 and `count <= 3` stays `True`. Only `rounds` grows. The loop ends after 5 rounds because of the safety limit. Sam needs `count += 1` inside the loop.\n",
+        "option_misconceptions": {
+          "count is 1\ncount is 2\ncount is 3": {
+            "id": "mc.loop-update-missing",
+            "message": "A loop does not stop by itself. Nothing inside it changes `count`, so `count` stays 1 and the condition stays `True`. Only the safety limit stops this loop."
+          }
+        },
+        "options": [
+          "count is 1\ncount is 2\ncount is 3",
+          "count is 1\ncount is 1\ncount is 1\ncount is 1\ncount is 1",
+          "count is 1",
+          "Error"
+        ],
+        "program": "count = 1\nrounds = 0\nwhile count <= 3 and rounds < 5:\n    print(\"count is\", count)\n    rounds += 1\n"
+      },
+      "prompt": "Sam forgot one line in this loop. Luckily, the loop has a safety limit: `rounds < 5` stops it after 5 rounds at most. What does it print?\n",
+      "source": "original",
+      "title": "A missing line",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.while",
+      "contentHash": "c69165a9b8121971",
+      "difficulty": "easy",
+      "hints": [],
+      "id": "ex:loops.while/never-runs",
+      "predict": {
+        "answer": "done",
+        "explanation": "Python checks the condition **before** the first round too. `10 < 5` is `False`, so the block never runs. The program goes straight to the last line.\n",
+        "option_misconceptions": {},
+        "options": [
+          "done",
+          "10\ndone",
+          "10\n11\n12\n13\n14\ndone",
+          "Error"
+        ],
+        "program": "n = 10\nwhile n < 5:\n    print(n)\n    n += 1\nprint(\"done\")\n"
+      },
+      "prompt": "What does this program show?",
+      "source": "original",
+      "title": "Not even once",
+      "type": "predict-output"
+    },
+    {
+      "concept": "loops.while",
+      "contentHash": "4a226ca9ff117afa",
+      "difficulty": "easy",
+      "fill": {
+        "answer": "lives > 0",
+        "expected_output": "lives: 3\nlives: 2\nlives: 1\nGame over\n",
+        "explanation": "The loop runs while `lives > 0`. After the third round, `lives` is 0, so the condition is `False` and the game is over.",
+        "template": "lives = 3\nwhile ____:\n    print(\"lives:\", lives)\n    lives -= 1\nprint(\"Game over\")",
+        "tile_feedback": {
+          "lives > 3": {
+            "output": "Game over\n"
+          },
+          "lives >= 0": {
+            "output": "lives: 3\nlives: 2\nlives: 1\nlives: 0\nGame over\n"
+          }
+        },
+        "tile_misconceptions": {},
+        "tiles": [
+          "lives > 0",
+          "lives > 3",
+          "lives >= 0"
+        ]
+      },
+      "hints": [],
+      "id": "ex:loops.while/stop-condition",
+      "prompt": "Fill the gap so the loop shows `lives: 3`, `lives: 2` and `lives: 1`, then `Game over`.",
+      "source": "original",
+      "title": "Until the lives run out",
+      "type": "fill-gap"
+    },
+    {
       "concept": "print.basic",
       "contentHash": "be59d7930ac00b5a",
       "difficulty": "easy",
@@ -2911,6 +4722,381 @@
       "title": "One line after another"
     },
     {
+      "concept": "loops.accumulator",
+      "contentHash": "36a23c44140c9147",
+      "id": "lesson:loops.accumulator",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "total = 0\nfor n in range(1, 5):\n    total += n\nprint(\"The total is\", total)",
+          "example_output": "The total is 10\n",
+          "kind": "explain",
+          "text": "Many loops collect something as they go, such as a total. This is called the **accumulator** pattern. It has three parts.\n\nBefore the loop, give the variable a starting value: `total = 0`. Inside the loop, add to it with `+=`. After the loop, print the result.\n\nThe starting value must come **before** the loop. If `total = 0` is inside the loop, it runs in every round and throws away what was collected so far."
+        },
+        {
+          "id": "ex:loops.accumulator/running-total",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.accumulator/reset-inside",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.accumulator/add-each",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.accumulator/sum-to-n",
+          "kind": "exercise"
+        },
+        {
+          "example": "count = 0\nshout = \"\"\nfor letter in \"hey\":\n    count += 1\n    shout += letter + \"!\"\nprint(count)\nprint(shout)",
+          "example_output": "3\nh!e!y!\n",
+          "kind": "explain",
+          "text": "The same pattern can count things or build a string. To count, start at 0 and add 1 in each round. To build a string, start with the empty string `\"\"` and add characters with `+=`."
+        },
+        {
+          "id": "ex:loops.accumulator/count-the-letters",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.accumulator/double-letters",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Adding up in a loop"
+    },
+    {
+      "concept": "loops.break-continue",
+      "contentHash": "f8838f394a1e358d",
+      "id": "lesson:loops.break-continue",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "for n in range(1, 10):\n    if n == 4:\n        break\n    print(n)\nprint(\"After the loop\")",
+          "example_output": "1\n2\n3\nAfter the loop\n",
+          "kind": "explain",
+          "text": "You met `break` with `while True`. It works in every loop, `for` loops too. `break` ends the loop at once, even in the middle of a round. The program goes on with the first line below the loop."
+        },
+        {
+          "id": "ex:loops.break-continue/break-stops",
+          "kind": "exercise"
+        },
+        {
+          "example": "for letter in \"cat\":\n    if letter == \"a\":\n        continue\n    print(letter)",
+          "example_output": "c\nt\n",
+          "kind": "explain",
+          "text": "`continue` ends only **this round**. Python skips the rest of the block and goes on with the next round.\n\nBe careful with `continue` in a `while` loop. If it comes before the line that changes the counter, that line is skipped too. This loop never ends:\n\n```python\nn = 0\nwhile n < 5:\n    if n == 2:\n        continue      # n += 1 is skipped, so n stays 2\n    n += 1\n```"
+        },
+        {
+          "id": "ex:loops.break-continue/continue-skips",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.break-continue/skip-or-stop",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.break-continue/first-word",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.break-continue/no-spaces",
+          "kind": "exercise"
+        }
+      ],
+      "title": "break and continue"
+    },
+    {
+      "concept": "loops.for-string",
+      "contentHash": "0def1d27a3e53d43",
+      "id": "lesson:loops.for-string",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "word = \"cat\"\nfor letter in word:\n    print(letter)\nprint(\"That was\", word)",
+          "example_output": "c\na\nt\nThat was cat\n",
+          "kind": "explain",
+          "text": "A `for` loop visits each character of a string, one after the other. The block runs once for every character.\n\nIn `for letter in word:`, the variable `letter` gets the next character at the start of each round: first `\"c\"`, then `\"a\"`, then `\"t\"`. When there are no characters left, the loop ends. You don't need `+= 1` here: `for` moves on by itself.\n\nA space, a `!` and a digit are characters too, so they get a round of their own."
+        },
+        {
+          "id": "ex:loops.for-string/letters",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.for-string/space-counts",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.for-string/inside-or-after",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.for-string/loop-over-name",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.for-string/spell-it",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.for-string/dotted",
+          "kind": "exercise"
+        }
+      ],
+      "title": "for over a string"
+    },
+    {
+      "concept": "loops.infinite",
+      "contentHash": "210f2a39a162df7a",
+      "id": "lesson:loops.infinite",
+      "module": "M6",
+      "steps": [
+        {
+          "kind": "explain",
+          "text": "An **infinite loop** is a loop that never ends. It happens when the condition can never become `False`. Here are three loops that never end. Read them, but don't run them!\n\n```python\ncount = 1\nwhile count <= 3:\n    print(count)      # nothing changes count\n\nn = 5\nwhile n > 0:\n    n += 1            # n grows, so n > 0 stays True\n\nn = 0\nwhile n != 10:\n    n += 3            # 3, 6, 9, 12 ... n is never 10\n```\n\nIf your program never ends, **Check** stops it and tells you that it did not finish. Then look at the loop and ask: what should make it stop?"
+        },
+        {
+          "id": "ex:loops.infinite/safety-stop",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.infinite/jumps-over",
+          "kind": "exercise"
+        },
+        {
+          "example": "count = 1\nwhile True:\n    print(count)\n    if count == 3:\n        break\n    count += 1\nprint(\"Done\")",
+          "example_output": "1\n2\n3\nDone\n",
+          "kind": "explain",
+          "text": "Sometimes you want a loop with no end in its condition. Write `while True:`, and put `break` inside the loop. `break` ends the loop at once, and the program goes on below the loop.\n\n`break` also makes a good **safety stop** while you look for a bug. Count the rounds, and `break` when there are too many."
+        },
+        {
+          "id": "ex:loops.infinite/true-and-break",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.infinite/exit-test",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.infinite/fix-the-countdown",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.infinite/wrong-way",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Loops that never end"
+    },
+    {
+      "concept": "loops.loop-condition",
+      "contentHash": "9844bd1e5c40b427",
+      "id": "lesson:loops.loop-condition",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "count = 0\nfor letter in \"good food\":\n    if letter == \"o\":\n        count += 1\nprint(\"o appears\", count, \"times\")",
+          "example_output": "o appears 4 times\n",
+          "kind": "explain",
+          "text": "Put an `if` inside a loop to act only in some rounds. For example, you can count only one letter, or add up only the even numbers.\n\nThe counter starts at 0 before the loop, as always. But `count += 1` goes **inside** the `if`, with 4 more spaces in front. Then it only runs in the rounds where the condition is `True`."
+        },
+        {
+          "id": "ex:loops.loop-condition/count-the-as",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.loop-condition/count-outside-if",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.loop-condition/even-only",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.loop-condition/count-a",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.loop-condition/fizz",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.loop-condition/add-multiples",
+          "kind": "exercise"
+        }
+      ],
+      "title": "An if inside a loop"
+    },
+    {
+      "concept": "loops.nested",
+      "contentHash": "8630b41ec9df5c8f",
+      "id": "lesson:loops.nested",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "for row in range(1, 3):\n    for col in range(1, 4):\n        print(row, col)",
+          "example_output": "1 1\n1 2\n1 3\n2 1\n2 2\n2 3\n",
+          "kind": "explain",
+          "text": "A loop can have another loop in its block. This is called a **nested loop**.\n\nFor each round of the outer loop, the inner loop runs all of its rounds. So 2 rounds outside and 3 rounds inside make 6 rounds in all. Give the two loops different variable names, such as `row` and `col`."
+        },
+        {
+          "id": "ex:loops.nested/how-many-times",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.nested/pairs",
+          "kind": "exercise"
+        },
+        {
+          "example": "for row in range(3):\n    for col in range(5):\n        print(\"*\", end=\"\")\n    print()",
+          "example_output": "*****\n*****\n*****\n",
+          "kind": "explain",
+          "text": "To draw a grid, print one row on a single line with `end=\"\"`. After the inner loop, a plain `print()` starts a new line. It lines up with the inner `for`, so it runs once per row.\n\nA `break` in the inner loop ends only the inner loop. The outer loop goes on with its next round."
+        },
+        {
+          "id": "ex:loops.nested/end-the-row",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.nested/break-inner",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.nested/rectangle",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.nested/staircase",
+          "kind": "exercise"
+        }
+      ],
+      "title": "A loop inside a loop"
+    },
+    {
+      "concept": "loops.range",
+      "contentHash": "c1a35c22d7948d2b",
+      "id": "lesson:loops.range",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "for n in range(1, 4):\n    print(\"Round\", n)",
+          "example_output": "Round 1\nRound 2\nRound 3\n",
+          "kind": "explain",
+          "text": "To repeat something a number of times, loop over `range`. It gives a row of whole numbers, one for each round.\n\n`range(5)` gives 0, 1, 2, 3 and 4. It starts at 0, and it stops **before** 5. That is still five numbers.\n\n`range(1, 5)` gives 1, 2, 3 and 4. The first number is the start, the second is the stop. The stop is never included, so to count from 1 to 5 you write `range(1, 6)`."
+        },
+        {
+          "id": "ex:loops.range/range-five",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.range/fill-stop",
+          "kind": "exercise"
+        },
+        {
+          "example": "for n in range(0, 10, 2):\n    print(n, end=\" \")",
+          "example_output": "0 2 4 6 8 ",
+          "kind": "explain",
+          "text": "A third number sets the **step**: how much to add each time. `range(0, 10, 2)` gives 0, 2, 4, 6 and 8.\n\nEach round, the loop variable gets the next number from `range`. If you change the variable inside the block, the change only lasts until the end of that round."
+        },
+        {
+          "id": "ex:loops.range/count-by-twos",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.range/change-the-loop-var",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.range/count-to-n",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.range/times-table",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Counting with range()"
+    },
+    {
+      "concept": "loops.while",
+      "contentHash": "ac91aa7e1fee91fd",
+      "id": "lesson:loops.while",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "count = 1\nwhile count <= 3:\n    print(count)\n    count += 1\nprint(\"Done\")",
+          "example_output": "1\n2\n3\nDone\n",
+          "kind": "explain",
+          "text": "A loop runs the same lines again and again. A `while` loop repeats its block **while** a condition stays `True`.\n\nBefore each round, Python checks the condition. If it is `True`, the block runs, and then Python goes back up to check again. If it is `False`, the loop ends and the program goes on below it.\n\nSomething inside the block must change, so that the condition becomes `False` one day. Here `count += 1` does that job."
+        },
+        {
+          "id": "ex:loops.while/count-to-three",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while/never-runs",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while/checked-at-the-top",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while/forgot-the-step",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while/stop-condition",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while/count-up",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while/countdown",
+          "kind": "exercise"
+        }
+      ],
+      "title": "while loops"
+    },
+    {
+      "concept": "loops.while-vs-for",
+      "contentHash": "cd6fe6f3952d7df6",
+      "id": "lesson:loops.while-vs-for",
+      "module": "M6",
+      "steps": [
+        {
+          "example": "for n in range(1, 4):\n    print(\"for:\", n)\nn = 1\nwhile n <= 3:\n    print(\"while:\", n)\n    n += 1",
+          "example_output": "for: 1\nfor: 2\nfor: 3\nwhile: 1\nwhile: 2\nwhile: 3\n",
+          "kind": "explain",
+          "text": "You now know two loops. Which one should you use?\n\nUse `for` when you know how many rounds you need. For example, one round for each letter of a word, or for each number in a range. `for` moves on by itself, so you can't forget the update.\n\nUse `while` when you don't know how many rounds it will take. You only know when to stop: when the money is 100 or more, or when a number is small enough. Then you must change the variable yourself, in every round."
+        },
+        {
+          "id": "ex:loops.while-vs-for/doubling",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while-vs-for/repeat-until",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while-vs-for/same-numbers",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while-vs-for/halve",
+          "kind": "exercise"
+        },
+        {
+          "id": "ex:loops.while-vs-for/repeat-word",
+          "kind": "exercise"
+        }
+      ],
+      "title": "Choosing while or for"
+    },
+    {
       "concept": "print.basic",
       "contentHash": "e84fce3c43e9c7cc",
       "id": "lesson:print.basic",
@@ -3466,6 +5652,21 @@
       ],
       "module": "M2",
       "title": "Variables"
+    },
+    {
+      "lessons": [
+        "lesson:loops.while",
+        "lesson:loops.infinite",
+        "lesson:loops.for-string",
+        "lesson:loops.range",
+        "lesson:loops.accumulator",
+        "lesson:loops.break-continue",
+        "lesson:loops.loop-condition",
+        "lesson:loops.nested",
+        "lesson:loops.while-vs-for"
+      ],
+      "module": "M6",
+      "title": "Loops"
     }
   ],
   "python": "3.14",

@@ -1,0 +1,63 @@
+{
+  "grader": 1,
+  "id": "ex:loops.infinite/fix-the-countdown",
+  "misconceptions": {
+    "mc.loop-update-missing": {
+      "error": null,
+      "failed": {
+        "actual": "3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\nLiftoff!\n",
+        "error": null,
+        "expected": "3\n2\n1\nLiftoff!\n",
+        "inputs": {
+          "n": 3
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.loop-update-missing",
+        "message": "Your loop does not stop by itself: `n` never changes, so `n > 0` stays `True`. Add `n -= 1` inside the loop."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 3,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\n3\nLiftoff!\n",
+      "error": null,
+      "expected": "3\n2\n1\nLiftoff!\n",
+      "inputs": {
+        "n": 3
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": {
+      "id": "mc.loop-update-missing",
+      "message": "Your loop does not stop by itself: `n` never changes, so `n > 0` stays `True`. Add `n -= 1` inside the loop."
+    },
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 3,
+    "tests_total": 9
+  }
+}

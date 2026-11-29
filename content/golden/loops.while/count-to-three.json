@@ -1,0 +1,10 @@
+{
+  "answer": "1\n2\n3",
+  "grader": 1,
+  "id": "ex:loops.while/count-to-three",
+  "outcome": {
+    "error": null,
+    "stdout": "1\n2\n3\n"
+  },
+  "python": "3.14"
+}

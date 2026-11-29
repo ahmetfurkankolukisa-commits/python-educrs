@@ -1,0 +1,10 @@
+{
+  "answer": "1\n3\n6",
+  "grader": 1,
+  "id": "ex:loops.accumulator/running-total",
+  "outcome": {
+    "error": null,
+    "stdout": "1\n3\n6\n"
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,20 @@
+{
+  "answer": "total += n",
+  "grader": 1,
+  "id": "ex:loops.accumulator/add-each",
+  "outcomes": {
+    "total + n": {
+      "error": null,
+      "stdout": "0\n"
+    },
+    "total += n": {
+      "error": null,
+      "stdout": "15\n"
+    },
+    "total = n": {
+      "error": null,
+      "stdout": "5\n"
+    }
+  },
+  "python": "3.14"
+}

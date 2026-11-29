@@ -1,0 +1,20 @@
+{
+  "answer": "2",
+  "grader": 1,
+  "id": "ex:loops.range/count-by-twos",
+  "outcomes": {
+    "1": {
+      "error": null,
+      "stdout": "2 3 4 5 6 7 8 9 10 "
+    },
+    "2": {
+      "error": null,
+      "stdout": "2 4 6 8 10 "
+    },
+    "3": {
+      "error": null,
+      "stdout": "2 5 8 "
+    }
+  },
+  "python": "3.14"
+}

@@ -1,0 +1,20 @@
+{
+  "answer": "continue",
+  "grader": 1,
+  "id": "ex:loops.break-continue/skip-or-stop",
+  "outcomes": {
+    "break": {
+      "error": null,
+      "stdout": "1\n"
+    },
+    "continue": {
+      "error": null,
+      "stdout": "1\n3\n5\n"
+    },
+    "print(\"even\")": {
+      "error": null,
+      "stdout": "1\neven\n2\n3\neven\n4\n5\neven\n6\n"
+    }
+  },
+  "python": "3.14"
+}

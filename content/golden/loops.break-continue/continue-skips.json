@@ -1,0 +1,10 @@
+{
+  "answer": "1 2 4 5",
+  "grader": 1,
+  "id": "ex:loops.break-continue/continue-skips",
+  "outcome": {
+    "error": null,
+    "stdout": "1 2 4 5 "
+  },
+  "python": "3.14"
+}

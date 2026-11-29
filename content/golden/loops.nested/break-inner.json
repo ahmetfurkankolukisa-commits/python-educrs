@@ -1,0 +1,10 @@
+{
+  "answer": "0 0\n1 0\n2 0\nend",
+  "grader": 1,
+  "id": "ex:loops.nested/break-inner",
+  "outcome": {
+    "error": null,
+    "stdout": "0 0\n1 0\n2 0\nend\n"
+  },
+  "python": "3.14"
+}

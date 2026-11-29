@@ -1,0 +1,82 @@
+{
+  "grader": 1,
+  "id": "ex:loops.loop-condition/count-a",
+  "misconceptions": {
+    "mc.accumulator-reset": {
+      "error": null,
+      "failed": {
+        "actual": "0\n",
+        "error": null,
+        "expected": "2\n",
+        "inputs": {
+          "word": "Margaret"
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.accumulator-reset",
+        "message": "Your count starts again in every round, because `count = 0` is inside the loop. Put `count = 0` above the `for` line."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 6,
+      "tests_total": 10
+    },
+    "mc.indentation-cosmetic": {
+      "error": null,
+      "failed": {
+        "actual": "8\n",
+        "error": null,
+        "expected": "2\n",
+        "inputs": {
+          "word": "Margaret"
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.indentation-cosmetic",
+        "message": "Your program counts every character. `count += 1` must be inside the `if`, with 4 more spaces in front than the `if` line."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 0,
+      "tests_total": 10
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 10,
+    "tests_total": 10
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "0\n",
+      "error": null,
+      "expected": "2\n",
+      "inputs": {
+        "word": "Margaret"
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 5,
+    "tests_total": 10
+  }
+}

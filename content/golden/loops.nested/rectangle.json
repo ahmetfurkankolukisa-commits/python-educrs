@@ -1,0 +1,62 @@
+{
+  "grader": 1,
+  "id": "ex:loops.nested/rectangle",
+  "misconceptions": {
+    "mc.indentation-cosmetic": {
+      "error": null,
+      "failed": {
+        "actual": "#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n#\n",
+        "error": null,
+        "expected": "####\n####\n####\n",
+        "inputs": {
+          "height": 3,
+          "width": 4
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.indentation-cosmetic",
+        "message": "Every `#` is on its own line, because `print()` is inside the inner loop. Move `print()` 4 spaces to the left, so it lines up with the inner `for`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 2,
+      "tests_total": 5
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 5,
+    "tests_total": 5
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "####\n####\n####\n",
+      "inputs": {
+        "height": 3,
+        "width": 4
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 1,
+    "tests_total": 5
+  }
+}

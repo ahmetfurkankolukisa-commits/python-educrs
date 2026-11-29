@@ -1,0 +1,20 @@
+{
+  "answer": "n % 2 == 0",
+  "grader": 1,
+  "id": "ex:loops.loop-condition/even-only",
+  "outcomes": {
+    "n % 2 == 0": {
+      "error": null,
+      "stdout": "30\n"
+    },
+    "n % 2 == 1": {
+      "error": null,
+      "stdout": "25\n"
+    },
+    "n == 2": {
+      "error": null,
+      "stdout": "2\n"
+    }
+  },
+  "python": "3.14"
+}

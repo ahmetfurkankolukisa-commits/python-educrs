@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:loops.accumulator/double-letters",
+  "misconceptions": {
+    "mc.accumulator-reset": {
+      "error": null,
+      "failed": {
+        "actual": "aa\n",
+        "error": null,
+        "expected": "AAddaa\n",
+        "inputs": {
+          "word": "Ada"
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.accumulator-reset",
+        "message": "Only the last letter is left, because `result = \"\"` is inside the loop and empties it in every round. Put `result = \"\"` above the `for` line."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 1,
+      "tests_total": 8
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 8,
+    "tests_total": 8
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "\n",
+      "error": null,
+      "expected": "AAddaa\n",
+      "inputs": {
+        "word": "Ada"
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 0,
+    "tests_total": 8
+  }
+}

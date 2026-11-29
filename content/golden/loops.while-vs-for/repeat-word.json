@@ -1,0 +1,62 @@
+{
+  "grader": 1,
+  "id": "ex:loops.while-vs-for/repeat-word",
+  "misconceptions": {
+    "mc.range-inclusive": {
+      "error": null,
+      "failed": {
+        "actual": "1 Ada\n2 Ada\n",
+        "error": null,
+        "expected": "1 Ada\n2 Ada\n3 Ada\n",
+        "inputs": {
+          "times": 3,
+          "word": "Ada"
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.range-inclusive",
+        "message": "Your program prints one line too few. `range(1, times)` stops before `times`, so use `range(1, times + 1)`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 3,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "1 Ada\n2 Ada\n3 Ada\n",
+      "inputs": {
+        "times": 3,
+        "word": "Ada"
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 3,
+    "tests_total": 9
+  }
+}

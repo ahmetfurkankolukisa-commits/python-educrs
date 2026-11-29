@@ -1,0 +1,60 @@
+{
+  "grader": 1,
+  "id": "ex:loops.nested/staircase",
+  "misconceptions": {
+    "mc.range-inclusive": {
+      "error": null,
+      "failed": {
+        "actual": "*\n**\n***\n",
+        "error": null,
+        "expected": "*\n**\n***\n****\n",
+        "inputs": {
+          "steps": 4
+        }
+      },
+      "grader": 1,
+      "kind": "program-with-inputs",
+      "misconception": {
+        "id": "mc.range-inclusive",
+        "message": "Your staircase is one row short. `range(1, steps)` stops before `steps`, so use `range(1, steps + 1)`."
+      },
+      "passed": false,
+      "problem": "wrong-output",
+      "seed": 1,
+      "tests_passed": 3,
+      "tests_total": 9
+    }
+  },
+  "python": "3.14",
+  "solution": {
+    "error": null,
+    "failed": null,
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": true,
+    "problem": null,
+    "seed": 1,
+    "tests_passed": 9,
+    "tests_total": 9
+  },
+  "starter": {
+    "error": null,
+    "failed": {
+      "actual": "",
+      "error": null,
+      "expected": "*\n**\n***\n****\n",
+      "inputs": {
+        "steps": 4
+      }
+    },
+    "grader": 1,
+    "kind": "program-with-inputs",
+    "misconception": null,
+    "passed": false,
+    "problem": "wrong-output",
+    "seed": 1,
+    "tests_passed": 3,
+    "tests_total": 9
+  }
+}

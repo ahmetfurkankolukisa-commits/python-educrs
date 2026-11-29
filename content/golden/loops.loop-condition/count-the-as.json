@@ -1,0 +1,10 @@
+{
+  "answer": "3",
+  "grader": 1,
+  "id": "ex:loops.loop-condition/count-the-as",
+  "outcome": {
+    "error": null,
+    "stdout": "3\n"
+  },
+  "python": "3.14"
+}

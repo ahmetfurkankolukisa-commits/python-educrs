@@ -1,0 +1,10 @@
+{
+  "answer": "done",
+  "grader": 1,
+  "id": "ex:loops.while/never-runs",
+  "outcome": {
+    "error": null,
+    "stdout": "done\n"
+  },
+  "python": "3.14"
+}

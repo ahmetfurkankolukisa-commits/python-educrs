@@ -1,0 +1,10 @@
+{
+  "answer": "o\n-\nk\n-\nend",
+  "grader": 1,
+  "id": "ex:loops.for-string/inside-or-after",
+  "outcome": {
+    "error": null,
+    "stdout": "o\n-\nk\n-\nend\n"
+  },
+  "python": "3.14"
+}
