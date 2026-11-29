@@ -4,7 +4,7 @@ type = "code"
 difficulty = "easy"
 title = "Add the spaces"
 prompt = """
-Run this program and read the error. Both messages should show only when `battery` is below 20.
+Run this program: Python stops with an error. Both messages should show only when `battery` is below 20.
 
 For example, when `battery = 15` the program shows:
 

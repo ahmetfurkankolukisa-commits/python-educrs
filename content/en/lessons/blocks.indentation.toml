@@ -10,6 +10,8 @@ The lines with 4 spaces under an `if` make a **block**. The whole block runs, or
 
 A line with no spaces is outside the block, so it always runs.
 Every line in one block must start with the same number of spaces.
+
+A block starts after a line that ends with `:`. Spaces in front of a line belong only inside a block. Anywhere else, they are an error.
 """
 example = """score = 3
 if score > 5:

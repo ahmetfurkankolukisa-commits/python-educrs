@@ -1,21 +1,8 @@
 id = "ex:bool.values/not-text"
 concept = "bool.values"
-type = "code"
+type = "predict-output"
 difficulty = "easy"
 title = "Not text"
-prompt = """
-This program should store a bool in `is_ready`. But it shows `<class 'str'>`.
-
-Fix the first line so that the program shows:
-
-    <class 'bool'>
-"""
-
-[check]
-kind = "stdout"
-
-[[hints]]
-text = "Quotes make text. Is `\"True\"` a bool or text?"
-
-[[hints]]
-text = "Remove the quotes: `is_ready = True`."
+prompt = "What does this program show? Look closely at the first line."
+options = ["<class 'bool'>", "<class 'str'>"]
+explanation = "The quotes make `\"True\"` text, so its type is `str`. A bool has no quotes: `is_ready = True`."

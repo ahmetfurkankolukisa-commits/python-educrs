@@ -5,4 +5,7 @@ difficulty = "medium"
 title = "Big letters first"
 prompt = "What does this program show? Think about capital letters."
 options = ["True", "False"]
-explanation = "All capital letters come before all small letters. \"Zoo\" starts with a capital Z, so it comes before \"apple\". The answer is `True`."
+explanation = "Every capital letter from A to Z comes before every small letter from a to z. \"Zoo\" starts with a capital Z, so it comes before \"apple\". The answer is `True`."
+
+[option_misconceptions]
+"False" = { id = "mc.case-insensitive", message = "Python does not sort text like a dictionary. Capital letters come first, so `\"Zoo\"` comes before `\"apple\"`." }

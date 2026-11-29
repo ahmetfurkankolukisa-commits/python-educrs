@@ -12,7 +12,10 @@ You can join two conditions into one.
 
 `not` turns `True` into `False`, and `False` into `True`.
 
-Each side of `and` and `or` must be a whole condition. Write `x == 1 or x == 2`, not `x == 1 or 2`.
+Each side of `and` and `or` should be a whole condition. Write `x == 1 or x == 2`, not `x == 1 or 2`.
+
+`x == 1 or 2` is not an error, but it is always `True`. Python reads it as `(x == 1) or 2`.
+On its own, a number like `2` or text like `"blue"` counts as `True`. The Truthiness lesson shows why.
 """
 example = """age = 20
 has_ticket = True

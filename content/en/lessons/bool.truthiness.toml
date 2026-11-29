@@ -6,9 +6,9 @@ kind = "explain"
 text = """
 An `if` works with any value, not just `True` and `False`.
 
-A few values count as `False`: the number `0`, the number `0.0`, empty text `""`, and `False` itself.
+Of the values you know so far, only these count as `False`: zero (`0` or `0.0`), empty text `""`, and `False` itself.
 
-Every other value counts as `True`. Even `-1`, a space `" "`, and the text `"False"`!
+Every other number and every other text counts as `True`. Even `-1`, a space `" "`, and the text `"False"`!
 
 To see what a value counts as, put it inside `bool()`.
 """

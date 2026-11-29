@@ -9,6 +9,6 @@ if day == "Saturday" ____ day == "Sunday":
     print("Weekend!")
 else:
     print("Work day.")"""
-tiles = ["or", "and", "not"]
+tiles = ["or", "and", "or not"]
 answer = "or"
 explanation = "The day can't be Saturday and Sunday at once. With `or`, one `True` side is enough."

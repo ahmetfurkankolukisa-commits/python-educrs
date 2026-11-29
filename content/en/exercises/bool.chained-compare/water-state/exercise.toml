@@ -20,7 +20,7 @@ tests = [{ temperature = 40 }, { temperature = -3 }, { temperature = 0 }, { temp
 random = { count = 6, types = { temperature = "int" } }
 
 [[hints]]
-text = "Use `if`, `elif` and `else`. The middle case can be one chain: `0 <= temperature < 100`."
+text = "Use `if`, `elif` and `else`. Check `water` first, with one chain: `0 <= temperature < 100`."
 
 [[hints]]
-text = "Write `if temperature < 0:` for `ice`, then `elif 0 <= temperature < 100:` for `water`, then `else:` for `steam`."
+text = "Write `if 0 <= temperature < 100:` for `water`, then `elif temperature < 0:` for `ice`, then `else:` for `steam`."

@@ -24,12 +24,12 @@ id = "ex:bool.values/type-of-bool"
 
 [[steps]]
 kind = "exercise"
+id = "ex:bool.values/not-text"
+
+[[steps]]
+kind = "exercise"
 id = "ex:bool.values/capital-t"
 
 [[steps]]
 kind = "exercise"
 id = "ex:bool.values/door-open"
-
-[[steps]]
-kind = "exercise"
-id = "ex:bool.values/not-text"

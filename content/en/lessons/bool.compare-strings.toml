@@ -8,7 +8,8 @@ You can compare text too. With `==`, two pieces of text are equal only when they
 Capital letters matter, and so do spaces.
 
 With `<` and `>`, Python compares text in alphabet order, one letter at a time.
-But there is a catch: all capital letters come **before** all small letters.
+But there is a catch: the capital letters A to Z come **before** the small letters a to z.
+Letters with marks, like `Ç`, `Ö` and `ë`, come after both.
 """
 example = """print("cat" == "cat")
 print("cat" == "Cat")

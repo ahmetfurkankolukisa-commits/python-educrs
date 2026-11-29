@@ -13,6 +13,6 @@ if age < 18:
         print("Come back with an adult.")
 else:
     print("Welcome!")"""
-tiles = ["if", "if not", "elif"]
+tiles = ["if", "if not", "if age > 18 and"]
 answer = "if"
 explanation = "The inner `if` checks `with_adult` only for people under 18. It is `True`, so the program shows `You can come in.`"

@@ -9,7 +9,9 @@ Sometimes there are more than two cases. `elif` means "else if". It adds one mor
 Python checks the conditions from top to bottom. It runs the block of the **first** condition that is `True`.
 Then it skips the rest of the chain, even if other conditions are `True` too.
 
-`else` at the end catches every other case. So the order of the conditions matters.
+`else` at the end catches every other case.
+
+Only the first `True` condition wins, so the order of the conditions matters.
 """
 example = """score = 85
 if score >= 90:

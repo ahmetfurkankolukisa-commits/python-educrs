@@ -5,4 +5,4 @@ difficulty = "medium"
 title = "A number and some text"
 prompt = "What does this program show?"
 options = ["True", "False"]
-explanation = "`5` is a number and `\"5\"` is text. Values of different types are not equal, so `==` gives `False`."
+explanation = "`5` is a number and `\"5\"` is text. A number is never equal to text, even when they look the same. So `==` gives `False`."

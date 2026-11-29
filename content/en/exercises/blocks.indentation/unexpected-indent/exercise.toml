@@ -5,7 +5,7 @@ difficulty = "easy"
 title = "Spaces for no reason"
 prompt = "What happens when you run this program?"
 options = ["Start\nEnd", "Start\n    End"]
-explanation = "There is no `if` above the second line, so it can't start a block. Python shows an error: unexpected indent."
+explanation = "The second line has spaces in front, but there is no line ending with `:` above it. So there is no block for it to be in. Python shows an error: unexpected indent."
 
 [option_misconceptions]
-"Start\nEnd" = { id = "mc.indentation-cosmetic", message = "Spaces at the start of a line are not just for looks. With no `if` above it, the line can't have spaces, so Python shows an error." }
+"Start\nEnd" = { id = "mc.indentation-cosmetic", message = "Spaces at the start of a line are not just for looks. A line can only have them inside a block, after a line that ends with `:`. So Python shows an error." }
