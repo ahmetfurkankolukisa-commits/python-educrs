@@ -56,7 +56,7 @@ Bugün yalnızca mevcut yanılgılar kullanılıyor. İleride eklenmesi önerile
 
 ## Bulgular (yazım sırasında)
 
-- 11 dersin hepsi geçti: Flesch 91,6–100,8, en uzun cümle 23 kelime. Toplam 64 yeni alıştırma (her derste 5–6), 164 alıştırma.
+- 11 dersin hepsi geçti: Flesch 91,6–100,8, en uzun cümle 23 kelime. Toplam 66 yeni alıştırma (her derste 6), şimdi 164 alıştırma.
 - Üretilen geri bildirim tek tek okundu (§16.7). Bir değişiklik: `numbers.float-precision/pick-round` dersindeki `print` kutucuğu
   `0.30000000000000004 2` ve `None` yazdırıyordu (`None` henüz öğretilmedi). Yerine `rond` kutucuğu kondu: "Did you mean round?".
 - `ZeroDivisionError` ve `TypeError` kutucukları/başlangıç kodları `runtime.generic` mesajını alıyor. Yanıltıcı değil, ama genel;
