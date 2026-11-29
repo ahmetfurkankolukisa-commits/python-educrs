@@ -90,7 +90,7 @@ export async function openSettings(page: Page) {
 
 /**
  * Wait until every animation that ENDS has ended. Animations that repeat forever (Byte's blink, the
- * editor's cursor, the skeleton shimmer) are skipped: waiting for them never returns.
+ * editor's cursor) are skipped: waiting for them never returns.
  */
 export async function settled(page: Page) {
   await page.evaluate(() => Promise.all(document.getAnimations()

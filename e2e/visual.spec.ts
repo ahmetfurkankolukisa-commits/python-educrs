@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { VARS_USE, choice, openLesson, openPath } from "./flows.ts";
+import { VARS_USE, choice, openLesson, openPath, settled } from "./flows.ts";
 
 // Visual direction A (docs/05-f3-mvp0.md §17.6). A green unit-test run doesn't prove the page looks
 // right — CSS can be blocked or a font can fail silently — so these read what the browser computed.
@@ -25,6 +25,9 @@ for (const scheme of ["light", "dark"] as const) {
     // …without its ligatures: the font would draw != as one "not equal" sign (§17.15)
     expect(await page.locator("pre").first().evaluate((el) => getComputedStyle(el).fontVariantLigatures)).toBe("no-contextual");
 
+    // The button wakes up when the learner's progress has been read (§17.19) and eases into its
+    // raised look: measure it once that has finished.
+    await settled(page);
     const shadow = await page.getByTestId("continue").evaluate((el) => getComputedStyle(el).boxShadow);
     expect(shadow).toContain(PRESS_EDGE[scheme]);
     expect(shadow).toContain("4px");

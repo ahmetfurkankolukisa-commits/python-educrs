@@ -431,3 +431,73 @@ for (const scheme of ["light", "dark"] as const) {
     expect(await seriousViolations(page)).toEqual([]);
   });
 }
+
+// ------------------------------------------------------------------ the first card is in the page (§17.19)
+
+test("a lesson's first card is in the page itself: readable before any script has run", async ({ page }) => {
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto(VARS_USE);
+  const card = page.getByTestId("lesson-step");
+  await expect(card).toHaveAttribute("data-step", "0");
+  await expect(card.locator("h1")).toHaveText("Using variables");
+  await expect(card).toContainText("When Python sees a variable");
+  await expect(card.getByTestId("code-block").first()).toContainText('name = "Ada"');
+  // Nothing can be pressed yet — no script has read the learner's progress — and assistive
+  // technology is told the lesson is still loading.
+  const lesson = page.getByTestId("lesson");
+  await expect(page.getByTestId("continue")).toBeDisabled();
+  await expect(lesson).toHaveAttribute("aria-busy", "true");
+  await expect(lesson).toHaveAttribute("data-ready", "false");
+});
+
+test("a new learner: the first card stays where it is when their progress arrives; only the button wakes up", async ({ page }) => {
+  // Remember the heading the HTML parser created, long before any script runs.
+  await page.addInitScript(() => {
+    new MutationObserver((_, observer) => {
+      const heading = document.querySelector('[data-testid="lesson-step"] h1');
+      if (!heading) return;
+      (window as unknown as { parsedHeading: Element }).parsedHeading = heading;
+      observer.disconnect();
+    }).observe(document, { subtree: true, childList: true });
+  });
+  await openLesson(page, VARS_USE); // returns once the learner's events have been read
+  const same = await page.evaluate(() => {
+    const parsed = (window as unknown as { parsedHeading?: Element }).parsedHeading;
+    return !!parsed && parsed.isConnected && parsed === document.querySelector('[data-testid="lesson-step"] h1');
+  });
+  expect(same, "the card was drawn again instead of being kept").toBe(true);
+  // …and it came with the HTML: the server's own answer already holds it. (Asked of the server:
+  // when a browser reports a node the parser made differs between engines.)
+  const html = await (await page.request.get(VARS_USE)).text();
+  expect(html, "the card is not in the HTML the server sends").toContain('data-testid="lesson-step"');
+  expect(html).toContain("Using variables</h1>");
+  await expect(page.getByTestId("continue")).toBeEnabled();
+  await expect(page.getByTestId("lesson")).toHaveAttribute("aria-busy", "false");
+  await page.getByTestId("continue").click();
+  await expect(page.getByTestId("lesson-step")).toHaveAttribute("data-step", "1");
+});
+
+test("settings: the cards are in the page itself, and nothing moves when the learner's settings arrive", async ({ page }) => {
+  // Hold every script back, so the page as the HTML alone draws it can be measured first.
+  let release = () => {};
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/*.js", async (route) => { await held; await route.continue(); });
+  // "commit", not "load": the load event waits for the scripts that are being held back.
+  await page.goto("/settings/", { waitUntil: "commit" });
+  const settings = page.getByTestId("settings");
+  await expect(settings).toHaveAttribute("data-ready", "false");
+  await expect(settings).toHaveAttribute("aria-busy", "true");
+  await expect(page.getByTestId("theme-picker")).toBeVisible();
+  await expect(page.getByTestId("download-data")).toBeVisible();
+  // not usable yet: the whole form is inert until the learner's own values are in it
+  expect(await page.getByTestId("theme-picker").evaluate((el) => el.closest("[inert]") !== null)).toBe(true);
+  const top = async (testId: string) => Math.round((await page.getByTestId(testId).boundingBox())!.y);
+  const footer = async () => Math.round((await page.locator("footer").boundingBox())!.y);
+  const before = [await top("download-data"), await footer()];
+
+  release();
+  await expect(settings).toHaveAttribute("data-ready", "true");
+  expect([await top("download-data"), await footer()]).toEqual(before);
+  expect(await page.getByTestId("theme-picker").evaluate((el) => el.closest("[inert]") !== null)).toBe(false);
+  await expect(settings).toHaveAttribute("aria-busy", "false");
+});

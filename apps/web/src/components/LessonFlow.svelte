@@ -50,7 +50,12 @@
   let chosenGoal = $state<number | null>(null);
   let goalSaved = $state("");
 
-  const step = $derived(fs ? lesson.steps[fs.step] : undefined);
+  // What is on screen. Until the learner's events have been read that is the lesson's FIRST card
+  // (docs/05-f3-mvp0.md §17.19): it is in the static HTML, so it is the first thing painted, and a
+  // new learner — who starts there anyway — never sees it change. Someone coming back moves on to
+  // their own step a moment later. `fs` stays null meanwhile and every action waits on `fs`.
+  const view = $derived(fs ?? startFlow(kinds, 0));
+  const step = $derived(lesson.steps[view.step]);
   const ex = $derived(step?.kind === "exercise" ? exercises[step.id] : undefined);
   const units = (e: Exercise): number =>
     e.type === "code" ? lines(e.solution).length : e.type === "verbatim" ? lines(e.check.target).length : 1;
@@ -276,17 +281,11 @@
   {/if}
 {/snippet}
 
-<div class="lesson" data-testid="lesson" data-ready={fs !== null} data-phase={fs?.phase ?? "loading"}>
+<div class="lesson" data-testid="lesson" data-ready={fs !== null} data-phase={fs?.phase ?? "loading"} aria-busy={fs === null}>
   <LessonHeader done={fs ? (fs.phase === "done" ? kinds.length : fs.step) : 0} total={kinds.length} exitHref={pathHref} />
 
-  {#if !fs}
-    <!-- The card's outline while the lesson's progress is read: no layout jump when it arrives. -->
-    <div class="skeleton" aria-busy="true">
-      <span class="sr-only" role="status">{t("lesson.loading")}</span>
-      <span class="sk chip"></span><span class="sk title"></span><span class="sk line"></span><span class="sk line"></span><span class="sk line short"></span><span class="sk block"></span>
-    </div>
-  {:else if fs.phase === "done"}
-    {@const s = summary(fs)}
+  {#if view.phase === "done"}
+    {@const s = summary(view)}
     <LessonComplete lessonTitle={lesson.title} exercises={s.exercises} firstTry={s.firstTry} {nextHref} {pathHref} {rewards} plain={plainMode}>
       {#if askGoal}
         <div class="goal-card" data-testid="goal-question">
@@ -298,10 +297,10 @@
       {/if}
     </LessonComplete>
   {:else if step}
-    {#key fs.step}
-    <article class="step" data-testid="lesson-step" data-step={fs.step} data-kind={ex?.type ?? "explain"}>
+    {#key view.step}
+    <article class="step" data-testid="lesson-step" data-step={view.step} data-kind={ex?.type ?? "explain"}>
       <div class="heading">
-        <p class="eyebrow" data-testid="eyebrow">{eyebrow(fs.step, ex?.type ?? "explain")}</p>
+        <p class="eyebrow" data-testid="eyebrow">{eyebrow(view.step, ex?.type ?? "explain")}</p>
         <h1 class="text-2xl font-bold tracking-tight" tabindex="-1" bind:this={heading}>
           {step.kind === "explain" ? lesson.title : ex?.title}
         </h1>
@@ -317,9 +316,9 @@
 
         {#if ex.type === "predict-output"}
           <CodeBlock code={ex.predict.program} label={t("lesson.program")} />
-          <ChoiceList options={ex.predict.options} bind:selected={choice} name="answer-{fs.step}" legend={t("lesson.choices")} disabled={fs.phase !== "answering"} highlight={revealedAnswer} result={fs.phase === "feedback" ? (fs.feedback?.tone ?? null) : null} onchange={() => (pickFirst = false)} />
+          <ChoiceList options={ex.predict.options} bind:selected={choice} name="answer-{view.step}" legend={t("lesson.choices")} disabled={fs === null || view.phase !== "answering"} highlight={revealedAnswer} result={view.phase === "feedback" ? (view.feedback?.tone ?? null) : null} onchange={() => (pickFirst = false)} />
         {:else if ex.type === "fill-gap"}
-          <GapFill template={ex.fill.template} tiles={ex.fill.tiles} bind:selected={choice} name="tile-{fs.step}" disabled={fs.phase !== "answering"} highlight={revealedAnswer} result={fs.phase === "feedback" ? (fs.feedback?.tone ?? null) : null} onchange={() => (pickFirst = false)} />
+          <GapFill template={ex.fill.template} tiles={ex.fill.tiles} bind:selected={choice} name="tile-{view.step}" disabled={fs === null || view.phase !== "answering"} highlight={revealedAnswer} result={view.phase === "feedback" ? (view.feedback?.tone ?? null) : null} onchange={() => (pickFirst = false)} />
         {:else}
           <!-- "Show me" on a code step: the solution so far, right above the editor it is typed
                into. It used to sit under the output box, below the fold and behind the bottom
@@ -329,55 +328,55 @@
               <CodeBlock code={revealedCode} label={t("lesson.reveal.code")} showLabel />
             </div>
           {/if}
-          {#key fs.step}
+          {#key view.step}
             <CodeWorkspace
               {client}
               status={sandbox}
               {failReason}
               bind:code
-              id="code-{fs.step}"
+              id="code-{view.step}"
               label={t("lesson.program")}
-              errorLine={fs.phase === "feedback" ? (fs.feedback?.errorLine ?? null) : null}
-              check={fs.phase === "answering" ? { label: t("lesson.check"), onclick: check, busy: checking } : null}
+              errorLine={view.phase === "feedback" ? (view.feedback?.errorLine ?? null) : null}
+              check={view.phase === "answering" ? { label: t("lesson.check"), onclick: check, busy: checking } : null}
             />
           {/key}
         {/if}
 
-        {#if fs.phase === "answering"}
-          <HintLadder hints={ex.hints} shown={fs.hints} onmore={() => dispatch({ type: "hint", available: ex.hints.length })} />
+        {#if view.phase === "answering"}
+          <HintLadder hints={ex.hints} shown={view.hints} onmore={() => dispatch({ type: "hint", available: ex.hints.length })} />
         {/if}
       {/if}
     </article>
     {/key}
 
     <!-- One bottom zone (§17.7): Continue / Check / Show me live where the feedback panel opens. -->
-    {#if fs.phase === "answering" && (step.kind === "explain" || (ex && (ex.type === "predict-output" || ex.type === "fill-gap" || (canReveal(fs) && fs.revealed < units(ex)))))}
+    {#if view.phase === "answering" && (step.kind === "explain" || (ex && (ex.type === "predict-output" || ex.type === "fill-gap" || (canReveal(view) && view.revealed < units(ex)))))}
       <div class="action-bar bottom" data-testid="action-bar">
         {#if pickFirst}<p class="pick" role="alert">{t("lesson.pickFirst")}</p>{/if}
         <div class="actions">
           {#if step.kind === "explain"}
-            <Button class="grow" onclick={next} data-testid="continue">{t("lesson.continue")}</Button>
+            <Button class="grow" onclick={next} disabled={fs === null} data-testid="continue">{t("lesson.continue")}</Button>
           {:else if ex}
-            {#if canReveal(fs) && fs.revealed < units(ex)}
-              <Button variant="secondary" onclick={reveal} data-testid="show-me">{t("lesson.showMe")}</Button>
+            {#if canReveal(view) && view.revealed < units(ex)}
+              <Button variant="secondary" onclick={reveal} disabled={fs === null} data-testid="show-me">{t("lesson.showMe")}</Button>
             {/if}
             {#if ex.type === "predict-output" || ex.type === "fill-gap"}
-              <Button class="grow" onclick={check} data-testid="check">{t("lesson.check")}</Button>
+              <Button class="grow" onclick={check} disabled={fs === null} data-testid="check">{t("lesson.check")}</Button>
             {/if}
           {/if}
         </div>
       </div>
     {/if}
 
-    {#if fs.phase === "feedback" && fs.feedback}
-      {@const fb = fs.feedback}
+    {#if view.phase === "feedback" && view.feedback}
+      {@const fb = view.feedback}
       <div class="bottom"></div>
       <FeedbackPanel
         tone={fb.tone}
         title={t(TITLES[fb.tone])}
         mascot={plainMode ? null : MOODS[fb.tone]}
         primary={fb.tone === "correct" ? { label: t("lesson.continue"), onclick: next } : { label: t("lesson.tryAgain"), onclick: retry }}
-        secondary={fb.tone !== "correct" && canReveal(fs) && ex && fs.revealed < units(ex) ? { label: t("lesson.showMe"), onclick: reveal } : null}
+        secondary={fb.tone !== "correct" && canReveal(view) && ex && view.revealed < units(ex) ? { label: t("lesson.showMe"), onclick: reveal } : null}
       >
         {@render feedbackBody(fb)}
       </FeedbackPanel>
@@ -480,48 +479,10 @@
     margin: 0;
     font-size: var(--text-lg);
   }
-  .skeleton {
-    display: grid;
-    gap: var(--space-3);
-    margin-top: var(--space-8);
-  }
-  .sk {
-    display: block;
-    height: 1rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-border-soft);
-    animation: shimmer 1.4s ease-in-out infinite;
-  }
-  .sk.chip {
-    width: 7rem;
-    height: 1.5rem;
-    border-radius: 999px;
-  }
-  .sk.title {
-    width: 70%;
-    height: 2rem;
-  }
-  .sk.short {
-    width: 55%;
-  }
-  .sk.block {
-    height: 7rem;
-    border-radius: var(--radius-md);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sk {
-      animation: none;
-    }
-  }
   @keyframes step-in {
     from {
       opacity: 0;
       transform: translateY(8px);
-    }
-  }
-  @keyframes shimmer {
-    50% {
-      opacity: 0.55;
     }
   }
   .sr-only {
