@@ -1,0 +1,15 @@
+id = "ex:loops.infinite/safety-stop"
+concept = "loops.infinite"
+type = "predict-output"
+difficulty = "medium"
+title = "Saved by the safety stop"
+prompt = """
+This loop has a bug. The last two lines in the loop are a safety stop: they end the loop after 100 rounds. What does the program print?
+"""
+options = ["count is 4 after 3 rounds", "count is 1 after 100 rounds", "count is 3 after 3 rounds"]
+explanation = """
+Nothing in the loop changes `count`. It stays 1, so `count <= 3` stays `True` forever. Only `rounds` grows, and the safety stop ends the loop after 100 rounds. The fix is `count += 1` inside the loop.
+"""
+
+[option_misconceptions]
+"count is 4 after 3 rounds" = { id = "mc.loop-update-missing", message = "A loop does not stop by itself. Nothing in this loop changes `count`, so `count <= 3` stays `True`. Without the safety stop, the loop would never end." }

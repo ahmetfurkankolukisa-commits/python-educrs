@@ -1,0 +1,34 @@
+id = "ex:loops.infinite/fix-the-countdown"
+concept = "loops.infinite"
+type = "code"
+difficulty = "medium"
+title = "Fix the countdown"
+prompt = """
+This countdown should print `n`, then each number below it down to 1, and then `Liftoff!`. But the loop never ends. Only the safety stop ends it after 100 rounds.
+
+Find the missing line and add it. You can keep the safety stop or remove it.
+
+For example, when `n = 3` the program should print:
+
+    3
+    2
+    1
+    Liftoff!
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 3 }, { n = 1 }, { n = 0 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "Press **Run** and look at the numbers. Does `n` ever change inside the loop?"
+
+[[hints]]
+text = "Each round, `n` must get smaller by 1. Add `n -= 1` inside the loop, under `print(n)`."
+
+[[misconceptions]]
+id = "mc.loop-update-missing"
+program = "wrong/no-update.py"
+message = "Your loop does not stop by itself: `n` never changes, so `n > 0` stays `True`. Add `n -= 1` inside the loop."

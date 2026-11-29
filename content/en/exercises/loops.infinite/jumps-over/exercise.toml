@@ -1,0 +1,12 @@
+id = "ex:loops.infinite/jumps-over"
+concept = "loops.infinite"
+type = "predict-output"
+difficulty = "hard"
+title = "Jumping over the target"
+prompt = """
+The loop should stop when `n` is 10. It has a safety stop after 5 rounds. What does it print?
+"""
+options = ["n is 10", "n is 15", "n is 9"]
+explanation = """
+`n` goes 3, 6, 9, 12, 15. It jumps over 10, so `n != 10` never becomes `False`. Only the safety stop ends the loop. With `n < 10` as the condition, the loop would stop at 12 by itself.
+"""

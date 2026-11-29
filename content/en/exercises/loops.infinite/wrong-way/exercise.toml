@@ -1,0 +1,30 @@
+id = "ex:loops.infinite/wrong-way"
+concept = "loops.infinite"
+type = "code"
+difficulty = "hard"
+title = "Counting down in twos"
+prompt = """
+This loop counts down in twos and stops at 0. With `n = 6` it works: it prints 6, 4 and 2. But with `n = 7` it prints 7, 5, 3, 1, -1 ... and only the safety stop ends it.
+
+Change the condition so the loop stops for **every** number. It should print only numbers above 0, and then `Done`.
+
+For example, when `n = 7` the program should print:
+
+    7
+    5
+    3
+    1
+    Done
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 7 }, { n = 6 }, { n = 0 }, { n = -3 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "With an odd number, `n` jumps from 1 to -1. It is never exactly 0, so `n != 0` stays `True`."
+
+[[hints]]
+text = "Let the loop go on only while `n` is more than 0: `while n > 0:`."

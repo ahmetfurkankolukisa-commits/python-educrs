@@ -1,0 +1,63 @@
+concept = "loops.infinite"
+title = "Loops that never end"
+
+[[steps]]
+kind = "explain"
+text = """
+An **infinite loop** is a loop that never ends. It happens when the condition can never become `False`. Here are three loops that never end. Read them, but don't run them!
+
+```python
+count = 1
+while count <= 3:
+    print(count)      # nothing changes count
+
+n = 5
+while n > 0:
+    n += 1            # n grows, so n > 0 stays True
+
+n = 0
+while n != 10:
+    n += 3            # 3, 6, 9, 12 ... n is never 10
+```
+
+If your program never ends, **Check** stops it and tells you that it did not finish. Then look at the loop and ask: what should make it stop?
+"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/safety-stop"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/jumps-over"
+
+[[steps]]
+kind = "explain"
+text = """
+Sometimes you want a loop with no end in its condition. Write `while True:`, and put `break` inside the loop. `break` ends the loop at once, and the program goes on below the loop.
+
+`break` also makes a good **safety stop** while you look for a bug. Count the rounds, and `break` when there are too many.
+"""
+example = """count = 1
+while True:
+    print(count)
+    if count == 3:
+        break
+    count += 1
+print("Done")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/true-and-break"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/exit-test"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/fix-the-countdown"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.infinite/wrong-way"

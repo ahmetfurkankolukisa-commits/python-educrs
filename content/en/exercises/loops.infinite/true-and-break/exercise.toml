@@ -1,0 +1,10 @@
+id = "ex:loops.infinite/true-and-break"
+concept = "loops.infinite"
+type = "predict-output"
+difficulty = "easy"
+title = "while True"
+prompt = "The condition is always `True`. What does this program print?"
+options = ["1\n2\n3\nDone", "1\n2\nDone", "Nothing: it never stops."]
+explanation = """
+`while True` would go on forever, but `break` ends the loop. When `count` is 3, the program prints 3 and then reaches `break`. Then `Done` is printed.
+"""

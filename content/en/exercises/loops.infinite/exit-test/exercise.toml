@@ -1,0 +1,15 @@
+id = "ex:loops.infinite/exit-test"
+concept = "loops.infinite"
+type = "fill-gap"
+difficulty = "medium"
+title = "When to break"
+prompt = "Fill the gap so the program prints 1, 2 and 3, each on its own line."
+template = """count = 1
+while True:
+    print(count)
+    if count ____ 3:
+        break
+    count += 1"""
+tiles = ["==", "<", ">"]
+answer = "=="
+explanation = "The loop prints `count` first. When `count == 3` is `True`, `break` ends the loop, so 3 is the last number."
