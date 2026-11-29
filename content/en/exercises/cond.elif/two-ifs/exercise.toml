@@ -6,3 +6,6 @@ title = "Two ifs, not elif"
 prompt = "What does this program show? There is no `elif` here."
 options = ["big\nmedium", "big", "medium"]
 explanation = "These are two separate `if`s, not one chain. Python checks each one on its own. Both conditions are `True`, so both blocks run."
+
+[option_misconceptions]
+"big" = { id = "mc.separate-ifs-chain", message = "Two separate `if`s are not one chain, so Python checks both. `n > 5` is also `True`, so `medium` shows after `big`." }

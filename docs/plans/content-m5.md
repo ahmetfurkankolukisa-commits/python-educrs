@@ -53,19 +53,22 @@ Yerelde v1 (`main`) ve v2 (`f4/grader-explainer-v2`) açıklayıcısıyla denend
 | NameError: küçük harf | `true` | `name.case` → `True` | aynı | İyi. |
 | NameError: tırnaksız metin | `answer == yes` | `name.undefined` ("give it a value first") | aynı | Yanıltıcı olabilir; fill-gap'te `mc.missing-quotes` mesajıyla örtüldü. |
 
-## 3. İstenen yeni yanılgı kimlikleri (concepts.toml'a EKLENMEDİ)
+## 3. Yeni yanılgı kimlikleri
+
+**Eklenenler** (entegratörün izniyle bu dalda `content/concepts.toml`'a, ilgili cond/bool yanılgılarının yanına; `docs/01-concept-graph.md` `pnpm docs:concepts` ile üretildi):
+
+- `mc.else-needs-condition` — "`else` da bir koşul alır (`else x > 5:`)." (cond.else; exception) → `cond.else/no-condition` "B" seçeneği.
+- `mc.separate-ifs-chain` — "Alt alta ayrı `if`'ler bir `elif` zinciri gibi yalnız birini çalıştırır." (cond.elif; behavioral) → `cond.elif/two-ifs` "big" seçeneği, `cond.elif/fill-elif` `if` kutucuğu, `cond.elif/grade-letters` yanılgı programı `wrong/separate-ifs.py` (önce `mc.elif-all-run` idi; ayrı `if` yazan öğrencinin inancı o değil). `mc.elif-all-run` derste `only-the-first` ve `order-matters` ile öğretilmeye devam ediyor.
+- `mc.space-is-empty` — "`\" \"` (bir boşluk) boş metindir, `if` onu False sayar." (bool.truthiness; predict) → `bool.truthiness/space-is-text` "No name" seçeneği, `bool.truthiness/fill-empty` `" "` ve `"0"` kutucukları. (`"0"` tam olarak "boşluk boştur" inancı değil, "boş görünen metin False'tur" inancı; ayrı kimlik açılana kadar bu kimlikle etiketli, mesajı `"0"`'a özgü.)
+
+Her etiketin mesajı doğruyu söylüyor (B1, cümle ≤ 25 kelime, işleçler backtick içinde); üretilen geri bildirim `content/build/exercises.json`'da okundu. `capitals-first` "False" değişmedi (`mc.case-insensitive`).
+
+**Hâlâ istenen** (eklenmedi; bu durumlar yanılgı etiketi olmadan, açıklama metni ve çıktı karşılaştırmasıyla öğretiliyor):
 
 - `mc.true-is-text` — "`True` ile `\"True\"` aynı şeydir." (bool.values; tespit: predict/behavioral)
 - `mc.string-compare-numeric` — "`\"10\" < \"9\"` sayılar gibi karşılaştırılır." (bool.compare-strings; predict)
-- `mc.capitals-sort-mixed` — "Büyük ve küçük harfli kelimeler sözlükteki gibi sıralanır." (bool.compare-strings; predict)
-- `mc.else-needs-condition` — "`else` da bir koşul alır." (cond.else; exception)
-- `mc.separate-ifs-chain` — "Alt alta ayrı `if`'ler bir `elif` zinciri gibi yalnız birini çalıştırır." (cond.elif; behavioral)
+- `mc.capitals-sort-mixed` — "Büyük ve küçük harfli kelimeler sözlükteki gibi sıralanır." (bool.compare-strings; predict). `capitals-first` "False" şimdilik `mc.case-insensitive` ile etiketli (büyük harfi yok sayma inancı).
 - `mc.and-or-swap` — "`and` en az birinin doğru olmasını yeter sayar." (bool.and-or-not; behavioral)
-- `mc.space-is-empty` — "`\" \"` boş metindir, `if` onu False sayar." (bool.truthiness; predict)
-
-Bu ders setinde bu durumlar yanılgı etiketi olmadan, açıklama metni ve çıktı karşılaştırmasıyla öğretiliyor.
-
-Kimlikler eklenince etiketlenecek yerler (inceleme, 2. tur): `mc.space-is-empty` → `space-is-text` "No name", `fill-empty` `" "` ve `"0"`; `mc.separate-ifs-chain` → `two-ifs` "big", `fill-elif` `if`, ve `grade-letters` yanılgı programı (şimdi `mc.elif-all-run`, ama ayrı `if` yazan öğrencinin inancı bu değil); `mc.else-needs-condition` → `no-condition` "B". `capitals-first` "False" şimdilik `mc.case-insensitive` ile etiketli (büyük harfi yok sayma inancı).
 
 ## 4. İş sırası
 

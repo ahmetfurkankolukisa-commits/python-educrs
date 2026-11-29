@@ -2,7 +2,7 @@
   "grader": 1,
   "id": "ex:cond.elif/grade-letters",
   "misconceptions": {
-    "mc.elif-all-run": {
+    "mc.separate-ifs-chain": {
       "error": null,
       "failed": {
         "actual": "B\nC\n",
@@ -15,7 +15,7 @@
       "grader": 1,
       "kind": "program-with-inputs",
       "misconception": {
-        "id": "mc.elif-all-run",
+        "id": "mc.separate-ifs-chain",
         "message": "Each `if` starts a new check, so more than one letter can show. Use `elif` for the next conditions. Then only the first `True` block runs."
       },
       "passed": false,

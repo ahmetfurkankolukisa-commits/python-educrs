@@ -28,6 +28,6 @@ text = "Check the highest grade first: `if score >= 90:`. Then add `elif` lines 
 text = "Use `if`, then two `elif` lines for 80 and 70, then `else:` for `F`."
 
 [[misconceptions]]
-id = "mc.elif-all-run"
+id = "mc.separate-ifs-chain"
 program = "wrong/separate-ifs.py"
 message = "Each `if` starts a new check, so more than one letter can show. Use `elif` for the next conditions. Then only the first `True` block runs."

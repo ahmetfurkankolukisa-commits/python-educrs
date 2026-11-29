@@ -1129,7 +1129,7 @@
     },
     {
       "concept": "bool.truthiness",
-      "contentHash": "c50ece4be5c042fe",
+      "contentHash": "8cd7bf1487089613",
       "difficulty": "medium",
       "fill": {
         "answer": "\"\"",
@@ -1144,7 +1144,16 @@
             "output": "You have a message.\n"
           }
         },
-        "tile_misconceptions": {},
+        "tile_misconceptions": {
+          "\" \"": {
+            "id": "mc.space-is-empty",
+            "message": "A space is still text, so `\" \"` is not empty and counts as `True`. Only `\"\"`, with nothing inside, counts as `False`."
+          },
+          "\"0\"": {
+            "id": "mc.space-is-empty",
+            "message": "`\"0\"` is text with one character in it, so it counts as `True`. Only empty text, `\"\"`, counts as `False`."
+          }
+        },
         "tiles": [
           "\"\"",
           "\" \"",
@@ -1200,14 +1209,19 @@
     },
     {
       "concept": "bool.truthiness",
-      "contentHash": "ee5eaa4d6ae35e08",
+      "contentHash": "9549bb0285a5a2d6",
       "difficulty": "medium",
       "hints": [],
       "id": "ex:bool.truthiness/space-is-text",
       "predict": {
         "answer": "Hello",
         "explanation": "`\" \"` is not empty: it holds one space. Only empty text, `\"\"`, counts as `False`. So the `if` block runs.",
-        "option_misconceptions": {},
+        "option_misconceptions": {
+          "No name": {
+            "id": "mc.space-is-empty",
+            "message": "A space is still text, so `\" \"` is not empty. Only empty text, `\"\"`, counts as `False`. So the program shows `Hello`."
+          }
+        },
         "options": [
           "Hello",
           "No name",
@@ -1535,7 +1549,7 @@
     },
     {
       "concept": "cond.elif",
-      "contentHash": "7b3f60b9b3040192",
+      "contentHash": "83b7f9de6b166b37",
       "difficulty": "medium",
       "fill": {
         "answer": "elif",
@@ -1557,7 +1571,12 @@
             "output": "Go\nStop\n"
           }
         },
-        "tile_misconceptions": {},
+        "tile_misconceptions": {
+          "if": {
+            "id": "mc.separate-ifs-chain",
+            "message": "A new `if` starts a new check. Then the `else` belongs to it, so `Stop` shows too. Use `elif` to keep one chain."
+          }
+        },
         "tiles": [
           "elif",
           "if",
@@ -1605,7 +1624,7 @@
         ]
       },
       "concept": "cond.elif",
-      "contentHash": "ffad39330154c38d",
+      "contentHash": "267dc55942c13567",
       "difficulty": "medium",
       "hints": [
         "Check the highest grade first: `if score >= 90:`. Then add `elif` lines for the others.",
@@ -1614,7 +1633,7 @@
       "id": "ex:cond.elif/grade-letters",
       "misconceptions": [
         {
-          "id": "mc.elif-all-run",
+          "id": "mc.separate-ifs-chain",
           "message": "Each `if` starts a new check, so more than one letter can show. Use `elif` for the next conditions. Then only the first `True` block runs.",
           "program": "score = 85\nif score >= 90:\n    print(\"A\")\nif score >= 80:\n    print(\"B\")\nif score >= 70:\n    print(\"C\")\nelse:\n    print(\"F\")\n"
         }
@@ -1684,14 +1703,19 @@
     },
     {
       "concept": "cond.elif",
-      "contentHash": "34bc0f1936a37462",
+      "contentHash": "33dc4fa3b29da5f2",
       "difficulty": "medium",
       "hints": [],
       "id": "ex:cond.elif/two-ifs",
       "predict": {
         "answer": "big\nmedium",
         "explanation": "These are two separate `if`s, not one chain. Python checks each one on its own. Both conditions are `True`, so both blocks run.",
-        "option_misconceptions": {},
+        "option_misconceptions": {
+          "big": {
+            "id": "mc.separate-ifs-chain",
+            "message": "Two separate `if`s are not one chain, so Python checks both. `n > 5` is also `True`, so `medium` shows after `big`."
+          }
+        },
         "options": [
           "big\nmedium",
           "big",
@@ -1801,14 +1825,19 @@
     },
     {
       "concept": "cond.else",
-      "contentHash": "60262e91924c1fd1",
+      "contentHash": "8c8726923a24c5c5",
       "difficulty": "medium",
       "hints": [],
       "id": "ex:cond.else/no-condition",
       "predict": {
         "answer": "Error",
         "explanation": "`else` never has a condition. It means: in every other case. Here `x < 5` after `else` is a mistake, so Python shows an error.",
-        "option_misconceptions": {},
+        "option_misconceptions": {
+          "B": {
+            "id": "mc.else-needs-condition",
+            "message": "`else` never takes a condition. It runs in every other case. To add a condition, use `elif`. Here Python shows an error."
+          }
+        },
         "options": [
           "A",
           "B",

@@ -14,3 +14,6 @@ else:
 tiles = ["elif", "if", "else"]
 answer = "elif"
 explanation = "With `elif`, all three blocks are one chain. The first condition is `True`, so only `Go` shows."
+
+[tile_misconceptions]
+"if" = { id = "mc.separate-ifs-chain", message = "A new `if` starts a new check. Then the `else` belongs to it, so `Stop` shows too. Use `elif` to keep one chain." }

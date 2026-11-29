@@ -1375,6 +1375,24 @@ belief = "Every true branch of an if/elif chain runs."
 detect = "predict"
 
 [[misconception]]
+id = "mc.else-needs-condition"
+concepts = ["cond.else"]
+belief = "else takes a condition too (else x > 5:)."
+detect = "exception"
+
+[[misconception]]
+id = "mc.separate-ifs-chain"
+concepts = ["cond.elif"]
+belief = "Separate ifs one under another work like an elif chain: only one of them runs."
+detect = "behavioral"
+
+[[misconception]]
+id = "mc.space-is-empty"
+concepts = ["bool.truthiness"]
+belief = "\" \" (a space) is empty text, so if treats it as False."
+detect = "predict"
+
+[[misconception]]
 id = "mc.indentation-cosmetic"
 concepts = ["blocks.indentation"]
 belief = "Indentation is only for looks; a line's block doesn't change behaviour."

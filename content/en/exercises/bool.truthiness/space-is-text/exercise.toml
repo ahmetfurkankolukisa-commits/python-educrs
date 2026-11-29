@@ -6,3 +6,6 @@ title = "Just a space"
 prompt = "What does this program show? Look closely at the text in `name`."
 options = ["Hello", "No name"]
 explanation = "`\" \"` is not empty: it holds one space. Only empty text, `\"\"`, counts as `False`. So the `if` block runs."
+
+[option_misconceptions]
+"No name" = { id = "mc.space-is-empty", message = "A space is still text, so `\" \"` is not empty. Only empty text, `\"\"`, counts as `False`. So the program shows `Hello`." }
