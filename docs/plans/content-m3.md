@@ -19,7 +19,7 @@ Bölen bir girdi olduğunda rastgele test kullanılmıyor: rastgele int −20..1
 | 3 | `numbers.floor-mod` `//` and `%` | `//` bölmenin tam kısmı, `%` kalan; dakika → saat; `//` aşağı yuvarlar: `-7 // 2` → `-4`. | P `17 // 5` · P `17 % 5` · F `minutes ____ 60` (`//` / `/` / `%`) · P `-7 // 2` (zor) · C inputs saat ve dakika (elle testler) · C inputs çift/tek: `number % 2` (rastgele int) | `mc.int-division` (F'de `/` kutucuğu) |
 | 4 | `numbers.power` Powers | `2 ** 3` = 2·2·2; `^` üs değil; `9 ** 0.5` karekök, float. | P `2 ** 3` · P `2 ^ 3` → `1` · F `10 ____ 2` = 100 (`**` / `*` / `^`) · P `9 ** 0.5` → `3.0` · C inputs karenin alanı (rastgele int) · C inputs taban ve üs (elle testler: negatif üs 0 tabanda hata verir) | — |
 | 5 | `numbers.precedence` Which operator goes first | `**`, sonra `* / // %`, sonra `+ -`; aynı seviyede soldan sağa; parantez önce. `-3 ** 2` → `-9`. | P `2 + 3 * 4` · P `(2 + 3) * 4` · P `10 - 4 - 3` · F ortalama `____ / 2` (`(a + b)` / `a + b` / `a * b`) · P `-3 ** 2` (zor) · C inputs düzelt: Fahrenheit → Celsius, başlangıçta parantez eksik | — |
-| 6 | `numbers.float-precision` Floats are not exact | Float ikili sistemde saklanır, `0.1` tam saklanamaz; `round(x, 2)` ile göster. | P `0.1 + 0.2` · P `1.1 * 3` · P `round(0.1 + 0.2, 2)` · F `____(0.1 + 0.2, 2)` (`round` / `Round` / `print`) · C inputs iki fiyatı topla ve yuvarla (elle float testler) + yanılgı programı (`round` yok) | `mc.float-exact` (iki P şıkkı + C yanılgı programı) |
+| 6 | `numbers.float-precision` Floats are not exact | Float ikili sistemde saklanır, `0.1` tam saklanamaz; `round(x, 2)` ile göster. | P `0.1 + 0.2` · P `1.1 * 3` · P `round(0.1 + 0.2, 2)` · F `____(0.1 + 0.2, 2)` (`round` / `Round` / `rond`) · C inputs iki fiyatı topla ve yuvarla (elle float testler) + yanılgı programı (`round` yok) | `mc.float-exact` (iki P şıkkı + C yanılgı programı) |
 | 7 | `numbers.builtins` abs, min, max, round | `abs` sıfıra uzaklık; `min`/`max` birçok değer alır; `round` en yakın tam sayıya, tam ortada çift sayıya (`round(2.5)` → `2`). | P `abs(-7)` · P `max(...)`, `min(...)` · P `round(3.7), round(2.5)` (zor) · F `____(12, -3, 7)` = -3 (`min` / `max` / `Min`) · C inputs iki sayı arasındaki uzaklık `abs(a - b)` · C inputs en yüksek ve en düşük puan | — |
 | 8 | `vars.augmented` Shortcuts like `+=` | `score += 5` = `score = score + 5`; `-= *= /=`; değişkenin önce bir değeri olmalı; `=+` başka bir şey. | P `+= 5` · P `=+ 3` → `3` · P `*=` sonra `-=` · P `b = a`, sonra `a += 1`, `b` ne? · F `lives ____ 1` (`-=` / `=-` / `+=`) · C inputs puan ekle ve iki katına çıkar (rastgele int) | `mc.vars-auto-update` (P `b = a` şıkkı) |
 | 9 | `strings.concat` Joining and repeating text | `+` metinleri boşluksuz yapıştırır; `*` tekrarlar; `"5" + "5"` → `55`. | P `"sun" + "flower"` · P `"ha" * 3` · P `"5" + "5"` · F `first ____ last` (`+ " " +` / `+` / `*`) · C inputs çizgi `"-" * width` (rastgele int) · C inputs `"Hello, " + name + "!"` + yanılgı programı (virgüllerle) | `mc.comma-vs-plus` (P şıkkı, F kutucuğu, C yanılgı programı) |
@@ -53,6 +53,16 @@ Bugün yalnızca mevcut yanılgılar kullanılıyor. İleride eklenmesi önerile
 - `mc.str-plus-number` — "Metinle sayı `+` ile birleşir: `"Age: " + 30`." (exception) → `types.type-error`
 - `mc.number-commas` — "Büyük sayılar virgülle yazılır: `1,000`." (predict) → `numbers.int`
 - `mc.digits-in-quotes-are-numbers` — "`"5" + "5"` `10` verir." (predict) → `strings.concat`, `types.type-fn`
+
+## Bulgular (yazım sırasında)
+
+- 11 dersin hepsi geçti: Flesch 91,6–100,8, en uzun cümle 23 kelime. Toplam 64 yeni alıştırma (her derste 5–6), 164 alıştırma.
+- Üretilen geri bildirim tek tek okundu (§16.7). Bir değişiklik: `numbers.float-precision/pick-round` dersindeki `print` kutucuğu
+  `0.30000000000000004 2` ve `None` yazdırıyordu (`None` henüz öğretilmedi). Yerine `rond` kutucuğu kondu: "Did you mean round?".
+- `ZeroDivisionError` ve `TypeError` kutucukları/başlangıç kodları `runtime.generic` mesajını alıyor. Yanıltıcı değil, ama genel;
+  yukarıdaki kural istekleri grader PR'ından sonra ele alınabilir.
+- Ayrıntılar planlanandan biraz farklı: `numbers.floor-mod` negatif örneği `-9 // 4` (açıklama kartı `-7 // 2`'yi zaten gösteriyor),
+  `numbers.builtins` yarım örneği `round(4.5), round(5.5)`.
 
 ## Doğrulama
 
