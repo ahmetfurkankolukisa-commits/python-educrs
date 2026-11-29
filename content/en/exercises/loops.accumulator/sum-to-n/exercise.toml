@@ -26,7 +26,7 @@ text = "Write `for i in range(1, n + 1):` and, inside it, `total += i`. Keep `pr
 [[misconceptions]]
 id = "mc.accumulator-reset"
 program = "wrong/reset-inside.py"
-message = "Your total starts again in every round, because `total = 0` is inside the loop. Keep `total = 0` above the `for` line."
+message = "Your total starts again in every round, because there is a `total = 0` inside the loop. Keep only the one above the `for` line."
 
 [[misconceptions]]
 id = "mc.range-inclusive"
