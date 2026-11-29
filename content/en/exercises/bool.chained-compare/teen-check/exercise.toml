@@ -1,0 +1,26 @@
+id = "ex:bool.chained-compare/teen-check"
+concept = "bool.chained-compare"
+type = "code"
+difficulty = "easy"
+title = "A teenager?"
+prompt = """
+The variable `age` holds a whole number. Print `True` when `age` is from 13 up to 19, with 13 and 19 too. Print `False` when it is not.
+
+For example, when `age = 15` the program shows:
+
+    True
+
+Use one chained comparison.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["age"]
+tests = [{ age = 15 }, { age = 13 }, { age = 19 }, { age = 12 }, { age = 20 }]
+random = { count = 6, types = { age = "int" } }
+
+[[hints]]
+text = "13 and 19 count too, so use `<=` on both sides."
+
+[[hints]]
+text = "Print the chain: `print(13 <= age <= 19)`."

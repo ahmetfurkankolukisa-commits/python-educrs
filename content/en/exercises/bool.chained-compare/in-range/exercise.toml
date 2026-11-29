@@ -1,0 +1,8 @@
+id = "ex:bool.chained-compare/in-range"
+concept = "bool.chained-compare"
+type = "predict-output"
+difficulty = "easy"
+title = "Between 1 and 10"
+prompt = "What does this program show?"
+options = ["True", "False"]
+explanation = "`1 < x < 10` means `1 < x and x < 10`. 7 is more than 1 and less than 10, so both parts are `True`."
