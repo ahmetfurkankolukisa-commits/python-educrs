@@ -1,6 +1,6 @@
 {
   "answer": "a = b",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.trace/which-assignment",
   "outcomes": {
     "a = \"b\"": {

@@ -1,5 +1,5 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:print.multiple-args/fix-the-spaces",
   "misconceptions": {
     "mc.comma-vs-plus": {
@@ -10,7 +10,7 @@
         "expected": "I like Python and pizza\n",
         "inputs": null
       },
-      "grader": 1,
+      "grader": 2,
       "kind": "stdout",
       "misconception": {
         "id": "mc.comma-vs-plus",
@@ -27,7 +27,7 @@
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": null,
     "passed": true,
@@ -44,7 +44,7 @@
       "expected": "I like Python and pizza\n",
       "inputs": null
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "stdout",
     "misconception": {
       "id": "mc.comma-vs-plus",

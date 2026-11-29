@@ -1,6 +1,6 @@
 {
   "answer": "Hi\nthere",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:strings.escape/new-line",
   "outcome": {
     "error": null,

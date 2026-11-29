@@ -1,6 +1,6 @@
 {
   "answer": "4 + 4",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:shell.expressions/text-not-maths",
   "outcome": {
     "error": null,

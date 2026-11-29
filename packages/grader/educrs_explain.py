@@ -1,4 +1,4 @@
-"""educrs error explainer v1 (docs/05-f3-mvp0.md §4).
+"""educrs error explainer v2 (docs/05-f3-mvp0.md §4, docs/plans/grader-explainer-v2.md).
 
 Turns a learner's error into a stable CODE + parameters, e.g.
     {"id": "name.case", "params": {"name": "Print", "suggestion": "print"}, "lineno": 1}
@@ -8,6 +8,9 @@ rules here can be unit-tested in CPython and Pyodide alike.
 Rules look at STRUCTURE — exception type, lineno, the learner's source text, names assigned in
 the program, builtins — never at the exception message, whose wording changes between Python
 versions (F2 finding: 3.15 rewrote "Did you mean").
+
+When a rule is not sure, it stays silent and the generic rule answers: a wrong explanation is
+worse for a beginner than a vague one.
 """
 from __future__ import annotations
 
@@ -27,6 +30,7 @@ IDS = (
     "syntax.missing-quotes",
     "syntax.missing-comma",
     "syntax.generic",
+    "indent.expected",
     "indent.unexpected",
     "name.case",
     "name.before-assign",
@@ -34,11 +38,23 @@ IDS = (
     "name.missing-quotes",
     "name.undefined",
     "type.shadowed-builtin",
+    "type.text-plus-number",
+    "value.not-an-int",
+    "value.not-a-float",
+    "runtime.zero-division",
+    "runtime.too-much-output",
     "runtime.generic",
 )
 
 SMART_QUOTES = "“”‘’"
 BUILTIN_NAMES = frozenset(n for n in dir(builtins) if not n.startswith("_"))
+# Typo suggestions come from the learner's own names and from these only: with every builtin as a
+# candidate, `print(Mars)` was answered with "Did you mean vars?" and `print(num)` with `sum`.
+COMMON_CALLS = frozenset({
+    "print", "input", "len", "range", "int", "float", "str", "bool", "list", "dict", "set",
+    "tuple", "sum", "min", "max", "abs", "round", "sorted", "type",
+})
+CONSTANTS = frozenset({"True", "False", "None"})
 _ASSIGN = r"\s*=(?!=)"
 _PAIRS = {"(": ")", "[": "]", "{": "}"}
 _CLOSERS = {v: k for k, v in _PAIRS.items()}
@@ -159,17 +175,28 @@ def explain(error, code):
         return _syntax(etype, code, line, lineno, error.get("offset"), lines)
     if etype == "NameError":
         return _name(error.get("name"), code, lineno)
+    if etype == "OutputLimitExceeded" and isinstance(error.get("limit"), int):
+        return _out("runtime.too-much-output", lineno, limit=error["limit"])
+    found = None
     if etype == "TypeError":
-        found = _shadowed_builtin(code, line, lineno)
-        if found:
-            return found
-    return _out("runtime.generic", lineno, type=etype)
+        found = _shadowed_builtin(code, line, lineno) or _text_plus_number(code, lineno)
+    elif etype == "ZeroDivisionError":
+        found = _zero_division(code, lineno)
+    elif etype == "ValueError":
+        found = _not_a_number(code, lineno)
+    return found or _out("runtime.generic", lineno, type=etype)
 
 
 def _syntax(etype, code, line, lineno, offset, lines):
     for ch in SMART_QUOTES:
         if ch in line:
             return _out("syntax.smart-quotes", lineno, char=ch)
+
+    if etype == "IndentationError":
+        # Before "unexpected": a line under `if b:  # note` is indented too little, not too much.
+        header = _block_header(lines, lineno, offset)
+        if header:
+            return _out("indent.expected", lineno, line=header)
 
     if etype == "IndentationError" and line[:1] in (" ", "\t"):
         prev = next((lines[i].rstrip() for i in range(lineno - 2, -1, -1) if lines[i].strip()), "") if lineno else ""
@@ -224,6 +251,30 @@ def _syntax(etype, code, line, lineno, offset, lines):
     return _out("syntax.generic", lineno, offset=offset)
 
 
+def _block_header(lines, lineno, offset):
+    """Line number of the `...:` line whose block is missing, or None.
+
+    Python points at the first line that should have been indented. When the program ends right
+    after the header, it points past the end of the header line itself.
+
+    A line right under a `...:` line can only be indented too little: any deeper indentation
+    would have been accepted as its block. So the line above ending with a colon is enough."""
+    if not isinstance(lineno, int) or not 0 < lineno <= len(lines):
+        return None
+    here = lines[lineno - 1]
+    for i in range(lineno - 2, -1, -1):
+        tokens, _ = _lex(lines[i])
+        if not tokens:  # blank or comment only: Python skips these too
+            continue
+        if tokens[-1] == ("OP", ":"):
+            return i + 1
+        break
+    tokens, _ = _lex(here)
+    if tokens and tokens[-1] == ("OP", ":") and isinstance(offset, int) and offset > len(here.rstrip()):
+        return lineno
+    return None
+
+
 def _words_run(tokens, first):
     """The run of consecutive NAME tokens starting at `first` (e.g. 'Hello world')."""
     words, started = [], False
@@ -254,11 +305,30 @@ def typo_distance(a, b):
     return prev[len(b)]
 
 
-def _closest(name, assigned):
-    """Best typo candidate: allowed distance grows with length (1 for short names, 2 from 8 letters)."""
+def _called(code, name):
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return False
+    return any(
+        isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == name
+        for node in ast.walk(tree)
+    )
+
+
+def _closest(name, assigned, called=False):
+    """Best typo candidate: allowed distance grows with length (1 for short names, 2 from 8 letters).
+
+    Candidates are the learner's own names, a common builtin function when the unknown name is
+    called (`pritn("x")`, never `print(num)` -> `sum`), and True/False/None when only the order of
+    the letters differs (`Ture`; `Done` and `Nine` are words, not typos of None)."""
     limit = 1 if len(name) < 8 else 2
+    candidates = set(assigned)
+    if called:
+        candidates |= COMMON_CALLS
+    candidates |= {c for c in CONSTANTS if sorted(c.lower()) == sorted(name.lower())}
     best = None
-    for cand in set(assigned) | BUILTIN_NAMES:
+    for cand in candidates:
         if cand == name or abs(len(cand) - len(name)) > limit:
             continue
         d = typo_distance(name, cand)
@@ -279,7 +349,7 @@ def _name(name, code, lineno):
         return _out("name.case", lineno, name=name, suggestion=same_letters[0])
     if name in assigned:
         return _out("name.before-assign", lineno, name=name, line=assigned[name])
-    close = _closest(name, assigned)
+    close = _closest(name, assigned, called=_called(code, name))
     if close:
         return _out("name.typo", lineno, name=name, suggestion=close)
     if _used_as_call_argument(code, name) or name[:1].isupper():
@@ -293,3 +363,197 @@ def _shadowed_builtin(code, line, lineno):
         if re.search(r"\b" + re.escape(name) + r"\s*\(", line) and assigned[name] != lineno:
             return _out("type.shadowed-builtin", lineno, name=name, line=assigned[name])
     return None
+
+
+# ------------------------------------------------------------------ runtime rules (v2)
+_TEXT_CALLS = frozenset({"str", "input"})
+_NUMBER_CALLS = frozenset({"int", "float", "len", "abs", "round", "sum"})
+_TEXT_METHODS = frozenset({"upper", "lower", "title", "capitalize", "strip", "replace", "join"})
+_NUMBER_METHODS = frozenset({"count", "find", "index"})
+_ARITHMETIC = (ast.Add, ast.Sub, ast.Mult, ast.Div, ast.FloorDiv, ast.Mod, ast.Pow)
+_DIVISIONS = (ast.Div, ast.FloorDiv, ast.Mod)
+_A_NUMBER = ast.Constant(value=0)  # stands for "some number" (the variable of `for ... in range()`)
+
+
+def _on_line(code, lineno):
+    """(tree, nodes that start on the error line). An expression that spans lines reports the
+    line it starts on."""
+    if not isinstance(lineno, int):  # no line in the learner's program (e.g. raised inside a library)
+        return None, []
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return None, []
+    return tree, [n for n in ast.walk(tree) if getattr(n, "lineno", None) == lineno]
+
+
+def _src(code, node):
+    segment = ast.get_source_segment(code, node)
+    return " ".join(segment.split()) if segment else None
+
+
+def _calls(node, names, assigned):
+    """Is `node` a call of one of these builtins (and the learner has not reused the name)?"""
+    return (
+        isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id in names
+        and node.func.id not in assigned
+    )
+
+
+def _mentions(node, name):
+    return any(isinstance(n, ast.Name) and n.id == name for n in ast.walk(node))
+
+
+def _bindings(tree, assigned):
+    """{name: [value nodes]} for names that only ever get a value from a plain `name = value`
+    (or as the variable of `for name in range(...)`). A name bound any other way (a parameter,
+    `a, b = ...`, `for x in items`, an import, ...) is left out: what it holds is unknown."""
+    values, plain = {}, set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and all(isinstance(t, ast.Name) for t in node.targets):
+            for target in node.targets:
+                values.setdefault(target.id, []).append(node.value)
+                plain.add(id(target))
+        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
+            values.setdefault(node.target.id, []).append(node.value)
+            plain.add(id(node.target))
+        elif isinstance(node, ast.AugAssign) and isinstance(node.target, ast.Name) and not isinstance(node.op, ast.Mult):
+            plain.add(id(node.target))  # `x += 1` keeps what x is (`x *= "ab"` may not)
+        elif isinstance(node, ast.For) and isinstance(node.target, ast.Name) and _calls(node.iter, {"range"}, assigned):
+            values.setdefault(node.target.id, []).append(_A_NUMBER)
+            plain.add(id(node.target))
+    unknown = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and isinstance(node.ctx, (ast.Store, ast.Del)) and id(node) not in plain:
+            unknown.add(node.id)
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            unknown.add(node.name)
+        elif isinstance(node, ast.arg):
+            unknown.add(node.arg)
+        elif isinstance(node, ast.alias):
+            unknown.add((node.asname or node.name).split(".")[0])
+        elif isinstance(node, (ast.Global, ast.Nonlocal)):
+            unknown.update(node.names)
+        elif isinstance(node, (ast.ExceptHandler, ast.MatchAs, ast.MatchStar)) and node.name:
+            unknown.add(node.name)
+    return {name: nodes for name, nodes in values.items() if name not in unknown}
+
+
+def _kind(node, bindings, assigned, seen=()):
+    """"text", "number" or None: what the expression is, as far as the source alone can tell."""
+    if isinstance(node, ast.Constant):
+        if isinstance(node.value, str):
+            return "text"
+        if isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return "number"
+        return None
+    if isinstance(node, ast.JoinedStr):
+        return "text"
+    if isinstance(node, ast.Call):
+        if _calls(node, _TEXT_CALLS, assigned):
+            return "text"
+        if _calls(node, _NUMBER_CALLS, assigned):
+            return "number"
+        if isinstance(node.func, ast.Attribute) and node.func.attr in _TEXT_METHODS:
+            return "text"
+        if isinstance(node.func, ast.Attribute) and node.func.attr in _NUMBER_METHODS:
+            return "number"
+        return None
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
+        return "number" if _kind(node.operand, bindings, assigned, seen) == "number" else None
+    if isinstance(node, ast.BinOp):
+        left = _kind(node.left, bindings, assigned, seen)
+        right = _kind(node.right, bindings, assigned, seen)
+        if left == right == "number" and isinstance(node.op, _ARITHMETIC):
+            return "number"
+        if left == right == "text" and isinstance(node.op, ast.Add):
+            return "text"
+        if isinstance(node.op, ast.Mult) and {left, right} == {"text", "number"}:
+            return "text"
+        return None
+    if isinstance(node, ast.Name):
+        if node.id in seen or node.id not in bindings:
+            return None
+        # `total = total + 1` says nothing new about total; every other assignment must agree.
+        kinds = {
+            _kind(value, bindings, assigned, seen + (node.id,))
+            for value in bindings[node.id]
+            if not _mentions(value, node.id)
+        }
+        return kinds.pop() if len(kinds) == 1 else None
+    return None
+
+
+def _operands(node, ops):
+    """(left, right) if `node` is `left <op> right` or `left <op>= right` with one of `ops`."""
+    if isinstance(node, ast.BinOp) and isinstance(node.op, ops):
+        return node.left, node.right
+    if isinstance(node, ast.AugAssign) and isinstance(node.op, ops):
+        return node.target, node.value
+    return None
+
+
+def _text_plus_number(code, lineno):
+    tree, nodes = _on_line(code, lineno)
+    if not nodes:
+        return None
+    assigned = _assigned_names(code)
+    bindings = _bindings(tree, assigned)
+    for node in nodes:
+        pair = _operands(node, (ast.Add,))
+        if not pair:
+            continue
+        kinds = [_kind(side, bindings, assigned) for side in pair]
+        if set(kinds) != {"text", "number"}:
+            continue
+        text, number = pair if kinds[0] == "text" else pair[::-1]
+        text_src, number_src = _src(code, text), _src(code, number)
+        if text_src and number_src:
+            return _out("type.text-plus-number", lineno, text=text_src, number=number_src)
+    return None
+
+
+def _zero_division(code, lineno):
+    tree, nodes = _on_line(code, lineno)
+    if not nodes:
+        return None
+    assigned = _assigned_names(code)
+    bindings = _bindings(tree, assigned)
+    divisors = set()
+    for node in nodes:
+        pair = _operands(node, _DIVISIONS)
+        if not pair:
+            continue
+        left, right = pair
+        if isinstance(node.op, ast.Mod) and _kind(left, bindings, assigned) == "text":
+            continue  # "%d items" % n is formatting, not division
+        if isinstance(right, ast.Constant) and isinstance(right.value, (int, float)) and right.value != 0:
+            continue  # dividing by 2 cannot be the problem
+        divisors.add(_src(code, right))
+    if len(divisors) != 1 or None in divisors:
+        return None  # no division here, or several and the source cannot say which one
+    return _out("runtime.zero-division", lineno, divisor=divisors.pop())
+
+
+def _not_a_number(code, lineno):
+    tree, nodes = _on_line(code, lineno)
+    if not nodes:
+        return None
+    assigned = _assigned_names(code)
+    bindings = _bindings(tree, assigned)
+    found = set()
+    for node in nodes:
+        if not _calls(node, {"int", "float"}, assigned) or len(node.args) != 1 or node.keywords:
+            continue  # int("ff", 16) is another story
+        arg = node.args[0]
+        if isinstance(arg, ast.Starred) or _kind(arg, bindings, assigned) == "number":
+            continue  # int(3.7) and int(float(x)) cannot be what failed
+        found.add((node.func.id, _src(code, arg)))
+    if len(found) != 1:
+        return None
+    func, value = found.pop()
+    if not value:
+        return None
+    return _out("value.not-an-int" if func == "int" else "value.not-a-float", lineno, value=value)

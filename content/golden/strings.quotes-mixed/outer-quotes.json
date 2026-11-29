@@ -1,6 +1,6 @@
 {
   "answer": "'She said \"hi\"'",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:strings.quotes-mixed/outer-quotes",
   "outcomes": {
     "\"She said \"hi\"\"": {

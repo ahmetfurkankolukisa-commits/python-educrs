@@ -1,6 +1,6 @@
 {
   "answer": "sep=\"\"",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:print.end-sep/no-spaces",
   "outcomes": {
     "end=\"\"": {

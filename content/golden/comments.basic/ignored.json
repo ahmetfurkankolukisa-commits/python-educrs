@@ -1,6 +1,6 @@
 {
   "answer": "Hello!",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:comments.basic/ignored",
   "outcome": {
     "error": null,

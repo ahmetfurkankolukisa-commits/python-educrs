@@ -1,6 +1,6 @@
 {
   "answer": "\"Good job\"",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.errors-are-normal/fix-the-quotes",
   "outcomes": {
     "\"Good job": {

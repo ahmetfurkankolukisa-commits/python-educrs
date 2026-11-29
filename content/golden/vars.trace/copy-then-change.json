@@ -1,6 +1,6 @@
 {
   "answer": "two one",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.trace/copy-then-change",
   "outcome": {
     "error": null,

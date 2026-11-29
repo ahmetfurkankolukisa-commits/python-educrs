@@ -1,6 +1,6 @@
 {
   "answer": "Ready\nSteady\nGo!",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:intro.sequence/three-lines",
   "outcome": {
     "error": null,

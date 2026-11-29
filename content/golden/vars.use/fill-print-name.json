@@ -1,6 +1,6 @@
 {
   "answer": "name",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.use/fill-print-name",
   "outcomes": {
     "\"name\"": {

@@ -1,6 +1,6 @@
 {
   "answer": "Good night",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:print.multiple-args/comma-space",
   "outcome": {
     "error": null,

@@ -1,6 +1,6 @@
 {
   "answer": "cat",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.reassign/predict-copy",
   "outcome": {
     "error": null,

@@ -1,6 +1,6 @@
 {
   "answer": "colour",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.assign/name-on-the-left",
   "outcomes": {
     "\"colour\"": {

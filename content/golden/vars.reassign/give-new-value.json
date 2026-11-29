@@ -1,5 +1,5 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.reassign/give-new-value",
   "misconceptions": {
     "mc.assign-direction": {
@@ -13,7 +13,7 @@
           "pet": "cat"
         }
       },
-      "grader": 1,
+      "grader": 2,
       "kind": "program-with-inputs",
       "misconception": {
         "id": "mc.assign-direction",
@@ -30,7 +30,7 @@
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": true,
@@ -50,7 +50,7 @@
         "pet": "cat"
       }
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": {
       "id": "mc.assign-direction",

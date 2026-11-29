@@ -1,12 +1,12 @@
 {
-  "grader": 1,
+  "grader": 2,
   "id": "ex:vars.swap/rotate-three",
   "misconceptions": {},
   "python": "3.14",
   "solution": {
     "error": null,
     "failed": null,
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": true,
@@ -27,7 +27,7 @@
         "third": "c"
       }
     },
-    "grader": 1,
+    "grader": 2,
     "kind": "program-with-inputs",
     "misconception": null,
     "passed": false,

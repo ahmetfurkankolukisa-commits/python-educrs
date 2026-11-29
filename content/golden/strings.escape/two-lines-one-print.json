@@ -1,6 +1,6 @@
 {
   "answer": "\\n",
-  "grader": 1,
+  "grader": 2,
   "id": "ex:strings.escape/two-lines-one-print",
   "outcomes": {
     "/n": {
