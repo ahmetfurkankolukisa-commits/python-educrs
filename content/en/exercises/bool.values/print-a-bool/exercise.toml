@@ -1,0 +1,11 @@
+id = "ex:bool.values/print-a-bool"
+concept = "bool.values"
+type = "predict-output"
+difficulty = "easy"
+title = "Print a bool"
+prompt = "What does this program show?"
+options = ["False", "is_open", "True"]
+explanation = "The variable `is_open` holds the value `False`, so `print` shows `False`."
+
+[option_misconceptions]
+"is_open" = { id = "mc.quoted-name", message = "`is_open` has no quotes, so it is a variable. Python shows the value stored in it: `False`." }

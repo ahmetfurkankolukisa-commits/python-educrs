@@ -1,0 +1,21 @@
+id = "ex:bool.values/not-text"
+concept = "bool.values"
+type = "code"
+difficulty = "easy"
+title = "Not text"
+prompt = """
+This program should store a bool in `is_ready`. But it shows `<class 'str'>`.
+
+Fix the first line so that the program shows:
+
+    <class 'bool'>
+"""
+
+[check]
+kind = "stdout"
+
+[[hints]]
+text = "Quotes make text. Is `\"True\"` a bool or text?"
+
+[[hints]]
+text = "Remove the quotes: `is_ready = True`."

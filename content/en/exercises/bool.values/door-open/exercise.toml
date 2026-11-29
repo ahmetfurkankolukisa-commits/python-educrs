@@ -1,0 +1,32 @@
+id = "ex:bool.values/door-open"
+concept = "bool.values"
+type = "code"
+difficulty = "easy"
+title = "Is the door open?"
+prompt = """
+The variable `door_open` holds `True` or `False`. Print its value. Then print its type.
+
+For example, when `door_open = True` the program shows:
+
+    True
+    <class 'bool'>
+
+Your program must work when `door_open` is `True` **and** when it is `False`.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["door_open"]
+tests = [{ door_open = true }, { door_open = false }]
+random = { count = 4, types = { door_open = "bool" } }
+
+[[hints]]
+text = "You need two `print` lines. The first shows the value of the variable."
+
+[[hints]]
+text = "To show the type, put `type(door_open)` inside `print`."
+
+[[misconceptions]]
+id = "mc.quoted-name"
+program = "wrong/quoted-name.py"
+message = "With quotes, Python prints the word `door_open` itself. Remove the quotes to print the value stored in the variable."
