@@ -1,0 +1,19 @@
+id = "ex:loops.while/forgot-the-step"
+concept = "loops.while"
+type = "predict-output"
+difficulty = "medium"
+title = "A missing line"
+prompt = """
+Sam forgot one line in this loop. Luckily, the loop has a safety limit: `rounds < 5` stops it after 5 rounds at most. What does it print?
+"""
+options = [
+    "count is 1\ncount is 2\ncount is 3",
+    "count is 1\ncount is 1\ncount is 1\ncount is 1\ncount is 1",
+    "count is 1",
+]
+explanation = """
+Nothing in the loop changes `count`, so it stays 1 and `count <= 3` stays `True`. Only `rounds` grows. The loop ends after 5 rounds because of the safety limit. Sam needs `count += 1` inside the loop.
+"""
+
+[option_misconceptions]
+"count is 1\ncount is 2\ncount is 3" = { id = "mc.loop-update-missing", message = "A loop does not stop by itself. Nothing inside it changes `count`, so `count` stays 1 and the condition stays `True`. Only the safety limit stops this loop." }

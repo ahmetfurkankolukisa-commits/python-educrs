@@ -1,0 +1,29 @@
+id = "ex:loops.while/countdown"
+concept = "loops.while"
+type = "code"
+difficulty = "medium"
+title = "Countdown"
+prompt = """
+A rocket is about to start. Count down from `start` to 1, one number on each line. Then print `Liftoff!`.
+
+For example, when `start = 3` the program prints:
+
+    3
+    2
+    1
+    Liftoff!
+
+Your program must work for **any** whole number. When `start` is 0 or less, it only prints `Liftoff!`.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["start"]
+tests = [{ start = 3 }, { start = 1 }, { start = 0 }]
+random = { count = 6, types = { start = "int" } }
+
+[[hints]]
+text = "The loop goes on while `start` is more than 0. Each round, show `start` and then make it smaller by 1."
+
+[[hints]]
+text = "Inside `while start > 0:` write `print(start)` and `start -= 1`. Put `print(\"Liftoff!\")` after the loop, with no spaces in front."

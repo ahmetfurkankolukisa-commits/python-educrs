@@ -1,0 +1,29 @@
+id = "ex:loops.while/count-up"
+concept = "loops.while"
+type = "code"
+difficulty = "easy"
+title = "Count up to n"
+prompt = """
+Write a `while` loop that prints the numbers from 1 up to `n`, one on each line. Use the variable `count`, which starts at 1.
+
+For example, when `n = 4` the program prints:
+
+    1
+    2
+    3
+    4
+
+Your program must work for **any** whole number `n`. When `n` is 0 or less, it prints nothing.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["n"]
+tests = [{ n = 4 }, { n = 1 }, { n = 0 }]
+random = { count = 6, types = { n = "int" } }
+
+[[hints]]
+text = "The loop should go on while `count` is not bigger than `n`. Which comparison says that?"
+
+[[hints]]
+text = "Start with `while count <= n:`. Inside the loop, print `count` and then add 1 to it with `count += 1`."

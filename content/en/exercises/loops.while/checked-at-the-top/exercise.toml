@@ -1,0 +1,10 @@
+id = "ex:loops.while/checked-at-the-top"
+concept = "loops.while"
+type = "predict-output"
+difficulty = "medium"
+title = "Checked at the top"
+prompt = "Here the change comes **before** the `print`. What will the program print?"
+options = ["2\n3", "2", "1\n2"]
+explanation = """
+In round one, `n` becomes 2 and the program prints 2. Python checks `n < 3` only at the top of each round. So in round two, `n` becomes 3 and 3 is printed, too. Then `3 < 3` is `False` and the loop ends.
+"""

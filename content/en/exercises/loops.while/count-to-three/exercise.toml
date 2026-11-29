@@ -1,0 +1,10 @@
+id = "ex:loops.while/count-to-three"
+concept = "loops.while"
+type = "predict-output"
+difficulty = "easy"
+title = "Count to three"
+prompt = "What will this program print?"
+options = ["1\n2\n3", "1\n2\n3\n4", "1"]
+explanation = """
+`n` goes 1, 2, 3. Then `n` is 4, so `n < 4` is `False` and the loop ends. The block runs three times.
+"""

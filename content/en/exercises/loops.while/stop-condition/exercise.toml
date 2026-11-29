@@ -1,0 +1,14 @@
+id = "ex:loops.while/stop-condition"
+concept = "loops.while"
+type = "fill-gap"
+difficulty = "easy"
+title = "Until the lives run out"
+prompt = "Fill the gap so the loop shows `lives: 3`, `lives: 2` and `lives: 1`, then `Game over`."
+template = """lives = 3
+while ____:
+    print("lives:", lives)
+    lives -= 1
+print("Game over")"""
+tiles = ["lives > 0", "lives > 3", "lives >= 0"]
+answer = "lives > 0"
+explanation = "The loop runs while `lives > 0`. After the third round, `lives` is 0, so the condition is `False` and the game is over."

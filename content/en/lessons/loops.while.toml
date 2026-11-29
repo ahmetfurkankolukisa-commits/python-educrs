@@ -1,0 +1,45 @@
+concept = "loops.while"
+title = "while loops"
+
+[[steps]]
+kind = "explain"
+text = """
+A loop runs the same lines again and again. A `while` loop repeats its block **while** a condition stays `True`.
+
+Before each round, Python checks the condition. If it is `True`, the block runs, and then Python goes back up to check again. If it is `False`, the loop ends and the program goes on below it.
+
+Something inside the block must change, so that the condition becomes `False` one day. Here `count += 1` does that job.
+"""
+example = """count = 1
+while count <= 3:
+    print(count)
+    count += 1
+print("Done")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/count-to-three"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/never-runs"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/checked-at-the-top"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/forgot-the-step"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/stop-condition"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/count-up"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.while/countdown"
