@@ -1,0 +1,8 @@
+id = "ex:types.type-error/comma-instead"
+concept = "types.type-error"
+type = "predict-output"
+difficulty = "easy"
+title = "A comma instead"
+prompt = "Now there is a comma, not a `+`. What does this program show?"
+options = ["Age: 30", "Age:30", "Age: , 30"]
+explanation = "A comma gives `print` two separate values. `print` can show any type, and it puts a space between them."

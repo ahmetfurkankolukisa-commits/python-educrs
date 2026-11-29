@@ -1,0 +1,8 @@
+id = "ex:types.type-error/text-times-number"
+concept = "types.type-error"
+type = "predict-output"
+difficulty = "medium"
+title = "Text times a number"
+prompt = "What does this program show?"
+options = ["333", "9"]
+explanation = "`\"3\"` is text. A string times an `int` repeats the string, so it shows `333`."

@@ -1,0 +1,43 @@
+concept = "types.type-error"
+title = "TypeError"
+
+[[steps]]
+kind = "explain"
+text = """
+Python will not add text and a number. Should `"Age: " + 30` glue or add? Python can't tell, so it stops with a `TypeError`.
+
+There are two easy fixes. In `print`, use a comma between the text and the number. Or write the number as text, in quotes.
+"""
+example = """age = 30
+print("Age:", age)
+print("Age: " + "30")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:types.type-error/text-plus-number"
+
+[[steps]]
+kind = "exercise"
+id = "ex:types.type-error/comma-instead"
+
+[[steps]]
+kind = "explain"
+text = """
+Some mixes are fine. An `int` and a float are both numbers, so you can add them. And a string times an `int` repeats the string.
+"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:types.type-error/number-plus-float"
+
+[[steps]]
+kind = "exercise"
+id = "ex:types.type-error/text-times-number"
+
+[[steps]]
+kind = "exercise"
+id = "ex:types.type-error/years-old"
+
+[[steps]]
+kind = "exercise"
+id = "ex:types.type-error/count-apples"
