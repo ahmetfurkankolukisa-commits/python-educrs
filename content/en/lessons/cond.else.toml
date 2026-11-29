@@ -1,0 +1,38 @@
+concept = "cond.else"
+title = "else"
+
+[[steps]]
+kind = "explain"
+text = """
+Often you want to do one thing or the other. `else` gives the `if` a second block.
+It runs when the condition is `False`.
+
+So exactly one of the two blocks runs, never both.
+
+`else` has no condition of its own. It lines up with its `if` and ends with a colon `:`.
+"""
+example = """age = 10
+if age >= 13:
+    print("You can join.")
+else:
+    print("Sorry, you are too young.")"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.else/which-block"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.else/no-condition"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.else/fill-else"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.else/pass-or-fail"
+
+[[steps]]
+kind = "exercise"
+id = "ex:cond.else/odd-or-even"
