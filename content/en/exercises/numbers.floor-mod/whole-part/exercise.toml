@@ -1,0 +1,8 @@
+id = "ex:numbers.floor-mod/whole-part"
+concept = "numbers.floor-mod"
+type = "predict-output"
+difficulty = "easy"
+title = "The whole part"
+prompt = "What does this program show?"
+options = ["3", "3.4", "2"]
+explanation = "`17 // 5` keeps only the whole part of the answer. Five goes into 17 three times, so it shows `3`."

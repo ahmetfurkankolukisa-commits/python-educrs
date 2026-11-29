@@ -1,0 +1,8 @@
+id = "ex:numbers.floor-mod/left-over"
+concept = "numbers.floor-mod"
+type = "predict-output"
+difficulty = "easy"
+title = "What is left over?"
+prompt = "What does this program show?"
+options = ["2", "3", "4.6"]
+explanation = "Five goes into 23 four times. That makes 20, and 3 are left over. `%` gives what is left over, so it shows `3`."

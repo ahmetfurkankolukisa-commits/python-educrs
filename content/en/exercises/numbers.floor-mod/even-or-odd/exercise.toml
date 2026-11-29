@@ -1,0 +1,26 @@
+id = "ex:numbers.floor-mod/even-or-odd"
+concept = "numbers.floor-mod"
+type = "code"
+difficulty = "easy"
+title = "Even or odd?"
+prompt = """
+Show the remainder when `number` is divided by 2. It is `0` for an even number and `1` for an odd one.
+
+For example, when `number = 7`, the program shows:
+
+    1
+
+Your program must work for **any** number.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["number"]
+tests = [{ number = 7 }, { number = 10 }]
+random = { count = 6, types = { number = "int" } }
+
+[[hints]]
+text = "Which sign gives what is left over after a division?"
+
+[[hints]]
+text = "`print(number % 2)`"
