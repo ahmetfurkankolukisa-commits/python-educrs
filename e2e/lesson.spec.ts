@@ -1,6 +1,7 @@
+import fs, { readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
 import { setCode } from "./helpers.ts";
-import { seriousViolations } from "./flows.ts";
+import { openSettings, seriousViolations } from "./flows.ts";
 
 // Step-by-step lessons and the learning path (docs/05-f3-mvp0.md §13, map §14).
 // Every test starts with a fresh browser context, so a fresh IndexedDB: a brand-new learner.
@@ -8,6 +9,15 @@ import { seriousViolations } from "./flows.ts";
 const VARS_USE = "/learn/m2/vars-use/";
 const FIRST = "/learn/m0/intro-program/";
 const PATH = "/learn/";
+
+// The path's nodes in order, from the content bundle: new lessons must not break the counts.
+const bundle = JSON.parse(readFileSync("content/build/exercises.json", "utf8")) as { path: { lessons: string[] }[] };
+const PATH_LESSONS = bundle.path.flatMap((m) => m.lessons);
+const nodeIndex = (lesson: string) => {
+  const i = PATH_LESSONS.indexOf(lesson);
+  if (i < 0) throw new Error(`${lesson} is not on the path`);
+  return i;
+};
 
 const step = (page: Page) => page.getByTestId("lesson-step");
 const feedback = (page: Page) => page.getByTestId("feedback");
@@ -38,15 +48,16 @@ test.describe("learning path", () => {
     await page.goto(PATH);
     await expect(page.getByTestId("path")).toHaveAttribute("data-loaded", "true");
     const nodes = page.getByTestId("path-node");
-    // M0–M2: 19 lessons, plus the business-card project at the end of M1 (docs/05-f3-mvp0.md §16)
-    await expect(nodes).toHaveCount(20);
+    // One node per lesson of the bundle's path, projects included (M1 ends with the business card, docs/05-f3-mvp0.md §16)
+    await expect(nodes).toHaveCount(PATH_LESSONS.length);
     await expect(nodes.nth(0)).toHaveAttribute("data-state", "next");
     await expect(nodes.nth(0)).toHaveAttribute("href", FIRST);
-    await expect(page.locator('[data-testid="path-node"][data-state="todo"]')).toHaveCount(19);
-    await expect(nodes.nth(12)).toHaveAttribute("href", "/learn/m1/proj-business-card/");
-    await expect(nodes.nth(12)).toContainText("Project: Business card");
-    await expect(nodes.nth(14)).toHaveAttribute("href", VARS_USE);
-    await expect(nodes.nth(19)).toHaveAttribute("href", "/learn/m2/vars-swap/");
+    await expect(page.locator('[data-testid="path-node"][data-state="todo"]')).toHaveCount(PATH_LESSONS.length - 1);
+    const project = nodes.nth(nodeIndex("lesson:proj.business-card"));
+    await expect(project).toHaveAttribute("href", "/learn/m1/proj-business-card/");
+    await expect(project).toContainText("Project: Business card");
+    await expect(nodes.nth(nodeIndex("lesson:vars.use"))).toHaveAttribute("href", VARS_USE);
+    await expect(nodes.nth(nodeIndex("lesson:vars.swap"))).toHaveAttribute("href", "/learn/m2/vars-swap/");
   });
 
   test("the home page links to the path", async ({ page }) => {
@@ -204,6 +215,39 @@ test.describe("projects", () => {
     await setCode(page, 'print("Ada Lovelace")\nprint("Programmer")');
     await checkExpect(page, "correct");
     await expect(page.getByTestId("lesson-progress")).toHaveAttribute("aria-valuemax", "4");
+  });
+});
+
+test.describe("a program that never ends (docs/plans/timeout-feedback.md)", () => {
+  test("Check says the program didn't finish, and that counts as a try: the next wrong one opens 'Show me'", async ({ page }) => {
+    test.setTimeout(180_000);
+    await openLesson(page, "/learn/m1/proj-business-card/");
+    await page.getByTestId("continue").click();
+    await expectStep(page, "code");
+    await sandboxReady(page);
+
+    // 1st try: an endless loop. The host stops it at its time limit (10 s).
+    await setCode(page, "while True:\n    pass");
+    await checkExpect(page, "wrong");
+    await expect(feedback(page)).toContainText("didn't finish within the time limit");
+    await expect(feedback(page)).toContainText("condition");
+    await expect(feedback(page)).not.toContainText("didn't count as a try");
+    await expect(page.getByRole("button", { name: "Show me" })).toHaveCount(0); // one try so far
+    await page.getByTestId("feedback-primary").click(); // Try again
+
+    // 2nd try: an ordinary wrong output. Two tries → "Show me", so the loop was counted.
+    await setCode(page, 'print("Ada Lovelace")');
+    await checkExpect(page, "wrong");
+    await expect(feedback(page).getByRole("button", { name: "Show me" })).toBeVisible();
+
+    // Both tries were stored (before their feedback showed), the loop with its own problem.
+    await openSettings(page);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.getByTestId("download-data").click()]);
+    const doc = JSON.parse(fs.readFileSync(await file.path(), "utf8")) as { events: { type: string; p: Record<string, unknown> }[] };
+    expect(doc.events.filter((e) => e.type === "exercise.attempt").map((e) => e.p)).toMatchObject([
+      { exerciseId: "ex:proj.business-card/name-and-job", correct: false, attempt: 1, problem: "time-limit" },
+      { exerciseId: "ex:proj.business-card/name-and-job", correct: false, attempt: 2, problem: "wrong-output" },
+    ]);
   });
 });
 

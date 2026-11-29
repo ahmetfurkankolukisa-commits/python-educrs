@@ -103,9 +103,32 @@ export function parseGrade(raw: unknown): Grade | null {
   };
 }
 
+/**
+ * The learner's program was still running when the sandbox's time limit passed (a loop that never
+ * ends). Unlike a check that never came back, this is the program's doing: a wrong try
+ * (docs/plans/timeout-feedback.md).
+ */
+export const TIME_LIMIT = "time-limit";
+
+/** What a check ended with: a grade, the time limit, or nothing (the check never came back). */
+export type CheckOutcome = Grade | typeof TIME_LIMIT | null;
+
+/**
+ * Read the sandbox's reply to a check (`{status, reason, extra}`, protocol v1; untrusted input).
+ * Only an explicit `status: "timeout"` + `reason: "time-limit"` is the time limit. Everything else
+ * that is not a grade — a worker that never started, an older sandbox that sends no `reason`, a
+ * value we do not know — is "never came back" (null), so nobody is told "wrong" by mistake.
+ */
+export function parseCheckReply(reply: unknown): CheckOutcome {
+  if (!isObj(reply)) return null;
+  if (reply.status === "timeout" && reply.reason === TIME_LIMIT) return TIME_LIMIT;
+  return parseGrade(reply.extra);
+}
+
 /** Feedback for a sandbox-graded exercise. `grade === null`: the check never came back. */
-export function checkFeedback(ex: SandboxExercise, grade: Grade | null): Feedback {
+export function checkFeedback(ex: SandboxExercise, grade: CheckOutcome): Feedback {
   if (!grade) return { tone: "unavailable", message: { key: "lesson.check.unavailable" } };
+  if (grade === TIME_LIMIT) return { tone: "wrong", message: { key: "lesson.check.time-limit" }, problem: TIME_LIMIT };
   const base: Pick<Feedback, "problem" | "seed"> = {
     ...(grade.problem !== null ? { problem: grade.problem } : {}),
     ...(grade.seed !== null ? { seed: grade.seed } : {}),

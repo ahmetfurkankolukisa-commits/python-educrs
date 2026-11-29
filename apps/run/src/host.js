@@ -9,6 +9,10 @@
 //
 // "check" (grading) always runs in a FRESH worker that is terminated afterwards, so user code
 // that ran before (and may have tampered with the interpreter) cannot influence a grade.
+// A check that times out answers {status: "timeout", reason: "time-limit" | "not-started"};
+// `reason` is optional and additive (an older page ignores it, a newer page treats "missing" as unknown).
+// A grading worker that dies after it was ready ends the check at once with {status: "error"}: a crash is
+// the sandbox's failure, never reported as the learner's program running out of time.
 const APP_ORIGIN = "__APP_ORIGIN__"; // exact production origin, replaced at build time
 const PREVIEW_ORIGIN_REGEX = "__PREVIEW_ORIGIN_REGEX__"; // anchored regex or "" (no previews)
 const PROTOCOL = 1;
@@ -56,14 +60,25 @@ class Slot {
     this.started = performance.now();
     this.worker = new Worker("/worker.js", { type: "module" });
     this.handler = null;
+    // Called when the worker dies AFTER it was ready (an uncaught error, or a "fatal" message).
+    // Before it is ready, the same events reject `ready` instead; after, that rejection is a no-op.
+    this.onCrash = null;
     this.ready = new Promise((resolve, reject) => {
       this.worker.onmessage = (e) => {
         const m = e.data;
         if (m && m.type === "ready") { this.loadMs = performance.now() - this.started; resolve(this); return; }
-        if (m && m.type === "fatal") { reject(new Error(m.error)); return; }
+        if (m && m.type === "fatal") {
+          reject(new Error(m.error));
+          if (this.onCrash) this.onCrash(typeof m.error === "string" ? m.error : "fatal");
+          return;
+        }
         if (this.handler) this.handler(m);
       };
-      this.worker.onerror = (e) => reject(new Error(e.message || "worker error"));
+      this.worker.onerror = (e) => {
+        const msg = (e && e.message) || "worker error";
+        reject(new Error(msg));
+        if (this.onCrash) this.onCrash(msg);
+      };
     });
   }
   post(msg) { this.worker.postMessage(msg); }
@@ -134,7 +149,9 @@ async function startCheck(m) {
   if (currentCheck) { toApp({ type: "result", runId: m.runId, status: "error", error: "busy" }); return; }
   const slot = takeFreshSlot();
   // The deadline starts NOW: a worker that never finishes loading must not hang the check forever.
-  const startTimer = setTimeout(() => finishCheck({ status: "timeout", error: `grading worker did not start within ${CHECK_START_TIMEOUT_MS} ms` }), CHECK_START_TIMEOUT_MS);
+  // `reason` says WHICH deadline passed (docs/plans/timeout-feedback.md): "not-started" is the
+  // sandbox's problem, not the learner's. It only ever comes from these two timers, never from a worker.
+  const startTimer = setTimeout(() => finishCheck({ status: "timeout", reason: "not-started", error: `grading worker did not start within ${CHECK_START_TIMEOUT_MS} ms` }), CHECK_START_TIMEOUT_MS);
   currentCheck = { runId: m.runId, started: performance.now(), slot, timer: startTimer };
   slot.handler = (wm) => {
     if (!wm || typeof wm !== "object" || wm.type !== "result" || !currentCheck || wm.runId !== m.runId) return;
@@ -148,7 +165,13 @@ async function startCheck(m) {
   }
   if (!currentCheck || currentCheck.slot !== slot) return;
   clearTimeout(startTimer);
-  currentCheck.timer = setTimeout(() => finishCheck({ status: "timeout", error: `no result after ${CHECK_TIMEOUT_MS} ms` }), CHECK_TIMEOUT_MS);
+  // A worker that dies while grading is the sandbox's failure, not the learner's: end the check now
+  // as an error ("unavailable", not a try) instead of waiting for the time limit and blaming a loop.
+  slot.onCrash = (msg) => {
+    if (currentCheck && currentCheck.slot === slot) finishCheck({ status: "error", error: `grading worker crashed: ${msg}` });
+  };
+  // "time-limit": Python was running the learner's program and it did not finish (a loop that never ends).
+  currentCheck.timer = setTimeout(() => finishCheck({ status: "timeout", reason: "time-limit", error: `no result after ${CHECK_TIMEOUT_MS} ms` }), CHECK_TIMEOUT_MS);
   // Grading never blocks on input(): specs provide inputs explicitly.
   slot.post({ type: "run", runId: m.runId, code: m.code, mode: "check", spec: m.spec, seed: m.seed, stdinMode: "prefill" });
 }
