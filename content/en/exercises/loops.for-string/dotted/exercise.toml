@@ -1,0 +1,26 @@
+id = "ex:loops.for-string/dotted"
+concept = "loops.for-string"
+type = "code"
+difficulty = "medium"
+title = "Dots between letters"
+prompt = """
+Print every character of `word` with a dot after it, all on **one** line.
+
+For example, when `word = "Ada"` the program prints:
+
+    A.d.a.
+
+Your program must work for **any** word.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word"]
+tests = [{ word = "Ada" }, { word = "hi there" }]
+random = { count = 6, types = { word = "str" } }
+
+[[hints]]
+text = "Loop over `word` as before. `print` normally starts a new line after each value. Do you remember how to change what comes at the end?"
+
+[[hints]]
+text = "Inside the loop, use `print(letter, end=\".\")`. Then each dot is printed instead of a new line."

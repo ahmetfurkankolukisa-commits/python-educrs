@@ -1,0 +1,15 @@
+id = "ex:loops.for-string/loop-over-name"
+concept = "loops.for-string"
+type = "fill-gap"
+difficulty = "easy"
+title = "Loop over a name"
+prompt = "Fill the gap so the program prints `A`, `d` and `a`, each on its own line."
+template = """name = "Ada"
+for letter in ____:
+    print(letter)"""
+tiles = ["name", '"name"', "Name"]
+answer = "name"
+explanation = "Without quotes, `name` is the variable, so the loop visits the letters of `\"Ada\"`."
+
+[tile_misconceptions]
+'"name"' = { id = "mc.quoted-name", message = "With quotes, `\"name\"` is just the word name, so the loop visits n, a, m and e. Without quotes, it visits the letters stored in the variable." }

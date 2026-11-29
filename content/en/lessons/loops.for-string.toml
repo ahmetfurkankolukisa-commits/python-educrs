@@ -1,0 +1,40 @@
+concept = "loops.for-string"
+title = "for over a string"
+
+[[steps]]
+kind = "explain"
+text = """
+A `for` loop visits each character of a string, one after the other. The block runs once for every character.
+
+In `for letter in word:`, the variable `letter` gets the next character at the start of each round: first `"c"`, then `"a"`, then `"t"`. When there are no characters left, the loop ends. You don't need `+= 1` here: `for` moves on by itself.
+
+A space, a `!` and a digit are characters too, so they get a round of their own.
+"""
+example = """word = "cat"
+for letter in word:
+    print(letter)
+print("That was", word)"""
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.for-string/letters"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.for-string/space-counts"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.for-string/inside-or-after"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.for-string/loop-over-name"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.for-string/spell-it"
+
+[[steps]]
+kind = "exercise"
+id = "ex:loops.for-string/dotted"

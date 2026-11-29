@@ -1,0 +1,10 @@
+id = "ex:loops.for-string/space-counts"
+concept = "loops.for-string"
+type = "predict-output"
+difficulty = "medium"
+title = "Does a space count?"
+prompt = "Each character is shown between `[` and `]`. What will this program print?"
+options = ["[a]\n[b]", "[a]\n[ ]\n[b]", "[a b]"]
+explanation = """
+`"a b"` has three characters: `a`, a space, and `b`. The loop does not skip the space, so one line shows `[ ]`.
+"""

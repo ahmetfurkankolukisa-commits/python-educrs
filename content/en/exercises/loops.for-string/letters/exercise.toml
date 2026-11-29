@@ -1,0 +1,10 @@
+id = "ex:loops.for-string/letters"
+concept = "loops.for-string"
+type = "predict-output"
+difficulty = "easy"
+title = "One character at a time"
+prompt = "What will this program print?"
+options = ["h\ni\n!", "hi!", "h\ni"]
+explanation = """
+The string `"hi!"` has three characters: `h`, `i` and `!`. The loop prints each one on its own line. The `!` is a character too.
+"""

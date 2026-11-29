@@ -1,0 +1,13 @@
+id = "ex:loops.for-string/inside-or-after"
+concept = "loops.for-string"
+type = "predict-output"
+difficulty = "medium"
+title = "Inside or after the loop?"
+prompt = "Look closely at the spaces in front of each line. What will this program print?"
+options = ["o\n-\nk\n-\nend", "o\nk\n-\nend", "o\nk\nend"]
+explanation = """
+Both lines with 4 spaces in front belong to the loop's block. So each round prints a letter and then `-`. The last line has no spaces, so it runs once, after the loop.
+"""
+
+[option_misconceptions]
+"o\nk\n-\nend" = { id = "mc.indentation-cosmetic", message = "The spaces decide where a line belongs. `print(\"-\")` has 4 spaces in front, so it is in the loop's block and runs in every round." }

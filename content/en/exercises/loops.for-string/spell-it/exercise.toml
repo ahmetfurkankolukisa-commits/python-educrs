@@ -1,0 +1,28 @@
+id = "ex:loops.for-string/spell-it"
+concept = "loops.for-string"
+type = "code"
+difficulty = "easy"
+title = "Spell it out"
+prompt = """
+Write a `for` loop that prints each character of `word` on its own line.
+
+For example, when `word = "Ada"` the program prints:
+
+    A
+    d
+    a
+
+Your program must work for **any** word.
+"""
+
+[check]
+kind = "program-with-inputs"
+inputs = ["word"]
+tests = [{ word = "Ada" }, { word = "hi there" }]
+random = { count = 6, types = { word = "str" } }
+
+[[hints]]
+text = "A `for` loop gives you one character in each round. Pick a name for it, such as `letter`."
+
+[[hints]]
+text = "Write `for letter in word:` and, on the next line with 4 spaces in front, `print(letter)`."
